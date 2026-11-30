@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us | PRG Hospitality — Strategic Advisory & Asset Mastery</title>
+  <title>Contact Us | PRG Hospitality LLP — Guwahati, Assam &amp; Pan-India Advisory Desk</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -31,10 +31,21 @@
     }
   </script>
   <style>
+    html {
+      font-size: 17.5px;
+      scroll-behavior: smooth;
+    }
+    @media (min-width: 1280px) {
+      html {
+        font-size: 18.5px;
+      }
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #060911;
-      color: #E2E8F0;
+      color: #F1F5F9;
+      font-size: 1.05rem;
+      line-height: 1.72;
       overflow-x: hidden;
     }
     .font-serif { font-family: 'Playfair Display', Georgia, serif; }
@@ -44,13 +55,13 @@
     .blueprint-grid {
       background-size: 48px 48px;
       background-image:
-        linear-gradient(to right, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+        linear-gradient(to right, rgba(212, 175, 55, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.075) 1px, transparent 1px);
     }
 
     /* Gold Shimmer Text & Borders */
     .text-gold-gradient {
-      background: linear-gradient(135deg, #F3D98B 0%, #D4AF37 50%, #A67C1E 100%);
+      background: linear-gradient(135deg, #F8E5A6 0%, #D4AF37 50%, #A67C1E 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -65,347 +76,476 @@
 
     /* Glassmorphism Cards */
     .glass-panel {
-      background: linear-gradient(145deg, rgba(17, 24, 39, 0.82), rgba(11, 16, 29, 0.94));
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.86), rgba(11, 16, 29, 0.96));
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.22);
       transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .glass-panel:hover {
-      border-color: rgba(212, 175, 55, 0.55);
-      transform: translateY(-6px);
-      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7), 0 0 24px rgba(212, 175, 55, 0.12);
+      border-color: rgba(243, 217, 139, 0.65);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.75), 0 0 28px rgba(212, 175, 55, 0.14);
     }
 
-    /* Subtle Floating & Pulse Animations */
+    /* Moving & Kinetic Graphics Animations */
     @keyframes slowSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    .animate-slow-spin {
-      animation: slowSpin 48s linear infinite;
+    @keyframes reverseSpin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
     }
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
     }
-    .animate-float {
-      animation: floatSlow 6s ease-in-out infinite;
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); opacity: 0.35; }
+      50% { transform: scale(1.18); opacity: 0.75; }
     }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes scanBeam {
+      0%, 100% { transform: translateY(0px); opacity: 0.3; }
+      50% { transform: translateY(150px); opacity: 0.9; }
+    }
+
+    .animate-slow-spin { animation: slowSpin 42s linear infinite; }
+    .animate-reverse-spin { animation: reverseSpin 32s linear infinite; }
+    .animate-float { animation: floatSlow 6.5s ease-in-out infinite; }
+    .animate-pulse-orb { animation: pulseOrb 5s ease-in-out infinite; }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+    .animate-scan-beam { animation: scanBeam 5.5s ease-in-out infinite; }
   </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-abyss">
 
   <!-- Top Graphical Navigation -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-abyss/85 backdrop-blur-xl border-b border-gold/15">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+  <header class="fixed top-0 inset-x-0 z-50 bg-abyss/90 backdrop-blur-xl border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-22 py-3 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3.5 group">
-        <!-- Custom SVG Architectural Monogram -->
-        <div class="relative w-11 h-11 flex items-center justify-center">
-          <svg viewBox="0 0 48 48" class="w-11 h-11 text-gold">
-            <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.3" class="group-hover:scale-95 transition-transform origin-center"/>
-            <rect x="9" y="9" width="30" height="30" fill="none" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+        <div class="relative w-12 h-12 flex items-center justify-center">
+          <svg viewBox="0 0 48 48" class="w-12 h-12 text-gold animate-slow-spin">
+            <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.4"/>
           </svg>
-          <span class="absolute font-display text-xs font-bold tracking-widest text-goldbright">PRG</span>
+          <svg viewBox="0 0 48 48" class="w-12 h-12 text-goldbright/60 absolute inset-0">
+            <rect x="10" y="10" width="28" height="28" fill="none" stroke="currentColor" stroke-width="0.9"/>
+          </svg>
+          <span class="relative font-display text-xs font-bold tracking-widest text-goldbright">PRG</span>
         </div>
         <div>
-          <span class="block font-display text-white text-base sm:text-lg tracking-[0.18em] leading-none">PRG HOSPITALITY</span>
-          <span class="block text-[9px] uppercase tracking-[0.32em] text-gold mt-1.5">Advisory &bull; Pre-Opening &bull; Assets</span>
+          <span class="block font-display text-white text-lg sm:text-xl tracking-[0.16em] leading-none">PRG HOSPITALITY LLP</span>
+          <span class="block text-[11px] uppercase tracking-[0.26em] text-gold mt-1.5 font-semibold">Guwahati, Assam &bull; Pan-India Operations</span>
         </div>
       </a>
 
       <nav class="hidden lg:flex items-center gap-7">
-        <a href="index.html" class="relative py-1 text-[11px] uppercase tracking-[0.22em] font-medium transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 text-slate-300 hover:text-gold after:w-0 hover:after:w-full">Home</a>
-<a href="about.html" class="relative py-1 text-[11px] uppercase tracking-[0.22em] font-medium transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 text-slate-300 hover:text-gold after:w-0 hover:after:w-full">About</a>
-<a href="services.html" class="relative py-1 text-[11px] uppercase tracking-[0.22em] font-medium transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 text-slate-300 hover:text-gold after:w-0 hover:after:w-full">Services</a>
-<a href="sectors.html" class="relative py-1 text-[11px] uppercase tracking-[0.22em] font-medium transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 text-slate-300 hover:text-gold after:w-0 hover:after:w-full">Sectors</a>
-<a href="approach.html" class="relative py-1 text-[11px] uppercase tracking-[0.22em] font-medium transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 text-slate-300 hover:text-gold after:w-0 hover:after:w-full">Approach</a>
-<a href="contact.html" class="ml-2 px-5 py-2.5 text-[11px] uppercase tracking-[0.22em] transition-all duration-300 btn-gold-gradient text-abyss font-bold">Contact Us</a>
-
+        <a href="index.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Home</a>
+        <a href="about.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">About</a>
+        <a href="services.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Services</a>
+        <a href="sectors.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Sectors</a>
+        <a href="approach.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Approach</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] transition-all duration-300 border border-gold bg-gold text-abyss font-extrabold">Contact Us</a>
       </nav>
 
-      <button id="menu-btn" aria-label="Menu" class="lg:hidden text-gold p-2 border border-gold/30">
+      <button id="menu-btn" aria-label="Menu" class="lg:hidden text-gold p-2.5 border border-gold/35">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-t border-gold/20 px-6 py-5 space-y-1">
-      <a href="index.html" class="block py-2.5 text-xs uppercase tracking-[0.22em] text-slate-300 hover:text-gold">Home</a>
-<a href="about.html" class="block py-2.5 text-xs uppercase tracking-[0.22em] text-slate-300 hover:text-gold">About</a>
-<a href="services.html" class="block py-2.5 text-xs uppercase tracking-[0.22em] text-slate-300 hover:text-gold">Services</a>
-<a href="sectors.html" class="block py-2.5 text-xs uppercase tracking-[0.22em] text-slate-300 hover:text-gold">Sectors</a>
-<a href="approach.html" class="block py-2.5 text-xs uppercase tracking-[0.22em] text-slate-300 hover:text-gold">Approach</a>
-<a href="contact.html" class="block py-2.5 text-xs uppercase tracking-[0.22em] text-gold font-semibold pl-2 border-l-2 border-gold">Contact Us</a>
-
+    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-t border-gold/20 px-6 py-5 space-y-1.5">
+      <a href="index.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Home</a>
+      <a href="about.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">About</a>
+      <a href="services.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Services</a>
+      <a href="sectors.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Sectors</a>
+      <a href="approach.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Approach</a>
+      <a href="contact.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-goldbright font-bold pl-3 border-l-2 border-gold">Contact Us</a>
     </div>
   </header>
 
-  <!-- Graphical Page Header -->
-  <section class="relative pt-36 pb-20 bg-abyss blueprint-grid border-b border-gold/20">
-    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=85" alt="Architectural Courtyard" class="absolute inset-0 w-full h-full object-cover opacity-20" />
-    <div class="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/85 to-abyss/60"></div>
+  <!-- Hero Section -->
+  <section class="relative pt-36 pb-20 bg-abyss blueprint-grid border-b border-gold/20 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=85" alt="Contact PRG Hospitality LLP" class="absolute inset-0 w-full h-full object-cover opacity-20" />
+    <div class="absolute inset-0 bg-gradient-to-b from-abyss/80 via-abyss/92 to-abyss"></div>
+    <div class="absolute top-24 right-16 w-80 h-80 rounded-full bg-gold/15 blur-3xl pointer-events-none animate-pulse-orb"></div>
+
     <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-gold/35 bg-obsidian/80 mb-5">
-        <span class="w-1.5 h-1.5 rotate-45 bg-gold"></span>
-        <span class="text-[11px] uppercase tracking-[0.28em] text-gold">06 / Executive Mandate Desk</span>
-      </div>
-      <h1 class="text-4xl md:text-6xl font-serif text-white max-w-3xl leading-tight mb-6">
-        Initiate a Confidential <span class="text-gold-gradient italic">Advisory Dialogue.</span>
-      </h1>
-      <p class="text-slate-300 text-lg max-w-2xl font-light leading-relaxed">
-        Share your project location, asset typology, and development horizon. A senior PRG Hospitality partner responds within one business day.
-      </p>
-    </div>
-  </section>
-
-  <!-- Contact Coordinates & Interactive Mandate Form -->
-  <section class="py-24 bg-obsidian">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
-
-      <!-- Left Column: Coordinates & NDA Card -->
-      <div class="lg:col-span-5 space-y-6">
-        <div class="glass-panel p-8 space-y-6">
-          <div>
-            <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Direct Channels</span>
-            <h2 class="text-2xl font-serif text-white mt-1">Advisory Coordinates</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-3 px-4 py-2 border border-gold/45 bg-obsidian/85 backdrop-blur-md mb-6">
+            <span class="w-2.5 h-2.5 rotate-45 bg-goldbright animate-ping"></span>
+            <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">05 / Direct Partnership &amp; Advisory Desk</span>
           </div>
 
-          <div class="space-y-5 border-t border-white/10 pt-5">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 border border-gold/40 bg-abyss flex items-center justify-center text-gold shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-width="1.5"/></svg>
-              </div>
-              <div>
-                <span class="block text-[10px] uppercase tracking-widest text-slate-400">Electronic Mail</span>
-                <a href="mailto:advisory@prghospitality.com" class="text-base font-serif text-goldbright hover:underline">advisory@prghospitality.com</a>
-              </div>
-            </div>
+          <h1 class="text-4xl sm:text-6xl font-serif text-white leading-[1.1] mb-6 font-bold">
+            Let&rsquo;s Build a <span class="text-gold-gradient italic">Profitable Hospitality Asset.</span>
+          </h1>
 
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 border border-gold/40 bg-abyss flex items-center justify-center text-gold shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke-width="1.5" stroke-linecap="round"/></svg>
-              </div>
-              <div>
-                <span class="block text-[10px] uppercase tracking-widest text-slate-400">Consultation Desk Hours</span>
-                <p class="text-sm text-white mt-0.5">Monday – Saturday &bull; 09:30 AM – 06:30 PM IST</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 border border-gold/40 bg-abyss flex items-center justify-center text-gold shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-width="1.5"/><circle cx="12" cy="11" r="3" stroke-width="1.5"/></svg>
-              </div>
-              <div>
-                <span class="block text-[10px] uppercase tracking-widest text-slate-400">Mandate Coverage</span>
-                <p class="text-sm text-white mt-0.5">Pan-India, South Asia &amp; International Destinations</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- NDA Security Badge Card -->
-        <div class="glass-panel p-8 border-l-4 border-gold">
-          <div class="flex items-center gap-3 mb-3">
-            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-width="1.5"/></svg>
-            <h3 class="font-serif text-xl text-white">Strict NDA Protection</h3>
-          </div>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            All land parcels, financial models, architectural drawings, and operator term sheets submitted through this portal are governed by strict non-disclosure protocols.
+          <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-8">
+            Connect with PRG Hospitality LLP for pre-opening management, 7-step turnaround, full hotel/resort/restaurant/banquet/catering operations, IT/PMS/POS systems, or 12% GOP / 30% Revenue partnership discussions.
           </p>
+
+          <div class="flex flex-wrap gap-3.5">
+            <a href="#inquiry-form" class="px-7 py-3.5 btn-gold-gradient text-abyss text-xs uppercase tracking-[0.2em] font-extrabold transition-all">
+              Send Partnership Brief
+            </a>
+            <a href="tel:+917208232806" class="px-7 py-3.5 border border-gold/45 bg-obsidian/80 text-white text-xs uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
+              Call +91-7208232806
+            </a>
+            <a href="approach.html" class="px-7 py-3.5 border border-gold/45 bg-obsidian/80 text-white text-xs uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
+              View GOP Models
+            </a>
+          </div>
+        </div>
+
+        <!-- Direct Contact Card -->
+        <div class="lg:col-span-5 glass-panel p-8 relative overflow-hidden animate-float">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-goldbright to-transparent animate-scan-beam"></div>
+          <p class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold mb-2">PRG Hospitality LLP</p>
+          <h2 class="text-2xl font-serif text-white font-bold mb-4">Headquarters &amp; Pan-India Desk</h2>
+
+          <div class="space-y-4 text-sm text-slate-200">
+            <div class="p-3.5 bg-abyss/90 border border-gold/25">
+              <span class="block text-xs uppercase tracking-wider text-goldbright font-bold mb-1">Registered Office</span>
+              <span>Seujpur, Kahilipara, Kamrup Metro, Guwahati, Assam - 781019</span>
+            </div>
+            <div class="p-3.5 bg-abyss/90 border border-gold/25 flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-xs uppercase tracking-wider text-goldbright font-bold mb-0.5">Direct Phone</span>
+                <a href="tel:+917208232806" class="font-semibold text-white hover:text-goldbright transition-colors">+91-7208232806</a>
+              </div>
+              <span class="text-xs text-goldbright font-bold">Guwahati &bull; Pan-India</span>
+            </div>
+            <div class="p-3.5 bg-abyss/90 border border-gold/25">
+              <span class="block text-xs uppercase tracking-wider text-goldbright font-bold mb-0.5">Official Email</span>
+              <a href="mailto:rajensingha2015@gmail.com" class="font-semibold text-white hover:text-goldbright transition-colors break-all">rajensingha2015@gmail.com</a>
+            </div>
+          </div>
         </div>
       </div>
-
-      <!-- Right Column: Dark Luxury Interactive Form -->
-      <div class="lg:col-span-7 glass-panel p-8 md:p-12">
-        <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
-          <div>
-            <span class="text-[10px] uppercase tracking-[0.25em] text-gold">Confidential Intake</span>
-            <h3 class="text-2xl font-serif text-white mt-0.5">Project &amp; Asset Brief</h3>
-          </div>
-          <span class="px-3 py-1 bg-abyss border border-gold/30 text-[10px] uppercase tracking-widest text-gold">24h Response</span>
-        </div>
-
-        <form id="inquiry-form" class="space-y-6">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div>
-              <label class="block text-[11px] uppercase tracking-[0.2em] text-slate-300 font-semibold mb-2">Full Name *</label>
-              <input type="text" required placeholder="e.g., Vikramaditya Sen" class="w-full px-4 py-3.5 bg-abyss border border-white/15 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-gold transition-colors" />
-            </div>
-            <div>
-              <label class="block text-[11px] uppercase tracking-[0.2em] text-slate-300 font-semibold mb-2">Company / Ownership Group</label>
-              <input type="text" placeholder="e.g., Horizon Realty &amp; Estates" class="w-full px-4 py-3.5 bg-abyss border border-white/15 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-gold transition-colors" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div>
-              <label class="block text-[11px] uppercase tracking-[0.2em] text-slate-300 font-semibold mb-2">Corporate Email *</label>
-              <input type="email" required placeholder="name@organization.com" class="w-full px-4 py-3.5 bg-abyss border border-white/15 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-gold transition-colors" />
-            </div>
-            <div>
-              <label class="block text-[11px] uppercase tracking-[0.2em] text-slate-300 font-semibold mb-2">Direct Telephone *</label>
-              <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3.5 bg-abyss border border-white/15 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-gold transition-colors" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div>
-              <label class="block text-[11px] uppercase tracking-[0.2em] text-slate-300 font-semibold mb-2">Asset Sector</label>
-              <select class="w-full px-4 py-3.5 bg-abyss border border-white/15 text-white text-sm focus:outline-none focus:border-gold">
-                <option>Luxury / Destination Resort</option>
-                <option>Urban Business / Transit Hotel</option>
-                <option>Boutique / Heritage Conversion</option>
-                <option>Wellness &amp; Eco Retreat</option>
-                <option>Standalone Restaurant / F&amp;B Concept</option>
-                <option>Mixed-Use / Club / Branded Residences</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] uppercase tracking-[0.2em] text-slate-300 font-semibold mb-2">Advisory Module</label>
-              <select class="w-full px-4 py-3.5 bg-abyss border border-white/15 text-white text-sm focus:outline-none focus:border-gold">
-                <option>Feasibility &amp; Financial Study</option>
-                <option>Pre-Opening &amp; Technical Audits</option>
-                <option>Culinary &amp; Kitchen Architecture</option>
-                <option>Operator Selection &amp; HMA Negotiation</option>
-                <option>Asset Management &amp; Operational Turnaround</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-[11px] uppercase tracking-[0.2em] text-slate-300 font-semibold mb-2">Project Location &amp; Scope *</label>
-            <textarea rows="4" required placeholder="Provide city/region, approximate key count or covers, land/construction status, and target opening quarter..." class="w-full px-4 py-3.5 bg-abyss border border-white/15 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-gold transition-colors"></textarea>
-          </div>
-
-          <button type="submit" class="w-full sm:w-auto px-10 py-4 btn-gold-gradient text-abyss text-xs uppercase tracking-[0.22em] font-bold transition-all">
-            Transmit Confidential Brief
-          </button>
-
-          <div id="form-feedback" class="hidden p-4 bg-abyss border border-gold text-goldbright text-sm">
-            &#10003; Brief transmitted securely. A PRG Hospitality senior partner will contact you within 24 business hours.
-          </div>
-        </form>
-      </div>
-
     </div>
   </section>
 
-  <script>
-    document.getElementById('inquiry-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      document.getElementById('form-feedback').classList.remove('hidden');
-      this.reset();
-    });
-  </script>
+  <!-- Continuous Marquee -->
+  <div class="bg-obsidian border-y border-gold/25 py-3.5 overflow-hidden">
+    <div class="animate-marquee flex items-center gap-10 text-xs uppercase tracking-[0.24em] text-goldbright font-bold whitespace-nowrap">
+      <span>&#9670; SEUJPUR, KAHILIPARA, GUWAHATI - 781019</span>
+      <span>&#9670; +91-7208232806</span>
+      <span>&#9670; RAJENSINGHA2015@GMAIL.COM</span>
+      <span>&#9670; HOTELS &bull; RESORTS &bull; RESTAURANTS &bull; BANQUETS &bull; CATERING</span>
+      <span>&#9670; 12% GOP &bull; 30% REVENUE &bull; 7-STEP TURNAROUND</span>
+      <span>&#9670; SEUJPUR, KAHILIPARA, GUWAHATI - 781019</span>
+      <span>&#9670; +91-7208232806</span>
+      <span>&#9670; RAJENSINGHA2015@GMAIL.COM</span>
+      <span>&#9670; HOTELS &bull; RESORTS &bull; RESTAURANTS &bull; BANQUETS &bull; CATERING</span>
+      <span>&#9670; 12% GOP &bull; 30% REVENUE &bull; 7-STEP TURNAROUND</span>
+    </div>
+  </div>
 
-  <!-- Executive Graphical CTA Section -->
-  <section class="relative py-24 bg-obsidian blueprint-grid border-t border-gold/20 overflow-hidden">
-    <!-- Decorative Radial Glow & SVG Compass -->
-    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
-    <svg viewBox="0 0 200 200" class="absolute left-8 bottom-4 w-56 h-56 text-gold/10 animate-slow-spin pointer-events-none">
-      <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 6"/>
-      <polygon points="100,12 188,100 100,188 12,100" fill="none" stroke="currentColor" stroke-width="0.8"/>
-      <circle cx="100" cy="100" r="45" fill="none" stroke="currentColor" stroke-width="0.8"/>
+  <!-- Main Contact Form & Engagement Routing -->
+  <section id="inquiry-form" class="py-24 bg-obsidian blueprint-grid">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Form Column -->
+        <div class="lg:col-span-7 glass-panel p-8 md:p-10">
+          <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-2">Partnership &amp; Mandate Inquiry</p>
+          <h2 class="text-3xl md:text-4xl font-serif text-white font-bold mb-3">Share Your Asset or Operational Scope</h2>
+          <p class="text-sm sm:text-base text-slate-300 mb-8">
+            Complete the brief below to prepare a structured inquiry for PRG Hospitality LLP—covering property details, commercial model preference, and target scope.
+          </p>
+
+          <form id="prg-contact-form" class="space-y-5 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="full-name" class="block text-xs uppercase tracking-wider text-goldbright font-bold mb-2">Your Name *</label>
+                <input id="full-name" name="fullName" type="text" required placeholder="e.g., Vikramaditya Baruah" class="w-full bg-abyss border border-gold/35 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-goldbright transition-colors" />
+              </div>
+              <div>
+                <label for="phone-number" class="block text-xs uppercase tracking-wider text-goldbright font-bold mb-2">Phone / WhatsApp *</label>
+                <input id="phone-number" name="phone" type="tel" required placeholder="+91-XXXXXXXXXX" class="w-full bg-abyss border border-gold/35 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-goldbright transition-colors" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="email-address" class="block text-xs uppercase tracking-wider text-goldbright font-bold mb-2">Email Address *</label>
+                <input id="email-address" name="email" type="email" required placeholder="name@company.com" class="w-full bg-abyss border border-gold/35 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-goldbright transition-colors" />
+              </div>
+              <div>
+                <label for="location-city" class="block text-xs uppercase tracking-wider text-goldbright font-bold mb-2">Asset Location / City *</label>
+                <input id="location-city" name="location" type="text" required placeholder="e.g., Guwahati, Assam / Pan-India" class="w-full bg-abyss border border-gold/35 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-goldbright transition-colors" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="asset-class" class="block text-xs uppercase tracking-wider text-goldbright font-bold mb-2">Asset / Sector Category</label>
+                <select id="asset-class" name="assetClass" class="w-full bg-abyss border border-gold/35 px-4 py-3 text-white focus:outline-none focus:border-goldbright transition-colors cursor-pointer">
+                  <option value="Urban / Boutique Hotel (30-120 Keys)">Urban / Boutique Hotel (30&ndash;120 Keys)</option>
+                  <option value="Destination Resort">Destination Resort</option>
+                  <option value="Specialty Restaurant & Bar">Specialty Restaurant &amp; Bar</option>
+                  <option value="Banquet & Convention Venue">Banquet &amp; Convention Venue</option>
+                  <option value="Industrial / Institutional Catering">Industrial / Institutional Catering</option>
+                  <option value="Healthcare / Corporate / IT / Field Ops">Healthcare / Corporate / IT / Field Ops</option>
+                </select>
+              </div>
+              <div>
+                <label for="engagement-model" class="block text-xs uppercase tracking-wider text-goldbright font-bold mb-2">Engagement / Commercial Preference</label>
+                <select id="engagement-model" name="engagementModel" class="w-full bg-abyss border border-gold/35 px-4 py-3 text-white focus:outline-none focus:border-goldbright transition-colors cursor-pointer">
+                  <option value="Model A: 12% GOP Sharing Model">Model A: 12% GOP Sharing Model</option>
+                  <option value="Model B: 30% Revenue Sharing Model">Model B: 30% Revenue Sharing Model</option>
+                  <option value="Pre-Opening Management (Day-One Ready)">Pre-Opening Management (Day-One Ready)</option>
+                  <option value="7-Step Turnaround & Profitability Audit">7-Step Turnaround &amp; Profitability Audit</option>
+                  <option value="IT, PMS, POS & Telemetry Systems">IT, PMS, POS &amp; Telemetry Systems</option>
+                  <option value="To Be Mutually Evaluated">To Be Mutually Evaluated</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="project-brief" class="block text-xs uppercase tracking-wider text-goldbright font-bold mb-2">Current Challenges, Key Count / Scale &amp; Goals</label>
+              <textarea id="project-brief" name="brief" rows="4" placeholder="Share room keys, covers/banquet capacity or meal volume, current revenue/cost challenges, and timeline..." class="w-full bg-abyss border border-gold/35 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-goldbright transition-colors"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <button type="submit" class="px-8 py-4 btn-gold-gradient text-abyss text-xs uppercase tracking-[0.2em] font-extrabold transition-all cursor-pointer">
+                Prepare &amp; Launch Email Inquiry &rarr;
+              </button>
+              <button type="button" id="copy-brief-btn" class="px-5 py-3.5 border border-gold/45 bg-abyss text-goldbright text-xs uppercase tracking-[0.16em] font-bold hover:border-goldbright hover:text-white transition-colors cursor-pointer">
+                Copy Summary Brief
+              </button>
+            </div>
+
+            <div id="form-feedback" class="hidden p-4 bg-abyss border border-gold/50 text-xs sm:text-sm text-goldbright leading-relaxed"></div>
+          </form>
+        </div>
+
+        <!-- Right Column: Corporate Contacts, Ownership Split & Map/Location Card -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-panel p-7 space-y-4">
+            <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">Executive &amp; Specialist Leads</span>
+            <h3 class="text-xl font-serif text-white font-bold">Centralized Leadership Desk</h3>
+            <div class="space-y-3 text-xs sm:text-sm text-slate-200">
+              <div class="p-3 bg-abyss/90 border border-gold/20 flex justify-between items-center gap-2">
+                <div>
+                  <span class="font-bold text-white block">Rajen Singha</span>
+                  <span class="text-xs text-slate-400">Founder &bull; Strategy, Leadership &amp; Business Dev</span>
+                </div>
+                <span class="text-xs text-goldbright font-semibold">Strategy</span>
+              </div>
+              <div class="p-3 bg-abyss/90 border border-gold/20 flex justify-between items-center gap-2">
+                <div>
+                  <span class="font-bold text-white block">Danbir Singha</span>
+                  <span class="text-xs text-slate-400">Vice President &bull; Corporate Strategy &amp; Operations</span>
+                </div>
+                <span class="text-xs text-goldbright font-semibold">Operations</span>
+              </div>
+              <div class="p-3 bg-abyss/90 border border-gold/20 flex justify-between items-center gap-2">
+                <div>
+                  <span class="font-bold text-white block">Pritom Das</span>
+                  <span class="text-xs text-slate-400">Chief Financial Officer &bull; Finance, Budgeting &amp; GOP</span>
+                </div>
+                <span class="text-xs text-goldbright font-semibold">Finance</span>
+              </div>
+              <div class="p-3 bg-abyss/90 border border-gold/20 flex justify-between items-center gap-2">
+                <div>
+                  <span class="font-bold text-white block">Subhasish Dam &bull; Bijoy</span>
+                  <span class="text-xs text-slate-400">Sales Head &bull; Corporate IT (PMS, POS &amp; Tech)</span>
+                </div>
+                <span class="text-xs text-goldbright font-semibold">Sales &amp; IT</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel p-7 space-y-3">
+            <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">Location &amp; Coverage</span>
+            <h3 class="text-xl font-serif text-white font-bold">Kahilipara, Guwahati &amp; Pan-India</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Operating out of <strong>Seujpur, Kahilipara, Kamrup Metro, Guwahati, Assam - 781019</strong>, PRG Hospitality LLP partners with property owners and institutions across Assam and pan-India.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="https://maps.google.com/?q=Seujpur,+Kahilipara,+Guwahati,+Assam+781019" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 border border-gold/50 bg-abyss text-goldbright text-xs uppercase tracking-[0.18em] font-bold hover:bg-gold hover:text-abyss transition-colors">
+                Open in Google Maps &rarr;
+              </a>
+              <a href="services.html" class="px-5 py-2.5 border border-gold/30 bg-abyss text-slate-200 text-xs uppercase tracking-[0.18em] font-semibold hover:border-goldbright hover:text-goldbright transition-colors">
+                Services Overview
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Executive Graphical CTA Section with Dual Rotating Rings -->
+  <section class="relative py-24 bg-abyss blueprint-grid border-t border-gold/20 overflow-hidden">
+    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none animate-pulse-orb"></div>
+    <svg viewBox="0 0 200 200" class="absolute left-8 bottom-4 w-56 h-56 text-gold/25 animate-slow-spin pointer-events-none">
+      <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 6"/>
+      <polygon points="100,12 188,100 100,188 12,100" fill="none" stroke="currentColor" stroke-width="0.9"/>
+      <circle cx="100" cy="100" r="45" fill="none" stroke="currentColor" stroke-width="0.9"/>
+    </svg>
+    <svg viewBox="0 0 200 200" class="hidden sm:block absolute right-12 bottom-6 w-44 h-44 text-goldbright/20 animate-reverse-spin pointer-events-none">
+      <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 6"/>
+      <rect x="44" y="44" width="112" height="112" fill="none" stroke="currentColor" stroke-width="0.9"/>
     </svg>
 
     <div class="relative max-w-5xl mx-auto px-6 text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 border border-gold/30 bg-abyss/80 mb-5">
-        <span class="w-1.5 h-1.5 rotate-45 bg-gold"></span>
-        <span class="text-[11px] uppercase tracking-[0.3em] text-gold">Mandate &amp; Asset Consultation</span>
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 border border-gold/40 bg-obsidian/85 mb-5">
+        <span class="w-2 h-2 rotate-45 bg-goldbright animate-ping"></span>
+        <span class="text-xs uppercase tracking-[0.24em] text-goldbright font-bold">Your Property. Our People. Our Systems. Our Expertise. Shared Growth.</span>
       </div>
-      <h2 class="text-3xl sm:text-5xl font-serif text-white leading-tight mb-6">
-        Architecting <span class="text-gold-gradient italic">High-Yield Hospitality</span> Landmarks
+      <h2 class="text-4xl sm:text-5xl font-serif text-white leading-tight mb-6 font-bold">
+        &ldquo;We manage. We grow. <span class="text-gold-gradient italic">We deliver profitability.&rdquo;</span>
       </h2>
-      <p class="text-slate-300 max-w-2xl mx-auto text-base md:text-lg font-light leading-relaxed mb-10">
-        Engage PRG Hospitality for feasibility intelligence, pre-opening mobilization, culinary concept engineering, and owner-aligned asset governance.
+      <p class="text-slate-200 max-w-2xl mx-auto text-lg md:text-xl font-normal leading-relaxed mb-10">
+        Reach out directly by phone or email for rapid alignment on pre-opening, property turnaround, F&amp;B margin control, industrial catering, or GOP/revenue partnerships.
       </p>
       <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="contact.html" class="px-9 py-4 btn-gold-gradient text-abyss text-xs uppercase tracking-[0.22em] font-bold transition-all">
-          Initiate Executive Dialogue
+        <a href="tel:+917208232806" class="px-9 py-4 btn-gold-gradient text-abyss text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold transition-all">
+          Call +91-7208232806
         </a>
-        <a href="approach.html" class="px-9 py-4 border border-gold/40 bg-abyss/60 text-white text-xs uppercase tracking-[0.22em] font-semibold hover:border-gold hover:text-gold transition-all">
-          Explore 5-Stage Blueprint
+        <a href="mailto:rajensingha2015@gmail.com" class="px-9 py-4 border border-gold/45 bg-obsidian/80 text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
+          Email rajensingha2015@gmail.com
         </a>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-abyss text-slate-400 border-t border-gold/15">
+  <footer class="bg-abyss text-slate-300 border-t border-gold/15">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid grid-cols-1 md:grid-cols-12 gap-12">
       <div class="md:col-span-4 space-y-5">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 border border-gold flex items-center justify-center font-display text-gold font-bold text-sm">PRG</div>
+          <div class="w-11 h-11 border border-gold flex items-center justify-center font-display text-goldbright font-bold text-base">PRG</div>
           <div>
-            <span class="block font-display text-white text-base tracking-[0.18em]">PRG HOSPITALITY</span>
-            <span class="block text-[9px] uppercase tracking-[0.28em] text-gold">Strategic Asset Advisory</span>
+            <span class="block font-display text-white text-lg tracking-[0.16em]">PRG HOSPITALITY LLP</span>
+            <span class="block text-xs uppercase tracking-[0.22em] text-gold font-semibold">Guwahati, Assam &bull; Pan-India Operations</span>
           </div>
         </div>
-        <p class="text-sm leading-relaxed text-slate-400">
-          Transforming real estate vision into enduring hospitality performance through analytical precision, spatial programming, and operational rigor.
+        <p class="text-sm sm:text-base leading-relaxed text-slate-300">
+          Hospitality management, pre-opening, turnaround, and profitability partner for hotels, resorts, restaurants, banquets, and industrial catering.
         </p>
-        <div class="flex items-center gap-3 pt-2">
-          <span class="px-3 py-1 border border-gold/25 text-[10px] uppercase tracking-widest text-gold">Feasibility</span>
-          <span class="px-3 py-1 border border-gold/25 text-[10px] uppercase tracking-widest text-gold">Pre-Opening</span>
-          <span class="px-3 py-1 border border-gold/25 text-[10px] uppercase tracking-widest text-gold">Asset Audits</span>
-        </div>
-      </div>
-
-      <div class="md:col-span-2">
-        <h4 class="text-white text-xs uppercase tracking-[0.22em] font-semibold mb-5">Pages</h4>
-        <ul class="space-y-3 text-sm">
-          <li><a href="index.html" class="hover:text-gold transition-colors">Home</a></li>
-          <li><a href="about.html" class="hover:text-gold transition-colors">About Us</a></li>
-          <li><a href="services.html" class="hover:text-gold transition-colors">Services</a></li>
-          <li><a href="sectors.html" class="hover:text-gold transition-colors">Sectors</a></li>
-          <li><a href="approach.html" class="hover:text-gold transition-colors">Approach</a></li>
-          <li><a href="contact.html" class="hover:text-gold transition-colors">Contact Us</a></li>
-        </ul>
       </div>
 
       <div class="md:col-span-3">
-        <h4 class="text-white text-xs uppercase tracking-[0.22em] font-semibold mb-5">Advisory Modules</h4>
-        <ul class="space-y-3 text-sm">
-          <li><a href="services.html#feasibility" class="hover:text-gold transition-colors">Market &amp; Financial Feasibility</a></li>
-          <li><a href="services.html#preopening" class="hover:text-gold transition-colors">Pre-Opening &amp; Technical Audits</a></li>
-          <li><a href="services.html#culinary" class="hover:text-gold transition-colors">Culinary &amp; Bar Architecture</a></li>
-          <li><a href="services.html#brand" class="hover:text-gold transition-colors">Operator RFP &amp; HMA Structuring</a></li>
-          <li><a href="services.html#asset" class="hover:text-gold transition-colors">Asset Management &amp; Turnaround</a></li>
+        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">Pages</h4>
+        <ul class="space-y-3 text-sm sm:text-base">
+          <li><a href="index.html" class="hover:text-goldbright transition-colors">Home</a></li>
+          <li><a href="about.html" class="hover:text-goldbright transition-colors">About Us</a></li>
+          <li><a href="services.html" class="hover:text-goldbright transition-colors">Services</a></li>
+          <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></li>
+          <li><a href="approach.html" class="hover:text-goldbright transition-colors">Approach</a></li>
+          <li><a href="contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></li>
         </ul>
       </div>
 
-      <div class="md:col-span-3">
-        <h4 class="text-white text-xs uppercase tracking-[0.22em] font-semibold mb-5">Advisory Desk</h4>
-        <ul class="space-y-3 text-sm">
+      <div class="md:col-span-5">
+        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">PRG Hospitality LLP Desk</h4>
+        <ul class="space-y-3 text-sm sm:text-base">
           <li class="flex items-start gap-2.5">
-            <span class="text-gold">&#9670;</span>
-            <span>Corporate Advisory Suite, Hospitality &amp; Commercial District, India</span>
+            <span class="text-goldbright">&#9670;</span>
+            <span>Seujpur, Kahilipara, Kamrup Metro, Guwahati, Assam - 781019</span>
           </li>
           <li class="flex items-center gap-2.5">
-            <span class="text-gold">&#9670;</span>
-            <a href="mailto:advisory@prghospitality.com" class="hover:text-gold transition-colors">advisory@prghospitality.com</a>
+            <span class="text-goldbright">&#9670;</span>
+            <a href="tel:+917208232806" class="hover:text-goldbright transition-colors">+91-7208232806</a>
           </li>
           <li class="flex items-center gap-2.5">
-            <span class="text-gold">&#9670;</span>
-            <span>Mon – Sat &bull; 09:30 – 18:30 IST</span>
+            <span class="text-goldbright">&#9670;</span>
+            <a href="mailto:rajensingha2015@gmail.com" class="hover:text-goldbright transition-colors">rajensingha2015@gmail.com</a>
           </li>
         </ul>
       </div>
     </div>
 
-    <div class="border-t border-white/10 py-6 px-6 lg:px-10 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
-      <p>&copy; 2026 PRG Hospitality Advisory. All Rights Reserved.</p>
-      <p class="mt-2 sm:mt-0 text-gold/70">Architectural Poise &bull; Commercial Discipline &bull; Asset Value</p>
+    <div class="border-t border-white/10 py-6 px-6 lg:px-10 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-slate-400">
+      <p>&copy; 2026 PRG Hospitality LLP. All Rights Reserved.</p>
+      <p class="mt-2 sm:mt-0 text-goldbright font-medium">Seujpur, Kahilipara, Guwahati - 781019 &bull; +91-7208232806</p>
     </div>
   </footer>
 
   <script>
     const btn = document.getElementById('menu-btn');
     const menu = document.getElementById('mobile-menu');
-    if (btn && menu) {{
+    if (btn && menu) {
       btn.addEventListener('click', () => menu.classList.toggle('hidden'));
-    }}
+    }
+
+    const form = document.getElementById('prg-contact-form');
+    const feedback = document.getElementById('form-feedback');
+    const copyBtn = document.getElementById('copy-brief-btn');
+
+    function buildInquirySummary() {
+      const name = document.getElementById('full-name')?.value.trim() || 'Not specified';
+      const phone = document.getElementById('phone-number')?.value.trim() || 'Not specified';
+      const email = document.getElementById('email-address')?.value.trim() || 'Not specified';
+      const location = document.getElementById('location-city')?.value.trim() || 'Not specified';
+      const assetClass = document.getElementById('asset-class')?.value || 'Not specified';
+      const engagementModel = document.getElementById('engagement-model')?.value || 'Not specified';
+      const brief = document.getElementById('project-brief')?.value.trim() || 'None provided';
+
+      return [
+        'PRG HOSPITALITY LLP — PARTNERSHIP & MANDATE INQUIRY',
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Email: ${email}`,
+        `Location: ${location}`,
+        `Asset / Sector: ${assetClass}`,
+        `Engagement Model: ${engagementModel}`,
+        `Brief: ${brief}`
+      ].join('\n');
+    }
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const summary = buildInquirySummary();
+        const subject = encodeURIComponent(
+          `PRG Hospitality Inquiry: ${document.getElementById('asset-class')?.value || 'Partnership'} (${document.getElementById('location-city')?.value || 'Guwahati'})`
+        );
+        const body = encodeURIComponent(summary);
+        const mailtoLink = `mailto:rajensingha2015@gmail.com?subject=${subject}&body=${body}`;
+
+        if (feedback) {
+          feedback.classList.remove('hidden');
+          feedback.innerHTML = `
+            <strong class="block uppercase tracking-wider text-xs mb-1">Inquiry Brief Ready</strong>
+            <span>Your inquiry summary has been prepared for <strong>rajensingha2015@gmail.com</strong>. If your mail client did not open automatically, <a href="${mailtoLink}" class="underline font-bold text-white hover:text-goldbright">click here to open your email app</a> or call <strong>+91-7208232806</strong>.</span>
+          `;
+        }
+
+        window.location.href = mailtoLink;
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const summary = buildInquirySummary();
+        try {
+          await navigator.clipboard.writeText(summary);
+          if (feedback) {
+            feedback.classList.remove('hidden');
+            feedback.innerHTML = `<strong class="uppercase tracking-wider text-xs">Copied:</strong> Inquiry summary copied to clipboard. Paste it into email or WhatsApp to <strong>+91-7208232806</strong> / <strong>rajensingha2015@gmail.com</strong>.`;
+          }
+        } catch (_) {
+          if (feedback) {
+            feedback.classList.remove('hidden');
+            feedback.innerHTML = `<pre class="whitespace-pre-wrap text-xs text-slate-200">${summary}</pre>`;
+          }
+        }
+      });
+    }
   </script>
 </body>
 </html>
