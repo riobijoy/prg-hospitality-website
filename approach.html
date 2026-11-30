@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Approach | PRG Hospitality — Strategic Advisory & Asset Mastery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            abyss: '#060911',
+            obsidian: '#0B101D',
+            slatecard: '#111827',
+            gold: '#D4AF37',
+            goldbright: '#F3D98B',
+            golddim: '#8C6D1F',
+            ivory: '#F8F6F0',
+          },
+          fontFamily: {
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #060911;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .font-display { font-family: 'Cinzel', Georgia, serif; }
+
+    /* Architectural Blueprint Grid Overlay */
+    .blueprint-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+    }
+
+    /* Gold Shimmer Text & Borders */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F3D98B 0%, #D4AF37 50%, #A67C1E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-gold-gradient {
+      background: linear-gradient(135deg, #E5C158 0%, #C59B27 100%);
+      box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.55);
+    }
+    .btn-gold-gradient:hover {
+      background: linear-gradient(135deg, #F3D98B 0%, #D4AF37 100%);
+      box-shadow: 0 14px 36px -8px rgba(212, 175, 55, 0.75);
+    }
+
+    /* Glassmorphism Cards */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.82), rgba(11, 16, 29, 0.94));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-panel:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7), 0 0 24px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Subtle Floating & Pulse Animations */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-slow-spin {
+      animation: slowSpin 48s linear infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-abyss">
+
+  <!-- Top Graphical Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-abyss/85 backdrop-blur-xl border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3.5 group">
+        <!-- Custom SVG Architectural Monogram -->
+        <div class="relative w-11 h-11 flex items-center justify-center">
+          <svg viewBox="0 0 48 48" class="w-11 h-11 text-gold">
+            <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.3" class="group-hover:scale-95 transition-transform origin-center"/>
+            <rect x="9" y="9" width="30" height="30" fill="none" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55"/>
+          </svg>
+          <span class="absolute font-display text-xs font-bold tracking-widest text-goldbright">PRG</span>
+        </div>
+        <div>
+          <span class="block font-display text-white text-base sm:text-lg tracking-[0.18em] leading-none">PRG HOSPITALITY</span>
+          <span class="block text-[9px] uppercase tracking-[0.32em] text-gold mt-1.5">Advisory &bull; Pre-Opening &bull; Assets</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7">
+        <a href="index.html" class="relative py-1 text-[11px] uppercase tracking-[0.22em] font-medium transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 text-slate-300 hover:text-gold after:w-0 hover:after:w-full">Home</a>
+<a href="about.html" class="relative py-1 text-[11px] uppercase tracking-[0.22em] font-medium transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 text-slate-300 hover:text-gold after:w-0 hover:after:w-full">About</a>
+<a href="services.html" class="relative py-1 text-[11px] uppercase tracking-[0.22em] font-medium transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 text-slate-300 hover:text-gold after:w-0 hover:after:w-full">Services</a>
+<a href="sectors.html" class="relative py-1 text-[11px] uppercase tracking-[0.22em] font-medium transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 text-slate-300 hover:text-gold after:w-0 hover:after:w-full">Sectors</a>
+<a href="approach.html" class="relative py-1 text-[11px] uppercase tracking-[0.22em] font-medium transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 text-gold after:w-full">Approach</a>
+<a href="contact.html" class="ml-2 px-5 py-2.5 text-[11px] uppercase tracking-[0.22em] transition-all duration-300 border border-gold/70 text-gold hover:bg-gold hover:text-abyss font-semibold">Contact Us</a>
+
+      </nav>
+
+      <button id="menu-btn" aria-label="Menu" class="lg:hidden text-gold p-2 border border-gold/30">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-t border-gold/20 px-6 py-5 space-y-1">
+      <a href="index.html" class="block py-2.5 text-xs uppercase tracking-[0.22em] text-slate-300 hover:text-gold">Home</a>
+<a href="about.html" class="block py-2.5 text-xs uppercase tracking-[0.22em] text-slate-300 hover:text-gold">About</a>
+<a href="services.html" class="block py-2.5 text-xs uppercase tracking-[0.22em] text-slate-300 hover:text-gold">Services</a>
+<a href="sectors.html" class="block py-2.5 text-xs uppercase tracking-[0.22em] text-slate-300 hover:text-gold">Sectors</a>
+<a href="approach.html" class="block py-2.5 text-xs uppercase tracking-[0.22em] text-gold font-semibold pl-2 border-l-2 border-gold">Approach</a>
+<a href="contact.html" class="block py-2.5 text-xs uppercase tracking-[0.22em] text-slate-300 hover:text-gold">Contact Us</a>
+
+    </div>
+  </header>
+
+  <!-- Graphical Page Header -->
+  <section class="relative pt-36 pb-20 bg-abyss blueprint-grid border-b border-gold/20">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85" alt="Executive Strategy Suite" class="absolute inset-0 w-full h-full object-cover opacity-20" />
+    <div class="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/85 to-abyss/60"></div>
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-gold/35 bg-obsidian/80 mb-5">
+        <span class="w-1.5 h-1.5 rotate-45 bg-gold"></span>
+        <span class="text-[11px] uppercase tracking-[0.28em] text-gold">04 / Execution Architecture</span>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-serif text-white max-w-4xl leading-tight mb-6">
+        A Disciplined Five-Stage <span class="text-gold-gradient italic">Execution Blueprint.</span>
+      </h1>
+      <p class="text-slate-300 text-lg max-w-2xl font-light leading-relaxed">
+        Structured stage-gate governance ensuring seamless alignment between capital deployment, architectural intent, and operational stabilization.
+      </p>
+
+      <!-- Horizontal SVG Process Diagram -->
+      <div class="mt-14 glass-panel p-6 md:p-8 overflow-x-auto">
+        <div class="min-w-[720px] grid grid-cols-5 gap-4 relative">
+          <div class="text-center relative">
+            <div class="w-12 h-12 mx-auto rounded-full btn-gold-gradient text-abyss font-display font-bold flex items-center justify-center text-sm mb-3">01</div>
+            <p class="text-xs uppercase tracking-wider text-white font-semibold">Discovery</p>
+            <p class="text-[11px] text-slate-400 mt-1">Feasibility &amp; Thesis</p>
+          </div>
+          <div class="text-center relative">
+            <div class="w-12 h-12 mx-auto rounded-full border border-gold bg-abyss text-gold font-display font-bold flex items-center justify-center text-sm mb-3">02</div>
+            <p class="text-xs uppercase tracking-wider text-white font-semibold">Programming</p>
+            <p class="text-[11px] text-slate-400 mt-1">Spatial &amp; F&amp;B Briefs</p>
+          </div>
+          <div class="text-center relative">
+            <div class="w-12 h-12 mx-auto rounded-full border border-gold bg-abyss text-gold font-display font-bold flex items-center justify-center text-sm mb-3">03</div>
+            <p class="text-xs uppercase tracking-wider text-white font-semibold">Technical</p>
+            <p class="text-[11px] text-slate-400 mt-1">MEP, Mock-Up &amp; BOQ</p>
+          </div>
+          <div class="text-center relative">
+            <div class="w-12 h-12 mx-auto rounded-full border border-gold bg-abyss text-gold font-display font-bold flex items-center justify-center text-sm mb-3">04</div>
+            <p class="text-xs uppercase tracking-wider text-white font-semibold">Mobilization</p>
+            <p class="text-[11px] text-slate-400 mt-1">SOPs, Tech &amp; Dry-Run</p>
+          </div>
+          <div class="text-center relative">
+            <div class="w-12 h-12 mx-auto rounded-full border border-gold bg-abyss text-gold font-display font-bold flex items-center justify-center text-sm mb-3">05</div>
+            <p class="text-xs uppercase tracking-wider text-white font-semibold">Stabilization</p>
+            <p class="text-[11px] text-slate-400 mt-1">Yield &amp; GOP Audits</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vertical Timeline with Graphical Phase Cards -->
+  <section class="py-24 bg-obsidian">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 relative">
+      <!-- Vertical Gold Line -->
+      <div class="hidden md:block absolute left-10 top-6 bottom-6 w-[1px] bg-gradient-to-b from-gold via-gold/40 to-transparent"></div>
+
+      <div class="space-y-12">
+        <!-- Phase 1 -->
+        <div class="md:pl-24 relative">
+          <div class="hidden md:flex absolute left-4 top-8 w-12 h-12 bg-abyss border border-gold text-gold font-display font-bold items-center justify-center text-sm">01</div>
+          <div class="glass-panel p-8 md:p-10">
+            <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-bold">Stage Gate 01 &bull; Weeks 1–4</span>
+            <h3 class="text-2xl md:text-3xl font-serif text-white mt-1 mb-3">Diagnostic &amp; Market Discovery</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Empirical site evaluation, catchment demand mapping, competitor rate architecture analysis, regulatory review, and owner capital-return alignment.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 1.1</strong>Site &amp; Catchment Dossier</div>
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 1.2</strong>Brand Positioning Thesis</div>
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 1.3</strong>10-Year USALI Pro-Forma</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="md:pl-24 relative">
+          <div class="hidden md:flex absolute left-4 top-8 w-12 h-12 bg-abyss border border-gold text-gold font-display font-bold items-center justify-center text-sm">02</div>
+          <div class="glass-panel p-8 md:p-10">
+            <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-bold">Stage Gate 02 &bull; Weeks 5–10</span>
+            <h3 class="text-2xl md:text-3xl font-serif text-white mt-1 mb-3">Concept &amp; Spatial Programming</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Translating commercial positioning into an exact Area Program—defining square footage for guestrooms, signature restaurants, commercial kitchens, banquets, wellness, and heart-of-house logistics.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 2.1</strong>Architectural Area Program</div>
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 2.2</strong>F&amp;B Concept Blueprints</div>
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 2.3</strong>BOH Circulation Matrix</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="md:pl-24 relative">
+          <div class="hidden md:flex absolute left-4 top-8 w-12 h-12 bg-abyss border border-gold text-gold font-display font-bold items-center justify-center text-sm">03</div>
+          <div class="glass-panel p-8 md:p-10">
+            <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-bold">Stage Gate 03 &bull; Construction &amp; Fit-Out</span>
+            <h3 class="text-2xl md:text-3xl font-serif text-white mt-1 mb-3">Technical Review &amp; Procurement Governance</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Auditing MEP drawings, lighting scenes, acoustic specifications, and mock-up rooms while structuring FF&amp;E and OS&amp;E vendor tenders to eliminate CapEx overruns.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 3.1</strong>Mock-Up Room Audit</div>
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 3.2</strong>Kitchen &amp; Laundry BOQ</div>
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 3.3</strong>OS&amp;E Sourcing Schedule</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="md:pl-24 relative">
+          <div class="hidden md:flex absolute left-4 top-8 w-12 h-12 bg-abyss border border-gold text-gold font-display font-bold items-center justify-center text-sm">04</div>
+          <div class="glass-panel p-8 md:p-10">
+            <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-bold">Stage Gate 04 &bull; T-Minus 6 Months</span>
+            <h3 class="text-2xl md:text-3xl font-serif text-white mt-1 mb-3">Pre-Opening Mobilization</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Deploying departmental SOP suites, enterprise PMS/channel manager technology stacks, brand collateral, vendor supply chains, and full-scale dry-run service simulations.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 4.1</strong>Departmental SOP Manuals</div>
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 4.2</strong>PMS / OTA Stack Live</div>
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 4.3</strong>Soft-Launch Readiness</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 5 -->
+        <div class="md:pl-24 relative">
+          <div class="hidden md:flex absolute left-4 top-8 w-12 h-12 btn-gold-gradient text-abyss font-display font-bold items-center justify-center text-sm">05</div>
+          <div class="glass-panel border-gold/45 p-8 md:p-10">
+            <span class="text-[11px] uppercase tracking-[0.25em] text-goldbright font-bold">Stage Gate 05 &bull; Post-Launch</span>
+            <h3 class="text-2xl md:text-3xl font-serif text-white mt-1 mb-3">Commercial Launch &amp; Asset Stabilization</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Continuous monitoring of daily yield curves, guest sentiment indices, prime cost ratios, and GOP flow-through—guiding the property to sustained competitive leadership.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 5.1</strong>Monthly Asset Scorecard</div>
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 5.2</strong>Yield &amp; Rate Calibration</div>
+              <div class="bg-abyss border border-gold/25 p-3.5 text-slate-200"><strong class="text-gold block mb-0.5">Output 5.3</strong>Quarterly Margin Audits</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Executive Graphical CTA Section -->
+  <section class="relative py-24 bg-obsidian blueprint-grid border-t border-gold/20 overflow-hidden">
+    <!-- Decorative Radial Glow & SVG Compass -->
+    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+    <svg viewBox="0 0 200 200" class="absolute left-8 bottom-4 w-56 h-56 text-gold/10 animate-slow-spin pointer-events-none">
+      <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 6"/>
+      <polygon points="100,12 188,100 100,188 12,100" fill="none" stroke="currentColor" stroke-width="0.8"/>
+      <circle cx="100" cy="100" r="45" fill="none" stroke="currentColor" stroke-width="0.8"/>
+    </svg>
+
+    <div class="relative max-w-5xl mx-auto px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 border border-gold/30 bg-abyss/80 mb-5">
+        <span class="w-1.5 h-1.5 rotate-45 bg-gold"></span>
+        <span class="text-[11px] uppercase tracking-[0.3em] text-gold">Mandate &amp; Asset Consultation</span>
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-serif text-white leading-tight mb-6">
+        Architecting <span class="text-gold-gradient italic">High-Yield Hospitality</span> Landmarks
+      </h2>
+      <p class="text-slate-300 max-w-2xl mx-auto text-base md:text-lg font-light leading-relaxed mb-10">
+        Engage PRG Hospitality for feasibility intelligence, pre-opening mobilization, culinary concept engineering, and owner-aligned asset governance.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="contact.html" class="px-9 py-4 btn-gold-gradient text-abyss text-xs uppercase tracking-[0.22em] font-bold transition-all">
+          Initiate Executive Dialogue
+        </a>
+        <a href="approach.html" class="px-9 py-4 border border-gold/40 bg-abyss/60 text-white text-xs uppercase tracking-[0.22em] font-semibold hover:border-gold hover:text-gold transition-all">
+          Explore 5-Stage Blueprint
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-abyss text-slate-400 border-t border-gold/15">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid grid-cols-1 md:grid-cols-12 gap-12">
+      <div class="md:col-span-4 space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 border border-gold flex items-center justify-center font-display text-gold font-bold text-sm">PRG</div>
+          <div>
+            <span class="block font-display text-white text-base tracking-[0.18em]">PRG HOSPITALITY</span>
+            <span class="block text-[9px] uppercase tracking-[0.28em] text-gold">Strategic Asset Advisory</span>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed text-slate-400">
+          Transforming real estate vision into enduring hospitality performance through analytical precision, spatial programming, and operational rigor.
+        </p>
+        <div class="flex items-center gap-3 pt-2">
+          <span class="px-3 py-1 border border-gold/25 text-[10px] uppercase tracking-widest text-gold">Feasibility</span>
+          <span class="px-3 py-1 border border-gold/25 text-[10px] uppercase tracking-widest text-gold">Pre-Opening</span>
+          <span class="px-3 py-1 border border-gold/25 text-[10px] uppercase tracking-widest text-gold">Asset Audits</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-2">
+        <h4 class="text-white text-xs uppercase tracking-[0.22em] font-semibold mb-5">Pages</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="index.html" class="hover:text-gold transition-colors">Home</a></li>
+          <li><a href="about.html" class="hover:text-gold transition-colors">About Us</a></li>
+          <li><a href="services.html" class="hover:text-gold transition-colors">Services</a></li>
+          <li><a href="sectors.html" class="hover:text-gold transition-colors">Sectors</a></li>
+          <li><a href="approach.html" class="hover:text-gold transition-colors">Approach</a></li>
+          <li><a href="contact.html" class="hover:text-gold transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <h4 class="text-white text-xs uppercase tracking-[0.22em] font-semibold mb-5">Advisory Modules</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="services.html#feasibility" class="hover:text-gold transition-colors">Market &amp; Financial Feasibility</a></li>
+          <li><a href="services.html#preopening" class="hover:text-gold transition-colors">Pre-Opening &amp; Technical Audits</a></li>
+          <li><a href="services.html#culinary" class="hover:text-gold transition-colors">Culinary &amp; Bar Architecture</a></li>
+          <li><a href="services.html#brand" class="hover:text-gold transition-colors">Operator RFP &amp; HMA Structuring</a></li>
+          <li><a href="services.html#asset" class="hover:text-gold transition-colors">Asset Management &amp; Turnaround</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <h4 class="text-white text-xs uppercase tracking-[0.22em] font-semibold mb-5">Advisory Desk</h4>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start gap-2.5">
+            <span class="text-gold">&#9670;</span>
+            <span>Corporate Advisory Suite, Hospitality &amp; Commercial District, India</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="text-gold">&#9670;</span>
+            <a href="mailto:advisory@prghospitality.com" class="hover:text-gold transition-colors">advisory@prghospitality.com</a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="text-gold">&#9670;</span>
+            <span>Mon – Sat &bull; 09:30 – 18:30 IST</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-6 px-6 lg:px-10 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
+      <p>&copy; 2026 PRG Hospitality Advisory. All Rights Reserved.</p>
+      <p class="mt-2 sm:mt-0 text-gold/70">Architectural Poise &bull; Commercial Discipline &bull; Asset Value</p>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {{
+      btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    }}
+  </script>
+</body>
+</html>
