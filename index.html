@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home | PRG Hospitality — F&B & Sourcing Advisory</title>
+  <title>Home | PRG Hospitality — F&B, Sourcing & IT Automation</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,21 +87,47 @@
       box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.75), 0 0 28px rgba(212, 175, 55, 0.14);
     }
 
-    /* Subtle Floating & Pulse Animations */
+    /* Moving & Kinetic Graphics Animations */
     @keyframes slowSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    .animate-slow-spin {
-      animation: slowSpin 48s linear infinite;
+    @keyframes reverseSpin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
     }
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+      50% { transform: translateY(-12px); }
     }
-    .animate-float {
-      animation: floatSlow 6s ease-in-out infinite;
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); opacity: 0.35; }
+      50% { transform: scale(1.18); opacity: 0.75; }
     }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes scanBeam {
+      0%, 100% { transform: translateY(0px); opacity: 0.3; }
+      50% { transform: translateY(150px); opacity: 0.9; }
+    }
+
+    .animate-slow-spin { animation: slowSpin 42s linear infinite; }
+    .animate-reverse-spin { animation: reverseSpin 32s linear infinite; }
+    .animate-float { animation: floatSlow 6.5s ease-in-out infinite; }
+    .animate-pulse-orb { animation: pulseOrb 5s ease-in-out infinite; }
+    .animate-dash-flow { animation: dashFlow 2.6s linear infinite; }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+    .animate-scan-beam { animation: scanBeam 5.5s ease-in-out infinite; }
   </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-abyss">
@@ -110,17 +136,18 @@
   <header class="fixed top-0 inset-x-0 z-50 bg-abyss/90 backdrop-blur-xl border-b border-gold/20">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 h-22 py-3 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3.5 group">
-        <!-- Custom SVG Architectural Monogram -->
         <div class="relative w-12 h-12 flex items-center justify-center">
-          <svg viewBox="0 0 48 48" class="w-12 h-12 text-gold">
-            <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.4" class="group-hover:scale-95 transition-transform origin-center"/>
-            <rect x="9" y="9" width="30" height="30" fill="none" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.6"/>
+          <svg viewBox="0 0 48 48" class="w-12 h-12 text-gold animate-slow-spin">
+            <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          <svg viewBox="0 0 48 48" class="w-12 h-12 text-goldbright/60 absolute inset-0">
+            <rect x="10" y="10" width="28" height="28" fill="none" stroke="currentColor" stroke-width="0.9"/>
           </svg>
           <span class="relative font-display text-xs font-bold tracking-widest text-goldbright">PRG</span>
         </div>
         <div>
           <span class="block font-display text-white text-lg sm:text-xl tracking-[0.16em] leading-none">PRG HOSPITALITY</span>
-          <span class="block text-[11px] uppercase tracking-[0.26em] text-gold mt-1.5 font-semibold">F&amp;B Operations &bull; Sourcing</span>
+          <span class="block text-[11px] uppercase tracking-[0.26em] text-gold mt-1.5 font-semibold">F&amp;B &bull; Sourcing &bull; IT Automation</span>
         </div>
       </a>
 
@@ -150,58 +177,69 @@
     </div>
   </header>
 
-  <!-- Hero Section with Architectural SVG Overlay -->
+  <!-- Hero Section with Kinetic Dual-Ring Wireframe & Glowing Orbs -->
   <section class="relative min-h-screen flex items-center pt-22 bg-abyss blueprint-grid overflow-hidden">
     <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=85" alt="Luxury Hotel Atrium Architecture" class="absolute inset-0 w-full h-full object-cover opacity-35 scale-105" />
     <div class="absolute inset-0 bg-gradient-to-r from-abyss via-abyss/90 to-abyss/45"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-abyss via-transparent to-abyss/60"></div>
 
-    <!-- Floating Architectural Wireframe Graphic on Right -->
-    <div class="hidden xl:block absolute right-10 top-1/2 -translate-y-1/2 w-[490px] h-[490px] pointer-events-none animate-float">
-      <svg viewBox="0 0 420 420" class="w-full h-full">
+    <!-- Animated Ambient Glow Orbs -->
+    <div class="absolute top-28 right-24 w-72 h-72 rounded-full bg-gold/15 blur-3xl pointer-events-none animate-pulse-orb"></div>
+    <div class="absolute bottom-16 left-12 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl pointer-events-none animate-pulse-orb" style="animation-delay: 2s;"></div>
+
+    <!-- Floating Kinetic Wireframe Graphic on Right -->
+    <div class="hidden xl:block absolute right-10 top-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none animate-float">
+      <svg viewBox="0 0 440 440" class="w-full h-full">
         <defs>
           <linearGradient id="goldWire" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#F8E5A6" stop-opacity="0.92"/>
-            <stop offset="100%" stop-color="#8C6D1F" stop-opacity="0.22"/>
+            <stop offset="0%" stop-color="#F8E5A6" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#8C6D1F" stop-opacity="0.24"/>
           </linearGradient>
         </defs>
-        <circle cx="210" cy="210" r="196" fill="none" stroke="url(#goldWire)" stroke-width="1.1" stroke-dasharray="6 6"/>
-        <circle cx="210" cy="210" r="154" fill="none" stroke="url(#goldWire)" stroke-width="0.9"/>
-        <polygon points="210,24 396,210 210,396 24,210" fill="none" stroke="url(#goldWire)" stroke-width="1.3"/>
-        <rect x="92" y="92" width="236" height="236" fill="none" stroke="url(#goldWire)" stroke-width="1"/>
-        <line x1="210" y1="10" x2="210" y2="410" stroke="#D4AF37" stroke-opacity="0.28" stroke-width="0.9"/>
-        <line x1="10" y1="210" x2="410" y2="210" stroke="#D4AF37" stroke-opacity="0.28" stroke-width="0.9"/>
-        <!-- Node Points -->
-        <circle cx="210" cy="24" r="5" fill="#F8E5A6"/>
-        <circle cx="396" cy="210" r="5" fill="#F8E5A6"/>
-        <circle cx="210" cy="396" r="5" fill="#F8E5A6"/>
-        <circle cx="24" cy="210" r="5" fill="#F8E5A6"/>
-        <text x="210" y="204" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="18" font-weight="700" letter-spacing="3.5">PRG F&amp;B</text>
-        <text x="210" y="226" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" letter-spacing="2.5">CULINARY &bull; SOURCING &bull; SUPPLY</text>
+        <g style="transform-origin: 220px 220px;" class="animate-slow-spin">
+          <circle cx="220" cy="220" r="204" fill="none" stroke="url(#goldWire)" stroke-width="1.2" stroke-dasharray="8 8"/>
+          <polygon points="220,28 412,220 220,412 28,220" fill="none" stroke="url(#goldWire)" stroke-width="1.3"/>
+          <circle cx="220" cy="28" r="5.5" fill="#F8E5A6"/>
+          <circle cx="412" cy="220" r="5.5" fill="#F8E5A6"/>
+          <circle cx="220" cy="412" r="5.5" fill="#F8E5A6"/>
+          <circle cx="28" cy="220" r="5.5" fill="#F8E5A6"/>
+        </g>
+        <g style="transform-origin: 220px 220px;" class="animate-reverse-spin">
+          <circle cx="220" cy="220" r="156" fill="none" stroke="url(#goldWire)" stroke-width="1" stroke-dasharray="12 6"/>
+          <rect x="108" y="108" width="224" height="224" fill="none" stroke="url(#goldWire)" stroke-width="1"/>
+        </g>
+        <line x1="220" y1="16" x2="220" y2="424" stroke="#D4AF37" stroke-opacity="0.24" stroke-width="0.9"/>
+        <line x1="16" y1="220" x2="424" y2="220" stroke="#D4AF37" stroke-opacity="0.24" stroke-width="0.9"/>
+        <text x="220" y="213" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="19" font-weight="700" letter-spacing="3.5">PRG OPS</text>
+        <text x="220" y="236" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" letter-spacing="2.2">F&amp;B &bull; SOURCING &bull; IT AUTO</text>
       </svg>
     </div>
 
     <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-24 w-full">
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-3 px-4 py-2 border border-gold/45 bg-obsidian/85 backdrop-blur-md mb-7">
-          <span class="w-2.5 h-2.5 rotate-45 bg-goldbright"></span>
-          <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">F&amp;B Operations &bull; Culinary Sourcing &bull; Supply Chain</span>
+          <span class="w-2.5 h-2.5 rotate-45 bg-goldbright animate-ping"></span>
+          <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">F&amp;B Operations &bull; Culinary Sourcing &bull; IT Automation</span>
         </div>
 
         <h1 class="text-5xl sm:text-6xl lg:text-7xl font-serif text-white leading-[1.08] mb-7 font-bold">
-          Precision <span class="text-gold-gradient italic">F&amp;B &amp; Sourcing</span> Across Every Sector.
+          F&amp;B, Sourcing &amp; <span class="text-gold-gradient italic">IT Automation</span> Built to Scale.
         </h1>
 
-        <p class="text-xl sm:text-2xl text-slate-200 font-normal leading-relaxed mb-10 max-w-2xl">
-          PRG Hospitality specializes exclusively in food and beverage operations and ingredient sourcing—engineering compliant kitchens, cold-chain procurement, and reliable F&amp;B supply across hospitality, healthcare, IT data centers, and corporate offices.
+        <p class="text-xl sm:text-2xl text-slate-200 font-normal leading-relaxed mb-8 max-w-2xl">
+          PRG Hospitality combines specialized food and beverage workflows, vetted ingredient sourcing, and end-to-end IT automation—including telemetry monitoring, automated replenishment alerts, and multi-site operational reporting—across hospitality, healthcare, IT data centers, and corporate offices.
+        </p>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-10 max-w-2xl">
+          Whether optimizing banquet yields and outlet beverage par levels in hotels, enforcing therapeutic diet sourcing and tray-line accuracy in hospitals, provisioning 24/7 shift meal kits away from technical server zones in data centers, or speeding lunch throughput and pantry restocking in corporate offices, every process is backed by disciplined procurement and automated digital controls.
         </p>
 
         <div class="flex flex-wrap gap-4">
-          <a href="#fnb-sectors" class="px-8 py-4 btn-gold-gradient text-abyss text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold transition-all">
-            Explore F&amp;B Sectors
+          <a href="#sector-depth" class="px-8 py-4 btn-gold-gradient text-abyss text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold transition-all">
+            Explore Sector Depth
           </a>
-          <a href="#sourcing-matrix" class="px-8 py-4 border border-gold/45 bg-obsidian/80 text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
-            View Sourcing Standards
+          <a href="#it-automation" class="px-8 py-4 border border-gold/45 bg-obsidian/80 text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
+            IT Automation &amp; Sourcing
           </a>
         </div>
       </div>
@@ -213,20 +251,20 @@
             <span class="text-4xl font-display font-bold text-goldbright">04</span>
             <svg class="w-7 h-7 text-goldbright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" stroke-width="1.5"/><rect x="14" y="3" width="7" height="7" stroke-width="1.5"/><rect x="3" y="14" width="7" height="7" stroke-width="1.5"/><rect x="14" y="14" width="7" height="7" stroke-width="1.5"/></svg>
           </div>
-          <p class="text-sm uppercase tracking-[0.16em] text-white font-bold">F&amp;B Sector Focus</p>
+          <p class="text-sm uppercase tracking-[0.16em] text-white font-bold">Core Sector Verticals</p>
           <p class="text-sm text-slate-300 mt-1">Hotels, healthcare, IT &amp; offices</p>
           <div class="mt-4 h-2 bg-abyss border border-gold/25 overflow-hidden">
-            <div class="h-full w-full bg-gradient-to-r from-gold to-goldbright"></div>
+            <div class="h-full w-full bg-gradient-to-r from-gold to-goldbright animate-pulse"></div>
           </div>
         </div>
 
         <div class="glass-panel p-6">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-4xl font-display font-bold text-goldbright">100%</span>
-            <svg class="w-7 h-7 text-goldbright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" stroke-width="1.5"/></svg>
+            <span class="text-4xl font-display font-bold text-goldbright">AUTO</span>
+            <svg class="w-7 h-7 text-goldbright animate-spin" style="animation-duration: 14s;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" stroke-width="1.5"/></svg>
           </div>
-          <p class="text-sm uppercase tracking-[0.16em] text-white font-bold">F&amp;B &amp; Sourcing Only</p>
-          <p class="text-sm text-slate-300 mt-1">Menus, kitchens &amp; vendor audits</p>
+          <p class="text-sm uppercase tracking-[0.16em] text-white font-bold">IT &amp; Workflow Automation</p>
+          <p class="text-sm text-slate-300 mt-1">Stock triggers, sync &amp; telemetry</p>
           <div class="mt-4 h-2 bg-abyss border border-gold/25 overflow-hidden">
             <div class="h-full w-full bg-gradient-to-r from-gold to-goldbright"></div>
           </div>
@@ -238,7 +276,7 @@
             <svg class="w-7 h-7 text-goldbright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke-width="1.5"/></svg>
           </div>
           <p class="text-sm uppercase tracking-[0.16em] text-white font-bold">Shift &amp; Ward Coverage</p>
-          <p class="text-sm text-slate-300 mt-1">Round-the-clock F&amp;B continuity</p>
+          <p class="text-sm text-slate-300 mt-1">Round-the-clock operational continuity</p>
           <div class="mt-4 h-2 bg-abyss border border-gold/25 overflow-hidden">
             <div class="h-full w-11/12 bg-gradient-to-r from-gold to-goldbright"></div>
           </div>
@@ -250,7 +288,7 @@
             <svg class="w-7 h-7 text-goldbright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 19h16M7 15V9m5 6V5m5 10v-7" stroke-width="1.7" stroke-linecap="round"/></svg>
           </div>
           <p class="text-sm uppercase tracking-[0.16em] text-white font-bold">Traceable Sourcing</p>
-          <p class="text-sm text-slate-300 mt-1">Cold-chain &amp; food safety logs</p>
+          <p class="text-sm text-slate-300 mt-1">Cold-chain &amp; vendor compliance</p>
           <div class="mt-4 h-2 bg-abyss border border-gold/25 overflow-hidden">
             <div class="h-full w-11/12 bg-gradient-to-r from-gold to-goldbright"></div>
           </div>
@@ -259,118 +297,365 @@
     </div>
   </section>
 
-  <!-- F&B & Sourcing Across Four Core Sectors -->
-  <section id="fnb-sectors" class="py-24 bg-obsidian blueprint-grid border-t border-gold/15">
+  <!-- Continuous Moving Capability Ticker -->
+  <div class="bg-obsidian border-y border-gold/25 py-3.5 overflow-hidden">
+    <div class="animate-marquee flex items-center gap-10 text-xs uppercase tracking-[0.24em] text-goldbright font-bold whitespace-nowrap">
+      <span>&#9670; BANQUET &amp; BUFFET YIELD ENGINEERING</span>
+      <span>&#9670; THERAPEUTIC &amp; ALLERGEN DIETARY SOURCING</span>
+      <span>&#9670; 24/7 DATA CENTER SHIFT MEAL KITS</span>
+      <span>&#9670; CORPORATE LUNCH THROUGHPUT &amp; PANTRIES</span>
+      <span>&#9670; AUTOMATED TELEMETRY &amp; LOG SYNC</span>
+      <span>&#9670; COLD-CHAIN &amp; VENDOR SLA AUDITS</span>
+      <span>&#9670; BANQUET &amp; BUFFET YIELD ENGINEERING</span>
+      <span>&#9670; THERAPEUTIC &amp; ALLERGEN DIETARY SOURCING</span>
+      <span>&#9670; 24/7 DATA CENTER SHIFT MEAL KITS</span>
+      <span>&#9670; CORPORATE LUNCH THROUGHPUT &amp; PANTRIES</span>
+      <span>&#9670; AUTOMATED TELEMETRY &amp; LOG SYNC</span>
+      <span>&#9670; COLD-CHAIN &amp; VENDOR SLA AUDITS</span>
+    </div>
+  </div>
+
+  <!-- Animated Sourcing, Cold-Chain & IT Automation Pipeline Diagram (Custom SVG) -->
+  <section id="pipeline-graphic" class="py-22 bg-obsidian blueprint-grid border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div>
+          <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-2">Animated Workflow Architecture</p>
+          <h2 class="text-3xl md:text-4xl font-serif text-white font-bold">Sourcing, Cold-Chain &amp; Automation Flow</h2>
+        </div>
+        <p class="text-slate-300 max-w-md text-sm sm:text-base leading-relaxed">
+          Live animated data-flow lines connect supplier audits, chilled/frozen dock verification, sector F&amp;B execution, and automated IT telemetry.
+        </p>
+      </div>
+
+      <div class="glass-panel p-6 sm:p-8 overflow-x-auto relative">
+        <svg viewBox="0 0 1120 225" class="w-full min-w-[780px] h-auto">
+          <defs>
+            <linearGradient id="pipeGold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#F8E5A6"/>
+            </linearGradient>
+          </defs>
+          <!-- Animated Flowing Connectors -->
+          <line x1="175" y1="84" x2="310" y2="84" stroke="url(#pipeGold)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
+          <polygon points="310,79 322,84 310,89" fill="#F8E5A6"/>
+
+          <line x1="475" y1="84" x2="610" y2="84" stroke="url(#pipeGold)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
+          <polygon points="610,79 622,84 610,89" fill="#F8E5A6"/>
+
+          <line x1="775" y1="84" x2="910" y2="84" stroke="url(#pipeGold)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
+          <polygon points="910,79 922,84 910,89" fill="#F8E5A6"/>
+
+          <!-- Stage 1 -->
+          <rect x="20" y="26" width="155" height="116" rx="6" fill="#0B101D" stroke="#D4AF37" stroke-width="1.5"/>
+          <text x="97" y="54" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="12" font-weight="700">01 / SOURCING</text>
+          <text x="97" y="78" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Vendor &amp; Spec Audit</text>
+          <text x="97" y="100" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Licenses &bull; Batch Lots</text>
+          <text x="97" y="122" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">DUAL-SOURCE SLA</text>
+
+          <!-- Stage 2 -->
+          <rect x="322" y="26" width="153" height="116" rx="6" fill="#0B101D" stroke="#D4AF37" stroke-width="1.5"/>
+          <text x="398" y="54" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="12" font-weight="700">02 / COLD CHAIN</text>
+          <text x="398" y="78" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Dock &amp; Temp Check</text>
+          <text x="398" y="100" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="11">0&deg;C&ndash;4&deg;C &bull; -18&deg;C Frozen</text>
+          <text x="398" y="122" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">FIFO &amp; ALLERGEN GATE</text>
+
+          <!-- Stage 3 -->
+          <rect x="622" y="26" width="153" height="116" rx="6" fill="#0B101D" stroke="#D4AF37" stroke-width="1.5"/>
+          <text x="698" y="54" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="12" font-weight="700">03 / SECTOR F&amp;B</text>
+          <text x="698" y="78" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Prep &amp; Meal Cadence</text>
+          <text x="698" y="100" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Trays &bull; Shifts &bull; Buffets</text>
+          <text x="698" y="122" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">HYGIENE &amp; ZONE RULES</text>
+
+          <!-- Stage 4 -->
+          <rect x="922" y="26" width="178" height="116" rx="6" fill="#0B101D" stroke="#F8E5A6" stroke-width="1.8"/>
+          <text x="1011" y="54" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="12" font-weight="700">04 / IT AUTOMATION</text>
+          <text x="1011" y="78" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Telemetry &amp; Triggers</text>
+          <text x="1011" y="100" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Par Alerts &bull; Log Sync</text>
+          <text x="1011" y="122" text-anchor="middle" fill="#F8E5A6" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">AUTOMATED REPORTING</text>
+
+          <!-- Bottom Telemetry Bar -->
+          <rect x="20" y="164" width="1080" height="38" rx="4" fill="#060911" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1"/>
+          <text x="560" y="188" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">
+            CONTINUOUS AUTOMATION LAYER: SENSOR &amp; COLD-CHAIN LOGGING &bull; LOW-PAR REORDER TRIGGERS &bull; MULTI-SITE DASHBOARD SYNC &bull; SLA EXCEPTION ALERTS
+          </text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Sector Filter & Side-by-Side Comparison Matrix -->
+  <section id="sector-explorer" class="py-22 bg-obsidian blueprint-grid border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+        <div>
+          <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-3">Interactive Sector &amp; Automation Explorer</p>
+          <h2 class="text-3xl md:text-5xl font-serif text-white font-bold">Filter F&amp;B, Sourcing &amp; Automation by Sector</h2>
+        </div>
+        <div class="flex flex-wrap gap-2.5" id="sector-filter-bar" role="group" aria-label="Sector filter">
+          <button type="button" data-filter="all" class="filter-btn px-4 py-2.5 text-xs uppercase tracking-[0.18em] font-bold border border-gold bg-gold text-abyss transition-all">All Sectors</button>
+          <button type="button" data-filter="hospitality" class="filter-btn px-4 py-2.5 text-xs uppercase tracking-[0.18em] font-bold border border-gold/40 bg-abyss/80 text-slate-200 hover:border-goldbright hover:text-goldbright transition-all">Hospitality</button>
+          <button type="button" data-filter="healthcare" class="filter-btn px-4 py-2.5 text-xs uppercase tracking-[0.18em] font-bold border border-gold/40 bg-abyss/80 text-slate-200 hover:border-goldbright hover:text-goldbright transition-all">Healthcare</button>
+          <button type="button" data-filter="it-datacenter" class="filter-btn px-4 py-2.5 text-xs uppercase tracking-[0.18em] font-bold border border-gold/40 bg-abyss/80 text-slate-200 hover:border-goldbright hover:text-goldbright transition-all">IT &amp; Data Centers</button>
+          <button type="button" data-filter="corporate" class="filter-btn px-4 py-2.5 text-xs uppercase tracking-[0.18em] font-bold border border-gold/40 bg-abyss/80 text-slate-200 hover:border-goldbright hover:text-goldbright transition-all">Corporate Offices</button>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="glass-panel overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[780px]">
+          <thead>
+            <tr class="border-b border-gold/30 bg-abyss/70 text-xs uppercase tracking-[0.18em] text-goldbright">
+              <th class="py-4 px-5 font-bold">Sector</th>
+              <th class="py-4 px-5 font-bold">F&amp;B &amp; Meal Cadence</th>
+              <th class="py-4 px-5 font-bold">Sourcing &amp; Safety Priority</th>
+              <th class="py-4 px-5 font-bold">IT Automation &amp; Telemetry</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-sm text-slate-200">
+            <tr class="sector-row hover:bg-white/[0.03] transition-colors" data-sector="hospitality">
+              <td class="py-4 px-5 font-serif text-white font-bold">01 / Hospitality</td>
+              <td class="py-4 px-5">Banquet waves, buffets, specialty outlets &amp; bar service</td>
+              <td class="py-4 px-5">Yield-costed perishables, spirits/mixers &amp; cold-chain FIFO</td>
+              <td class="py-4 px-5">Cover-driven prep &amp; par alerts, banquet waste tracking</td>
+            </tr>
+            <tr class="sector-row hover:bg-white/[0.03] transition-colors" data-sector="healthcare">
+              <td class="py-4 px-5 font-serif text-white font-bold">02 / Healthcare</td>
+              <td class="py-4 px-5">Clinical therapeutic trays, inpatient nutrition &amp; staff dining</td>
+              <td class="py-4 px-5">Low-sodium, renal, diabetic &amp; allergen-free batch verification</td>
+              <td class="py-4 px-5">Automated cold-holding alerts, tray-audit &amp; sanitation logs</td>
+            </tr>
+            <tr class="sector-row hover:bg-white/[0.03] transition-colors" data-sector="it-datacenter">
+              <td class="py-4 px-5 font-serif text-white font-bold">03 / IT &amp; Data Centers</td>
+              <td class="py-4 px-5">24/7 NOC night shifts, maintenance windows &amp; incident kits</td>
+              <td class="py-4 px-5">Shelf-stable/hot-hold kits, spill-safe packs &amp; non-server zones</td>
+              <td class="py-4 px-5">Automated pantry restock triggers, SFTP/log sync &amp; telemetry</td>
+            </tr>
+            <tr class="sector-row hover:bg-white/[0.03] transition-colors" data-sector="corporate">
+              <td class="py-4 px-5 font-serif text-white font-bold">04 / Corporate Offices</td>
+              <td class="py-4 px-5">Midday lunch peaks, floor pantries &amp; meeting/town-hall F&amp;B</td>
+              <td class="py-4 px-5">Fast grab-and-go inputs, coffee/tea/hydration &amp; catering specs</td>
+              <td class="py-4 px-5">Hybrid headcount ordering, pantry refill &amp; SLA reporting</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rich, Extended Sector-Specific F&B Depth Across Four Core Sectors -->
+  <section id="sector-depth" class="py-24 bg-abyss blueprint-grid">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
         <div>
-          <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-3">F&amp;B &amp; Sourcing Verticals</p>
-          <h2 class="text-4xl md:text-5xl font-serif text-white font-bold">Sector-Specific F&amp;B &amp; Sourcing</h2>
+          <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-3">Extended Sector-Specific F&amp;B Depth</p>
+          <h2 class="text-4xl md:text-5xl font-serif text-white font-bold">Operational F&amp;B &amp; Sourcing by Sector</h2>
         </div>
         <p class="text-slate-300 max-w-md text-base leading-relaxed">
-          Tailored food and beverage operations, kitchen workflows, and ingredient sourcing strictly for hospitality, healthcare, IT data centers, and corporate offices.
+          Comprehensive food, beverage, and ingredient sourcing playbooks engineered for hospitality, healthcare, IT data centers, and corporate offices.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- Sector 1: Hospitality F&B & Sourcing -->
-        <div class="glass-panel overflow-hidden flex flex-col">
+        <!-- Sector 1: Hospitality -->
+        <div class="glass-panel sector-card overflow-hidden flex flex-col" data-sector="hospitality">
           <div class="relative h-56 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85" alt="Hospitality Dining and Kitchen Operations" class="w-full h-full object-cover opacity-80" />
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85" alt="Hospitality Banquet, Buffet and Bar Operations" class="w-full h-full object-cover opacity-80" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
-            <span class="absolute top-4 left-4 px-3.5 py-1.5 bg-abyss/90 border border-gold/45 text-xs uppercase tracking-[0.2em] text-goldbright font-bold">01 / Hospitality F&amp;B</span>
+            <span class="absolute top-4 left-4 px-3.5 py-1.5 bg-abyss/90 border border-gold/45 text-xs uppercase tracking-[0.2em] text-goldbright font-bold">01 / Hospitality</span>
           </div>
-          <div class="p-8 flex-1 flex flex-col justify-between space-y-5">
-            <div>
-              <h3 class="text-2xl font-serif text-white mb-3 font-bold">Hotels, Resorts &amp; Banquet F&amp;B Sourcing</h3>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">
-                End-to-end food and beverage concept execution, specialty dining, banquet volume forecasting, and multi-tier vendor sourcing for hotels and resorts.
+          <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <h3 class="text-2xl font-serif text-white font-bold">Hospitality: Banquet Yields, Bar Sourcing &amp; Prep Cadence</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Hospitality food and beverage operations manage fluctuating banquet headcounts, multi-course buffet lines, specialty restaurants, and high-margin beverage programs. We build yield models, vendor allocations, and staggered prep schedules so kitchens deliver consistent quality and margins without excess perishable waste.
               </p>
-              <ul class="space-y-2.5 text-sm text-slate-200">
-                <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Menu &amp; Recipe Costing:</strong> Standard yield testing, portion specs, and seasonal ingredient sourcing.</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Cold-Chain &amp; Dry Goods:</strong> Vetted perishables, specialty beverages, and backup supplier contracts.</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Banquet &amp; Outlet Readiness:</strong> High-throughput prep lines, par stock controls, and receiving checks.</span></li>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                From conference banquets and wedding galas to lobby bars and pool lounges, our sourcing and kitchen workflows align ingredient availability, par stock buffers, and service timing with real occupancy and event schedules.
+              </p>
+              <ul class="space-y-3 text-sm text-slate-200">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-goldbright font-bold">&#9670;</span>
+                  <span><strong>Banquet &amp; Buffet Yield Planning:</strong> Raw-to-cooked yield matrices, cover-based par sheets, staged batch replenishment triggers, chafing/holding time limits, and trim/leftover reuse rules across live stations, banquets, and buffets.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-goldbright font-bold">&#9670;</span>
+                  <span><strong>Outlet Beverage &amp; Bar Sourcing:</strong> Vetted sourcing and par control for spirits, wines, craft mixers, specialty coffee, fresh juices, crystal-clear ice, garnish produce, and bar consumables across lounges, bars, and banquet service.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-goldbright font-bold">&#9670;</span>
+                  <span><strong>High-Turnover Prep Scheduling:</strong> Staggered mise-en-place waves, rapid blast-chilling windows, station handover checklists, and pre-service line readiness timed to peak arrivals, dining seatings, and event runs.</span>
+                </li>
               </ul>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-goldbright font-bold">
-              <a href="services.html#culinary" class="hover:underline">F&amp;B Culinary Specs &rarr;</a>
+              <a href="services.html#culinary" class="hover:underline">Hospitality F&amp;B Specifications &rarr;</a>
             </div>
           </div>
         </div>
 
-        <!-- Sector 2: Healthcare Dietary F&B & Sourcing -->
-        <div class="glass-panel overflow-hidden flex flex-col">
+        <!-- Sector 2: Healthcare -->
+        <div class="glass-panel sector-card overflow-hidden flex flex-col" data-sector="healthcare">
           <div class="relative h-56 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=85" alt="Healthcare Dietary and Meal Preparation" class="w-full h-full object-cover opacity-80" />
+            <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=85" alt="Healthcare Therapeutic Diet and Tray-Line Operations" class="w-full h-full object-cover opacity-80" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
-            <span class="absolute top-4 left-4 px-3.5 py-1.5 bg-abyss/90 border border-gold/45 text-xs uppercase tracking-[0.2em] text-goldbright font-bold">02 / Healthcare Dietary</span>
+            <span class="absolute top-4 left-4 px-3.5 py-1.5 bg-abyss/90 border border-gold/45 text-xs uppercase tracking-[0.2em] text-goldbright font-bold">02 / Healthcare</span>
           </div>
-          <div class="p-8 flex-1 flex flex-col justify-between space-y-5">
-            <div>
-              <h3 class="text-2xl font-serif text-white mb-3 font-bold">Hospital Dietary &amp; Clinical F&amp;B Sourcing</h3>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">
-                Therapeutic meal workflows, allergen-safe ingredient sourcing, and strict sanitation controls supporting dietitians and inpatient nutrition across healthcare facilities.
+          <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <h3 class="text-2xl font-serif text-white font-bold">Healthcare: Therapeutic Sourcing, Tray Accuracy &amp; Hygiene</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Healthcare F&amp;B operations support patient recovery, clinical nutrition plans, and visitor/staff dining where ingredient precision and sanitation are critical. We structure therapeutic ingredient sourcing, tray-line verification, and strict kitchen hygiene workflows alongside clinical dietary guidance.
               </p>
-              <ul class="space-y-2.5 text-sm text-slate-200">
-                <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Therapeutic &amp; Allergen Sourcing:</strong> Verified low-sodium, diabetic, texture-modified, and allergen-free inputs.</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Cross-Contamination Controls:</strong> Color-coded prep zones, raw-to-ready separation, and tray-label accuracy.</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Compliance &amp; Traceability:</strong> Licensed suppliers, handler hygiene records, and temperature logs.</span></li>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Every stage—from supplier batch verification and allergen segregation to tray assembly and ward delivery—is designed to minimize dietary errors, cross-contact risks, and foodborne hazards.
+              </p>
+              <ul class="space-y-3 text-sm text-slate-200">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-goldbright font-bold">&#9670;</span>
+                  <span><strong>Special &amp; Therapeutic Diet Ingredient Sourcing:</strong> Verified low-sodium, renal, diabetic, texture-modified, and allergen-free ingredients with clear nutritional/ingredient specs and strict no-unapproved-substitution rules.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-goldbright font-bold">&#9670;</span>
+                  <span><strong>Tray-Line Accuracy Checks:</strong> Diet-order ticket matching, calibrated portion weights, explicit allergen and consistency tags, and dual-check tray release before ward dispatch.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-goldbright font-bold">&#9670;</span>
+                  <span><strong>Strict Hygiene &amp; Sanitation Protocols:</strong> Segregated allergen and clinical prep stations, color-coded utensils, verified sanitizer logs, continuous hot/cold holding checks, and scheduled sanitation audits.</span>
+                </li>
               </ul>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-goldbright font-bold">
-              <a href="sectors.html" class="hover:underline">Healthcare F&amp;B Standards &rarr;</a>
+              <a href="sectors.html" class="hover:underline">Healthcare Dietary &amp; Safety Standards &rarr;</a>
             </div>
           </div>
         </div>
 
-        <!-- Sector 3: IT & Data Center F&B Sourcing -->
-        <div class="glass-panel overflow-hidden flex flex-col">
+        <!-- Sector 3: IT & Data Centers -->
+        <div class="glass-panel sector-card overflow-hidden flex flex-col" data-sector="it-datacenter">
           <div class="relative h-56 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85" alt="24/7 Data Center and Tech Campus Dining" class="w-full h-full object-cover opacity-80" />
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85" alt="IT and Data Center Shift Meal Kits and Pantry Operations" class="w-full h-full object-cover opacity-80" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
             <span class="absolute top-4 left-4 px-3.5 py-1.5 bg-abyss/90 border border-gold/45 text-xs uppercase tracking-[0.2em] text-goldbright font-bold">03 / IT &amp; Data Centers</span>
           </div>
-          <div class="p-8 flex-1 flex flex-col justify-between space-y-5">
-            <div>
-              <h3 class="text-2xl font-serif text-white mb-3 font-bold">24/7 Data Center &amp; IT Campus F&amp;B Sourcing</h3>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">
-                Continuous shift-aligned meal provisioning, rapid grab-and-go sourcing, and dedicated pantry restocking for NOC engineers, operations teams, and tech campuses.
+          <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <h3 class="text-2xl font-serif text-white font-bold">IT &amp; Data Centers: Shift Meal Kits, Restocking &amp; Zone Separation</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Data centers and 24/7 IT operations run continuous shifts, scheduled maintenance windows, and urgent incident responses when outside food outlets are closed. We engineer reliable shift meal sourcing, rapid restocking, and strict physical separation from sensitive technical rooms.
               </p>
-              <ul class="space-y-2.5 text-sm text-slate-200">
-                <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Night &amp; Shift Meal Sourcing:</strong> Shelf-stable, hot-hold, and quick-prep supplies for round-the-clock crews.</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Perimeter &amp; Pantry Rules:</strong> Controlled delivery drops and spill/moisture-safe packaging away from server zones.</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Automated Replenishment:</strong> Standing vendor schedules for beverages, snacks, and shift meal kits.</span></li>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Our workflows keep NOC engineers, field technicians, and operations teams well-provisioned across night shifts and escalations while protecting server halls, electrical rooms, and data corridors from spills, moisture, and pests.
+              </p>
+              <ul class="space-y-3 text-sm text-slate-200">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-goldbright font-bold">&#9670;</span>
+                  <span><strong>Night-Shift &amp; Emergency Crew Meal Kits:</strong> Pre-staged hot-hold, reheat-ready, and shelf-stable meal kits sourced for overnight shifts, planned maintenance cutovers, and critical incident response.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-goldbright font-bold">&#9670;</span>
+                  <span><strong>Grab-and-Go Beverage &amp; Snack Restocking:</strong> High-uptime sourcing and shift-change replenishment of coffee, electrolyte/hydration drinks, balanced snacks, and single-serve meals with shelf-life checks.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-goldbright font-bold">&#9670;</span>
+                  <span><strong>Food-Safe Handling &amp; Storage Away from Sensitive Technical Zones:</strong> Dedicated break and pantry zones outside server halls, sealed spill-resistant packaging, closed waste/pest controls, and security-aligned delivery protocols.</span>
+                </li>
               </ul>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-goldbright font-bold">
-              <a href="approach.html" class="hover:underline">Shift Sourcing Workflow &rarr;</a>
+              <a href="approach.html" class="hover:underline">24/7 Shift Sourcing Workflow &rarr;</a>
             </div>
           </div>
         </div>
 
-        <!-- Sector 4: Corporate Office F&B & Sourcing -->
-        <div class="glass-panel overflow-hidden flex flex-col">
+        <!-- Sector 4: Corporate Offices -->
+        <div class="glass-panel sector-card overflow-hidden flex flex-col" data-sector="corporate">
           <div class="relative h-56 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85" alt="Corporate Office Cafeteria and Beverage Service" class="w-full h-full object-cover opacity-80" />
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85" alt="Corporate Office Peak Lunch, Pantry and Catering Operations" class="w-full h-full object-cover opacity-80" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
             <span class="absolute top-4 left-4 px-3.5 py-1.5 bg-abyss/90 border border-gold/45 text-xs uppercase tracking-[0.2em] text-goldbright font-bold">04 / Corporate Offices</span>
           </div>
-          <div class="p-8 flex-1 flex flex-col justify-between space-y-5">
-            <div>
-              <h3 class="text-2xl font-serif text-white mb-3 font-bold">Corporate Cafeteria, Pantry &amp; Beverage Sourcing</h3>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">
-                Peak-hour dining flow, coffee and beverage sourcing, and balanced daily menus engineered for commercial offices and enterprise workplaces.
+          <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <h3 class="text-2xl font-serif text-white font-bold">Corporate Offices: Lunch Throughput, Pantries &amp; Event F&amp;B</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Corporate office dining and workplace pantries experience sharp midday peaks, hybrid occupancy swings, and frequent team meetings or town halls. We streamline counter throughput, beverage and pantry sourcing, and event catering workflows for smooth daily operations.
               </p>
-              <ul class="space-y-2.5 text-sm text-slate-200">
-                <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Peak-Hour Line Speed:</strong> Pre-portioned counters, grab-and-go stations, and rapid batch replenishment.</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Coffee &amp; Pantry Sourcing:</strong> Roasters, tea/dairy suppliers, hydration consumables, and meeting catering.</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Waste &amp; Cost Discipline:</strong> Demand-based ordering, portion tracking, and supplier SLA reviews.</span></li>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                By pairing demand-based ordering with fast service stations and consistent floor-pantry supply, offices reduce midday congestion, keep beverages stocked, and execute meeting F&amp;B on schedule.
+              </p>
+              <ul class="space-y-3 text-sm text-slate-200">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-goldbright font-bold">&#9670;</span>
+                  <span><strong>Peak Lunch-Rush Throughput:</strong> Parallel counter lines, pre-portioned grab-and-go meals, rapid hot/cold station turns, and occupancy-linked ordering to minimize queue wait times.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-goldbright font-bold">&#9670;</span>
+                  <span><strong>Pantry Coffee, Tea &amp; Hydration Sourcing:</strong> Contracted sourcing for coffee beans/machines, specialty teas, dairy and plant milks, filtered/bottled water, and pantry supplies with scheduled floor restocks.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-goldbright font-bold">&#9670;</span>
+                  <span><strong>Catered Meeting &amp; Town-Hall F&amp;B Workflows:</strong> Standard meeting, executive, and town-hall catering packages, clear dietary labels, headcount lock-in windows, and timely setup/clear-down routines.</span>
+                </li>
               </ul>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-goldbright font-bold">
-              <a href="contact.html" class="hover:underline">Request F&amp;B Sourcing Brief &rarr;</a>
+              <a href="contact.html" class="hover:underline">Request Corporate F&amp;B Brief &rarr;</a>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IT Automation, Telemetry & Operational Workflows with Scanning Graphic -->
+  <section id="it-automation" class="py-24 bg-obsidian blueprint-grid border-t border-gold/15 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-3">Digital &amp; Infrastructure Capabilities</p>
+          <h2 class="text-4xl md:text-5xl font-serif text-white font-bold">IT Automation &amp; Smart Operations</h2>
+        </div>
+        <p class="text-slate-300 max-w-md text-base leading-relaxed">
+          We also provide IT automation, automated telemetry dashboards, data log synchronization, and workflow alerts to eliminate manual bottlenecks across sites.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="glass-panel p-8 space-y-4 relative overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-goldbright to-transparent animate-scan-beam"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">AUTO 01 / TELEMETRY</span>
+            <svg class="w-6 h-6 text-goldbright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="text-xl font-serif text-white font-bold">Automated Telemetry &amp; Monitoring</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Scheduled sensor and operational log ingestion, live status dashboards, threshold alerts, and automated uptime/exception reporting across distributed sites.
+          </p>
+        </div>
+
+        <div class="glass-panel p-8 space-y-4 relative overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-goldbright to-transparent animate-scan-beam" style="animation-delay: 1.8s;"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">AUTO 02 / SYNC</span>
+            <svg class="w-6 h-6 text-goldbright animate-spin" style="animation-duration: 10s;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="text-xl font-serif text-white font-bold">Automated File &amp; Log Sync</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Rule-driven mirror synchronization, SFTP/cloud log transfers, automated backup verification, and repeatable script pipelines to keep records consistent.
+          </p>
+        </div>
+
+        <div class="glass-panel p-8 space-y-4 relative overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-goldbright to-transparent animate-scan-beam" style="animation-delay: 3.6s;"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">AUTO 03 / SUPPLY &amp; OPS</span>
+            <svg class="w-6 h-6 text-goldbright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2" stroke-width="1.7"/><path d="M8 20h8M12 18v2" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="text-xl font-serif text-white font-bold">Smart Par Triggers &amp; Reporting</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Automated stock-threshold notifications, temperature/compliance log aggregation, and standardized daily/weekly operational digests for faster decisions.
+          </p>
         </div>
       </div>
     </div>
@@ -394,7 +679,7 @@
           <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">Pillar 01 / Specs</span>
           <h3 class="text-xl font-serif text-white font-bold">Ingredient Specifications</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Defined grade, size, freshness, shelf-life, and packaging standards tied directly to menu recipes and dietary needs.
+            Defined grade, size, freshness, shelf-life, allergen status, and packaging standards tied directly to menu recipes and sector needs.
           </p>
         </div>
 
@@ -410,40 +695,43 @@
           <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">Pillar 03 / Cold Chain</span>
           <h3 class="text-xl font-serif text-white font-bold">Receiving &amp; Storage Control</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Chilled and frozen temperature verification at dock receiving, FIFO rotation, and segregated allergen/raw storage.
+            Chilled and frozen temperature verification at dock receiving, FIFO rotation, and segregated allergen/raw/technical-zone storage.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Executive Graphical CTA Section -->
+  <!-- Executive Graphical CTA Section with Dual Rotating Rings -->
   <section class="relative py-24 bg-obsidian blueprint-grid border-t border-gold/20 overflow-hidden">
-    <!-- Decorative Radial Glow & SVG Compass -->
-    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
-    <svg viewBox="0 0 200 200" class="absolute left-8 bottom-4 w-56 h-56 text-gold/20 animate-slow-spin pointer-events-none">
+    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none animate-pulse-orb"></div>
+    <svg viewBox="0 0 200 200" class="absolute left-8 bottom-4 w-56 h-56 text-gold/25 animate-slow-spin pointer-events-none">
       <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 6"/>
       <polygon points="100,12 188,100 100,188 12,100" fill="none" stroke="currentColor" stroke-width="0.9"/>
       <circle cx="100" cy="100" r="45" fill="none" stroke="currentColor" stroke-width="0.9"/>
     </svg>
+    <svg viewBox="0 0 200 200" class="hidden sm:block absolute right-12 bottom-6 w-44 h-44 text-goldbright/20 animate-reverse-spin pointer-events-none">
+      <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 6"/>
+      <rect x="44" y="44" width="112" height="112" fill="none" stroke="currentColor" stroke-width="0.9"/>
+    </svg>
 
     <div class="relative max-w-5xl mx-auto px-6 text-center">
       <div class="inline-flex items-center gap-2.5 px-4 py-2 border border-gold/40 bg-abyss/85 mb-5">
-        <span class="w-2 h-2 rotate-45 bg-goldbright"></span>
-        <span class="text-xs uppercase tracking-[0.24em] text-goldbright font-bold">F&amp;B Operations &amp; Sourcing Mandate</span>
+        <span class="w-2 h-2 rotate-45 bg-goldbright animate-ping"></span>
+        <span class="text-xs uppercase tracking-[0.24em] text-goldbright font-bold">F&amp;B, Sourcing &amp; IT Automation</span>
       </div>
       <h2 class="text-4xl sm:text-5xl font-serif text-white leading-tight mb-6 font-bold">
-        Streamlining <span class="text-gold-gradient italic">F&amp;B &amp; Sourcing</span> Across Your Sites
+        Streamlining <span class="text-gold-gradient italic">Operations &amp; Automation</span> Across Your Sites
       </h2>
       <p class="text-slate-200 max-w-2xl mx-auto text-lg md:text-xl font-normal leading-relaxed mb-10">
-        Connect with PRG Hospitality for food and beverage workflows, vendor sourcing audits, and compliant supply across hospitality, healthcare, IT data centers, and corporate offices.
+        Connect with PRG Hospitality for sector-specific F&amp;B workflows, vendor sourcing audits, and IT automation across hospitality, healthcare, IT data centers, and corporate offices.
       </p>
       <div class="flex flex-col sm:flex-row justify-center gap-4">
         <a href="contact.html" class="px-9 py-4 btn-gold-gradient text-abyss text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold transition-all">
-          Discuss F&amp;B Sourcing
+          Discuss Your Requirements
         </a>
         <a href="services.html" class="px-9 py-4 border border-gold/45 bg-abyss/70 text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
-          View F&amp;B Services
+          View All Capabilities
         </a>
       </div>
     </div>
@@ -457,16 +745,16 @@
           <div class="w-11 h-11 border border-gold flex items-center justify-center font-display text-goldbright font-bold text-base">PRG</div>
           <div>
             <span class="block font-display text-white text-lg tracking-[0.16em]">PRG HOSPITALITY</span>
-            <span class="block text-xs uppercase tracking-[0.22em] text-gold font-semibold">F&amp;B &amp; Sourcing Practice</span>
+            <span class="block text-xs uppercase tracking-[0.22em] text-gold font-semibold">F&amp;B &bull; Sourcing &bull; IT Automation</span>
           </div>
         </div>
         <p class="text-sm sm:text-base leading-relaxed text-slate-300">
-          Dedicated food and beverage operations and ingredient sourcing for hospitality, healthcare, IT data centers, and corporate offices.
+          Food and beverage operations, ingredient sourcing, and IT automation for hospitality, healthcare, IT data centers, and corporate offices.
         </p>
         <div class="flex flex-wrap items-center gap-2.5 pt-2">
           <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">F&amp;B Ops</span>
           <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">Sourcing</span>
-          <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">Food Safety</span>
+          <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">IT Automation</span>
         </div>
       </div>
 
@@ -483,13 +771,13 @@
       </div>
 
       <div class="md:col-span-3">
-        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">F&amp;B &amp; Sourcing Focus</h4>
+        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">Capabilities</h4>
         <ul class="space-y-3 text-sm sm:text-base">
-          <li><a href="#fnb-sectors" class="hover:text-goldbright transition-colors">Hospitality F&amp;B Sourcing</a></li>
-          <li><a href="#fnb-sectors" class="hover:text-goldbright transition-colors">Healthcare Dietary Sourcing</a></li>
-          <li><a href="#fnb-sectors" class="hover:text-goldbright transition-colors">IT &amp; Data Center F&amp;B</a></li>
-          <li><a href="#fnb-sectors" class="hover:text-goldbright transition-colors">Corporate Office F&amp;B</a></li>
-          <li><a href="#sourcing-matrix" class="hover:text-goldbright transition-colors">Cold-Chain &amp; Vendor Audits</a></li>
+          <li><a href="#sector-depth" class="hover:text-goldbright transition-colors">Hospitality F&amp;B &amp; Sourcing</a></li>
+          <li><a href="#sector-depth" class="hover:text-goldbright transition-colors">Healthcare Dietary &amp; Sourcing</a></li>
+          <li><a href="#sector-depth" class="hover:text-goldbright transition-colors">IT &amp; Data Center F&amp;B</a></li>
+          <li><a href="#sector-depth" class="hover:text-goldbright transition-colors">Corporate Office F&amp;B</a></li>
+          <li><a href="#it-automation" class="hover:text-goldbright transition-colors">IT Automation &amp; Telemetry</a></li>
         </ul>
       </div>
 
@@ -498,7 +786,7 @@
         <ul class="space-y-3 text-sm sm:text-base">
           <li class="flex items-start gap-2.5">
             <span class="text-goldbright">&#9670;</span>
-            <span>Corporate Advisory Suite, Hospitality &amp; Commercial District, India</span>
+            <span>Guwahati, Assam &amp; Multi-Site Operations Desk, India</span>
           </li>
           <li class="flex items-center gap-2.5">
             <span class="text-goldbright">&#9670;</span>
@@ -514,7 +802,7 @@
 
     <div class="border-t border-white/10 py-6 px-6 lg:px-10 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-slate-400">
       <p>&copy; 2026 PRG Hospitality Advisory. All Rights Reserved.</p>
-      <p class="mt-2 sm:mt-0 text-goldbright font-medium">F&amp;B Precision &bull; Verified Sourcing &bull; Food Safety</p>
+      <p class="mt-2 sm:mt-0 text-goldbright font-medium">F&amp;B Precision &bull; Verified Sourcing &bull; IT Automation</p>
     </div>
   </footer>
 
@@ -524,6 +812,36 @@
     if (btn && menu) {
       btn.addEventListener('click', () => menu.classList.toggle('hidden'));
     }
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const sectorCards = document.querySelectorAll('.sector-card');
+    const sectorRows = document.querySelectorAll('.sector-row');
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selected = button.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-gold', 'text-abyss', 'border-gold');
+          b.classList.add('bg-abyss/80', 'text-slate-200', 'border-gold/40');
+        });
+        button.classList.remove('bg-abyss/80', 'text-slate-200', 'border-gold/40');
+        button.classList.add('bg-gold', 'text-abyss', 'border-gold');
+
+        sectorCards.forEach((card) => {
+          const cardSector = card.getAttribute('data-sector');
+          card.classList.toggle('hidden', selected !== 'all' && cardSector !== selected);
+        });
+
+        sectorRows.forEach((row) => {
+          const rowSector = row.getAttribute('data-sector');
+          row.classList.toggle('hidden', selected !== 'all' && rowSector !== selected);
+        });
+      });
+    });
   </script>
 </body>
 </html>
+```[cite: 23]
+
+Would you like me to save this as a standalone downloadable file or split it into separate pages?
