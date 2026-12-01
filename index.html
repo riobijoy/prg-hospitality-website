@@ -66,15 +66,31 @@
         linear-gradient(to bottom, rgba(91, 50, 180, 0.08) 1px, transparent 1px);
     }
 
-    /* Royal Purple Gradient Text & Buttons */
+    /* Royal Purple Gradient Text & Shimmer Buttons */
     .text-gold-gradient {
       background: linear-gradient(135deg, #B592FF 0%, #6D3FD1 55%, #4A239E 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .btn-gold-gradient {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(135deg, #6A3EC9 0%, #4E27A3 100%);
       box-shadow: 0 10px 30px -10px rgba(91, 50, 180, 0.65);
+    }
+    .btn-gold-gradient::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-gold-gradient:hover::before {
+      left: 145%;
     }
     .btn-gold-gradient:hover {
       background: linear-gradient(135deg, #7D52DB 0%, #5B32B4 100%);
@@ -86,7 +102,10 @@
       background: linear-gradient(145deg, rgba(20, 20, 28, 0.94), rgba(10, 10, 15, 0.98));
       backdrop-filter: blur(14px);
       border: 1px solid rgba(111, 66, 212, 0.38);
-      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.4s ease,
+                  box-shadow 0.4s ease,
+                  opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .glass-panel:hover {
       border-color: rgba(155, 114, 242, 0.85);
@@ -98,12 +117,40 @@
       background: #FFFFFF;
       border: 1.5px solid rgba(91, 50, 180, 0.24);
       box-shadow: 0 12px 32px -12px rgba(13, 13, 18, 0.08);
-      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.4s ease,
+                  box-shadow 0.4s ease,
+                  opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .light-panel:hover {
       border-color: #5B32B4;
       transform: translateY(-6px);
       box-shadow: 0 22px 44px -14px rgba(91, 50, 180, 0.2);
+    }
+
+    /* Scroll Reveal States */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sector Filter Pop Animation */
+    @keyframes filterReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-filter-in {
+      animation: filterReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Moving & Kinetic Graphics Animations */
@@ -134,6 +181,10 @@
       0%, 100% { transform: translateY(0px); opacity: 0.3; }
       50% { transform: translateY(150px); opacity: 0.9; }
     }
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .animate-slow-spin { animation: slowSpin 42s linear infinite; }
     .animate-reverse-spin { animation: reverseSpin 32s linear infinite; }
@@ -147,11 +198,29 @@
     }
     .animate-marquee:hover { animation-play-state: paused; }
     .animate-scan-beam { animation: scanBeam 5.5s ease-in-out infinite; }
+    .animate-hero-enter {
+      opacity: 0;
+      animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Accessibility: Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll, .animate-hero-enter {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-white">
 
-  <!-- Top Graphical Navigation (Jet Black + Royal Purple + Crisp White) -->
+  <!-- Top Graphical Navigation (Jet Black + Royal Purple + Crisp White + Scroll Progress Bar) -->
   <header class="fixed top-0 inset-x-0 z-50 bg-abyss/95 backdrop-blur-xl border-b border-gold/35">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 h-22 py-3 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3.5 group">
@@ -204,6 +273,11 @@
       </button>
     </div>
 
+    <!-- Scroll Progress Indicator -->
+    <div class="w-full h-[2.5px] bg-obsidian overflow-hidden">
+      <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-gold via-goldbright to-white transition-[width] duration-75 ease-out"></div>
+    </div>
+
     <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-t border-gold/30 px-6 py-5 space-y-1.5">
       <a href="index.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-white font-bold pl-3 border-l-2 border-goldbright">Home</a>
       <a href="about.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">About</a>
@@ -254,24 +328,24 @@
 
     <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-24 w-full">
       <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-3 px-4 py-2 border border-goldbright/55 bg-obsidian/90 backdrop-blur-md mb-7">
+        <div class="inline-flex items-center gap-3 px-4 py-2 border border-goldbright/55 bg-obsidian/90 backdrop-blur-md mb-7 animate-hero-enter" style="animation-delay: 0.05s;">
           <span class="w-2.5 h-2.5 rotate-45 bg-goldbright animate-ping"></span>
           <span class="text-xs uppercase tracking-[0.22em] text-white font-bold">F&amp;B Operations &bull; Culinary Sourcing &bull; IT Automation</span>
         </div>
 
-        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-serif text-white leading-[1.08] mb-7 font-bold">
+        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-serif text-white leading-[1.08] mb-7 font-bold animate-hero-enter" style="animation-delay: 0.15s;">
           F&amp;B, Sourcing &amp; <span class="text-gold-gradient italic">IT Automation</span> Built to Scale.
         </h1>
 
-        <p class="text-xl sm:text-2xl text-slate-100 font-normal leading-relaxed mb-8 max-w-2xl">
+        <p class="text-xl sm:text-2xl text-slate-100 font-normal leading-relaxed mb-8 max-w-2xl animate-hero-enter" style="animation-delay: 0.25s;">
           PRG Hospitality combines specialized food and beverage workflows, vetted ingredient sourcing, and end-to-end IT automation—including telemetry monitoring, automated replenishment alerts, and multi-site operational reporting—across hospitality, healthcare, IT data centers, and corporate offices.
         </p>
 
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-10 max-w-2xl">
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-10 max-w-2xl animate-hero-enter" style="animation-delay: 0.35s;">
           Whether optimizing banquet yields and outlet beverage par levels in hotels, enforcing therapeutic diet sourcing and tray-line accuracy in hospitals, provisioning 24/7 shift meal kits away from technical server zones in data centers, or speeding lunch throughput and pantry restocking in corporate offices, every process is backed by disciplined procurement and automated digital controls.
         </p>
 
-        <div class="flex flex-wrap gap-4">
+        <div class="flex flex-wrap gap-4 animate-hero-enter" style="animation-delay: 0.45s;">
           <a href="#site-overview" class="px-8 py-4 btn-gold-gradient text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold transition-all">
             Quick Site Overview
           </a>
@@ -281,11 +355,11 @@
         </div>
       </div>
 
-      <!-- Graphical KPI Telemetry Strip with Visual Bars -->
+      <!-- Graphical KPI Telemetry Strip with Animated Counters -->
       <div class="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="glass-panel p-6">
+        <div class="glass-panel p-6 reveal-on-scroll">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-4xl font-display font-bold text-white">04</span>
+            <span class="text-4xl font-display font-bold text-white kpi-counter" data-target="4" data-pad="2">04</span>
             <svg class="w-7 h-7 text-goldbright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" stroke-width="1.5"/><rect x="14" y="3" width="7" height="7" stroke-width="1.5"/><rect x="3" y="14" width="7" height="7" stroke-width="1.5"/><rect x="14" y="14" width="7" height="7" stroke-width="1.5"/></svg>
           </div>
           <p class="text-sm uppercase tracking-[0.16em] text-white font-bold">Core Sector Verticals</p>
@@ -295,7 +369,7 @@
           </div>
         </div>
 
-        <div class="glass-panel p-6">
+        <div class="glass-panel p-6 reveal-on-scroll">
           <div class="flex items-center justify-between mb-2">
             <span class="text-4xl font-display font-bold text-white">AUTO</span>
             <svg class="w-7 h-7 text-goldbright animate-spin" style="animation-duration: 14s;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" stroke-width="1.5"/></svg>
@@ -307,9 +381,9 @@
           </div>
         </div>
 
-        <div class="glass-panel p-6">
+        <div class="glass-panel p-6 reveal-on-scroll">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-4xl font-display font-bold text-white">24/7</span>
+            <span class="text-4xl font-display font-bold text-white kpi-counter" data-target="24" data-suffix="/7">24/7</span>
             <svg class="w-7 h-7 text-goldbright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke-width="1.5"/></svg>
           </div>
           <p class="text-sm uppercase tracking-[0.16em] text-white font-bold">Shift &amp; Ward Coverage</p>
@@ -319,7 +393,7 @@
           </div>
         </div>
 
-        <div class="glass-panel p-6">
+        <div class="glass-panel p-6 reveal-on-scroll">
           <div class="flex items-center justify-between mb-2">
             <span class="text-4xl font-display font-bold text-white">HACCP</span>
             <svg class="w-7 h-7 text-goldbright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 19h16M7 15V9m5 6V5m5 10v-7" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -355,7 +429,7 @@
   <!-- Executive Snapshot of All Pages (Crisp White Section + Royal Purple Accents + Jet Black Text) -->
   <section id="site-overview" class="py-22 bg-white text-abyss blueprint-grid-light border-b border-gold/25">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal-on-scroll">
         <div>
           <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-gold font-bold mb-3">Complete Platform Brief</p>
           <h2 class="text-3xl md:text-5xl font-serif text-abyss font-bold">Everything We Deliver at a Glance</h2>
@@ -367,7 +441,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         <!-- Brief 1: About Us -->
-        <div class="light-panel p-7 flex flex-col justify-between space-y-5">
+        <div class="light-panel p-7 flex flex-col justify-between space-y-5 reveal-on-scroll">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">01 / About Us</span>
@@ -384,7 +458,7 @@
         </div>
 
         <!-- Brief 2: Services -->
-        <div class="light-panel p-7 flex flex-col justify-between space-y-5">
+        <div class="light-panel p-7 flex flex-col justify-between space-y-5 reveal-on-scroll">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">02 / Services</span>
@@ -401,7 +475,7 @@
         </div>
 
         <!-- Brief 3: Sectors -->
-        <div class="light-panel p-7 flex flex-col justify-between space-y-5">
+        <div class="light-panel p-7 flex flex-col justify-between space-y-5 reveal-on-scroll">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">03 / Sectors</span>
@@ -418,7 +492,7 @@
         </div>
 
         <!-- Brief 4: Approach -->
-        <div class="light-panel p-7 flex flex-col justify-between space-y-5 md:col-span-2 lg:col-span-2">
+        <div class="light-panel p-7 flex flex-col justify-between space-y-5 md:col-span-2 lg:col-span-2 reveal-on-scroll">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">04 / Our Approach</span>
@@ -436,7 +510,7 @@
         </div>
 
         <!-- Brief 5: Contact Us -->
-        <div class="light-panel p-7 flex flex-col justify-between space-y-5 border-gold">
+        <div class="light-panel p-7 flex flex-col justify-between space-y-5 border-gold reveal-on-scroll">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">05 / Contact Us</span>
@@ -457,10 +531,10 @@
     </div>
   </section>
 
-  <!-- Animated Sourcing, Cold-Chain & IT Automation Pipeline Diagram (Jet Black + Royal Purple + White) -->
+  <!-- Animated Sourcing, Cold-Chain & IT Automation Pipeline Diagram with Traveling Telemetry Pulses -->
   <section id="pipeline-graphic" class="py-22 bg-abyss blueprint-grid border-b border-gold/25">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 reveal-on-scroll">
         <div>
           <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-2">Animated Workflow Architecture</p>
           <h2 class="text-3xl md:text-4xl font-serif text-white font-bold">Sourcing, Cold-Chain &amp; Automation Flow</h2>
@@ -470,7 +544,7 @@
         </p>
       </div>
 
-      <div class="glass-panel p-6 sm:p-8 overflow-x-auto relative">
+      <div class="glass-panel p-6 sm:p-8 overflow-x-auto relative reveal-on-scroll">
         <svg viewBox="0 0 1120 225" class="w-full min-w-[780px] h-auto">
           <defs>
             <linearGradient id="pipePurple" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -481,12 +555,24 @@
           <!-- Animated Flowing Connectors -->
           <line x1="175" y1="84" x2="310" y2="84" stroke="url(#pipePurple)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
           <polygon points="310,79 322,84 310,89" fill="#B592FF"/>
+          <circle r="4.5" cy="84" fill="#FFFFFF">
+            <animate attributeName="cx" values="175;310" dur="1.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;1;1;0" dur="1.8s" repeatCount="indefinite"/>
+          </circle>
 
           <line x1="475" y1="84" x2="610" y2="84" stroke="url(#pipePurple)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
           <polygon points="610,79 622,84 610,89" fill="#B592FF"/>
+          <circle r="4.5" cy="84" fill="#FFFFFF">
+            <animate attributeName="cx" values="475;610" dur="1.8s" begin="0.6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.6s" repeatCount="indefinite"/>
+          </circle>
 
           <line x1="775" y1="84" x2="910" y2="84" stroke="url(#pipePurple)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
           <polygon points="910,79 922,84 910,89" fill="#B592FF"/>
+          <circle r="4.5" cy="84" fill="#FFFFFF">
+            <animate attributeName="cx" values="775;910" dur="1.8s" begin="1.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="1.2s" repeatCount="indefinite"/>
+          </circle>
 
           <!-- Stage 1 -->
           <rect x="20" y="26" width="155" height="116" rx="6" fill="#0D0D12" stroke="#5B32B4" stroke-width="1.6"/>
@@ -529,7 +615,7 @@
   <!-- Interactive Sector Filter & Side-by-Side Comparison Matrix (Crisp White + Royal Purple + Jet Black) -->
   <section id="sector-explorer" class="py-22 bg-white text-abyss blueprint-grid-light border-b border-gold/25">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6 reveal-on-scroll">
         <div>
           <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-gold font-bold mb-3">Interactive Sector &amp; Automation Explorer</p>
           <h2 class="text-3xl md:text-5xl font-serif text-abyss font-bold">Filter F&amp;B, Sourcing &amp; Automation by Sector</h2>
@@ -544,7 +630,7 @@
       </div>
 
       <!-- Comparison Table -->
-      <div class="light-panel overflow-x-auto">
+      <div class="light-panel overflow-x-auto reveal-on-scroll">
         <table class="w-full text-left border-collapse min-w-[780px]">
           <thead>
             <tr class="border-b border-gold/35 bg-abyss text-xs uppercase tracking-[0.18em] text-white">
@@ -588,7 +674,7 @@
   <!-- Rich, Extended Sector-Specific F&B Depth Across Four Core Sectors (Jet Black + Royal Purple + White) -->
   <section id="sector-depth" class="py-24 bg-abyss blueprint-grid">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal-on-scroll">
         <div>
           <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-3">Extended Sector-Specific F&amp;B Depth</p>
           <h2 class="text-4xl md:text-5xl font-serif text-white font-bold">Operational F&amp;B &amp; Sourcing by Sector</h2>
@@ -600,7 +686,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <!-- Sector 1: Hospitality -->
-        <div class="glass-panel sector-card overflow-hidden flex flex-col" data-sector="hospitality">
+        <div class="glass-panel sector-card overflow-hidden flex flex-col reveal-on-scroll" data-sector="hospitality">
           <div class="relative h-56 overflow-hidden">
             <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85" alt="Hospitality Banquet, Buffet and Bar Operations" class="w-full h-full object-cover opacity-80" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
@@ -637,7 +723,7 @@
         </div>
 
         <!-- Sector 2: Healthcare -->
-        <div class="glass-panel sector-card overflow-hidden flex flex-col" data-sector="healthcare">
+        <div class="glass-panel sector-card overflow-hidden flex flex-col reveal-on-scroll" data-sector="healthcare">
           <div class="relative h-56 overflow-hidden">
             <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=85" alt="Healthcare Therapeutic Diet and Tray-Line Operations" class="w-full h-full object-cover opacity-80" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
@@ -674,7 +760,7 @@
         </div>
 
         <!-- Sector 3: IT & Data Centers -->
-        <div class="glass-panel sector-card overflow-hidden flex flex-col" data-sector="it-datacenter">
+        <div class="glass-panel sector-card overflow-hidden flex flex-col reveal-on-scroll" data-sector="it-datacenter">
           <div class="relative h-56 overflow-hidden">
             <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85" alt="IT and Data Center Shift Meal Kits and Pantry Operations" class="w-full h-full object-cover opacity-80" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
@@ -711,7 +797,7 @@
         </div>
 
         <!-- Sector 4: Corporate Offices -->
-        <div class="glass-panel sector-card overflow-hidden flex flex-col" data-sector="corporate">
+        <div class="glass-panel sector-card overflow-hidden flex flex-col reveal-on-scroll" data-sector="corporate">
           <div class="relative h-56 overflow-hidden">
             <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85" alt="Corporate Office Peak Lunch, Pantry and Catering Operations" class="w-full h-full object-cover opacity-80" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
@@ -753,7 +839,7 @@
   <!-- IT Automation, Telemetry & Operational Workflows (Crisp White Section + Royal Purple + Jet Black) -->
   <section id="it-automation" class="py-24 bg-white text-abyss blueprint-grid-light border-t border-gold/25 relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal-on-scroll">
         <div>
           <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-gold font-bold mb-3">Digital &amp; Infrastructure Capabilities</p>
           <h2 class="text-4xl md:text-5xl font-serif text-abyss font-bold">IT Automation &amp; Smart Operations</h2>
@@ -764,7 +850,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div class="light-panel p-8 space-y-4 relative overflow-hidden">
+        <div class="light-panel p-8 space-y-4 relative overflow-hidden reveal-on-scroll">
           <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent animate-scan-beam"></div>
           <div class="flex items-center justify-between">
             <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">AUTO 01 / TELEMETRY</span>
@@ -776,7 +862,7 @@
           </p>
         </div>
 
-        <div class="light-panel p-8 space-y-4 relative overflow-hidden">
+        <div class="light-panel p-8 space-y-4 relative overflow-hidden reveal-on-scroll">
           <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent animate-scan-beam" style="animation-delay: 1.8s;"></div>
           <div class="flex items-center justify-between">
             <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">AUTO 02 / SYNC</span>
@@ -788,7 +874,7 @@
           </p>
         </div>
 
-        <div class="light-panel p-8 space-y-4 relative overflow-hidden">
+        <div class="light-panel p-8 space-y-4 relative overflow-hidden reveal-on-scroll">
           <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent animate-scan-beam" style="animation-delay: 3.6s;"></div>
           <div class="flex items-center justify-between">
             <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">AUTO 03 / SUPPLY &amp; OPS</span>
@@ -806,7 +892,7 @@
   <!-- F&B Sourcing & Procurement Framework (Jet Black + Royal Purple + White) -->
   <section id="sourcing-matrix" class="py-24 bg-abyss blueprint-grid border-t border-gold/25">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal-on-scroll">
         <div>
           <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-3">Procurement &amp; Quality Control</p>
           <h2 class="text-4xl md:text-5xl font-serif text-white font-bold">F&amp;B Sourcing Blueprint</h2>
@@ -817,7 +903,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div class="glass-panel p-8 space-y-3">
+        <div class="glass-panel p-8 space-y-3 reveal-on-scroll">
           <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">Pillar 01 / Specs</span>
           <h3 class="text-xl font-serif text-white font-bold">Ingredient Specifications</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
@@ -825,7 +911,7 @@
           </p>
         </div>
 
-        <div class="glass-panel p-8 space-y-3">
+        <div class="glass-panel p-8 space-y-3 reveal-on-scroll">
           <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">Pillar 02 / Vendors</span>
           <h3 class="text-xl font-serif text-white font-bold">Supplier Vetting &amp; Audits</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
@@ -833,7 +919,7 @@
           </p>
         </div>
 
-        <div class="glass-panel p-8 space-y-3">
+        <div class="glass-panel p-8 space-y-3 reveal-on-scroll">
           <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">Pillar 03 / Cold Chain</span>
           <h3 class="text-xl font-serif text-white font-bold">Receiving &amp; Storage Control</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
@@ -857,7 +943,7 @@
       <rect x="44" y="44" width="112" height="112" fill="none" stroke="currentColor" stroke-width="0.9"/>
     </svg>
 
-    <div class="relative max-w-5xl mx-auto px-6 text-center">
+    <div class="relative max-w-5xl mx-auto px-6 text-center reveal-on-scroll">
       <div class="inline-flex items-center gap-2.5 px-4 py-2 border border-goldbright/50 bg-abyss/90 mb-5">
         <span class="w-2 h-2 rotate-45 bg-goldbright animate-ping"></span>
         <span class="text-xs uppercase tracking-[0.24em] text-white font-bold">F&amp;B, Sourcing &amp; IT Automation</span>
@@ -932,7 +1018,7 @@
           </li>
           <li class="flex items-center gap-2.5">
             <span class="text-goldbright">&#9670;</span>
-            <a href="mailto:admin@prghospitality.com" class="hover:text-goldbright transition-colors">advisory@prghospitality.com</a>
+            <a href="mailto:admin@prghospitality.com" class="hover:text-goldbright transition-colors">admin@prghospitality.com</a>
           </li>
           <li class="flex items-center gap-2.5">
             <span class="text-goldbright">&#9670;</span>
@@ -949,12 +1035,60 @@
   </footer>
 
   <script>
+    // Mobile Menu Toggle
     const btn = document.getElementById('menu-btn');
     const menu = document.getElementById('mobile-menu');
     if (btn && menu) {
       btn.addEventListener('click', () => menu.classList.toggle('hidden'));
     }
 
+    // Top Scroll Progress Bar
+    const progressBar = document.getElementById('scroll-progress');
+    const updateScrollProgress = () => {
+      if (!progressBar) return;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    };
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    // Staggered Scroll-Reveal Observer
+    const revealEls = document.querySelectorAll('.reveal-on-scroll');
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = `${(idx % 3) * 90}ms`;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    // Animated KPI Counters
+    const counters = document.querySelectorAll('.kpi-counter');
+    counters.forEach((counter) => {
+      const target = parseInt(counter.getAttribute('data-target'), 10);
+      const pad = parseInt(counter.getAttribute('data-pad') || '0', 10);
+      const suffix = counter.getAttribute('data-suffix') || '';
+      const duration = 1100;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        const formatted = pad > 0 ? String(current).padStart(pad, '0') : String(current);
+        counter.textContent = `${formatted}${suffix}`;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+
+    // Interactive Sector Filter with Smooth Card Entrance
     const filterButtons = document.querySelectorAll('.filter-btn');
     const sectorCards = document.querySelectorAll('.sector-card');
     const sectorRows = document.querySelectorAll('.sector-row');
@@ -972,7 +1106,13 @@
 
         sectorCards.forEach((card) => {
           const cardSector = card.getAttribute('data-sector');
-          card.classList.toggle('hidden', selected !== 'all' && cardSector !== selected);
+          const match = selected === 'all' || cardSector === selected;
+          card.classList.toggle('hidden', !match);
+          if (match) {
+            card.classList.remove('animate-filter-in');
+            void card.offsetWidth;
+            card.classList.add('animate-filter-in');
+          }
         });
 
         sectorRows.forEach((row) => {
