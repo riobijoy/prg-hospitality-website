@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us | PRG Hospitality — Customer-First F&amp;B, Sourcing &amp; IT Automation</title>
+  <title>About | PRG Hospitality — F&amp;B, Sourcing &amp; IT Automation</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050507'/%3E%3Cpolygon points='32,5 59,32 32,59 5,32' fill='none' stroke='%235B32B4' stroke-width='2.8'/%3E%3Crect x='16' y='16' width='32' height='32' fill='none' stroke='%239B72F2' stroke-width='1.5'/%3E%3Ctext x='32' y='37' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia, serif' font-size='15' font-weight='700' letter-spacing='1.5'%3EPRG%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            abyss: '#060911',
-            obsidian: '#0B101D',
-            slatecard: '#111827',
-            gold: '#D4AF37',
-            goldbright: '#F3D98B',
-            golddim: '#8C6D1F',
-            ivory: '#F8F6F0',
+            abyss: '#050507',
+            obsidian: '#0D0D12',
+            slatecard: '#14141C',
+            gold: '#5B32B4',
+            goldbright: '#8F64E8',
+            golddim: '#3F1F87',
+            ivory: '#FFFFFF',
           },
           fontFamily: {
             display: ['"Cinzel"', 'Georgia', 'serif'],
@@ -31,598 +33,434 @@
     }
   </script>
   <style>
-    html {
-      font-size: 17.5px;
-      scroll-behavior: smooth;
-    }
-    @media (min-width: 1280px) {
-      html {
-        font-size: 18.5px;
-      }
-    }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #060911;
-      color: #F1F5F9;
-      font-size: 1.05rem;
-      line-height: 1.72;
-      overflow-x: hidden;
-    }
-    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
-    .font-display { font-family: 'Cinzel', Georgia, serif; }
-
-    /* Architectural Blueprint Grid Overlay */
-    .blueprint-grid {
-      background-size: 48px 48px;
-      background-image:
-        linear-gradient(to right, rgba(212, 175, 55, 0.075) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.075) 1px, transparent 1px);
-    }
-
-    /* Gold Shimmer Text & Borders */
-    .text-gold-gradient {
-      background: linear-gradient(135deg, #F8E5A6 0%, #D4AF37 50%, #A67C1E 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .btn-gold-gradient {
-      background: linear-gradient(135deg, #E5C158 0%, #C59B27 100%);
-      box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.55);
-    }
-    .btn-gold-gradient:hover {
-      background: linear-gradient(135deg, #F3D98B 0%, #D4AF37 100%);
-      box-shadow: 0 14px 36px -8px rgba(212, 175, 55, 0.75);
-    }
-
-    /* Glassmorphism Cards */
-    .glass-panel {
-      background: linear-gradient(145deg, rgba(17, 24, 39, 0.86), rgba(11, 16, 29, 0.96));
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .glass-panel:hover {
-      border-color: rgba(243, 217, 139, 0.65);
-      transform: translateY(-6px);
-      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.75), 0 0 28px rgba(212, 175, 55, 0.14);
-    }
-
-    /* Moving & Kinetic Graphics Animations */
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes reverseSpin {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
+    .role-btn.is-selected {
+      background-color: #5B32B4;
+      color: #FFFFFF;
+      border-color: #B592FF;
+      box-shadow: 0 8px 20px -8px rgba(91, 50, 180, 0.7);
     }
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-12px); }
+      50% { transform: translateY(-8px); }
     }
-    @keyframes pulseOrb {
-      0%, 100% { transform: scale(1); opacity: 0.35; }
-      50% { transform: scale(1.18); opacity: 0.75; }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.06); }
     }
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -48; }
+    .animate-float-slow {
+      animation: floatSlow 5.2s ease-in-out infinite;
     }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
+    .animate-glow-pulse {
+      animation: glowPulse 4.4s ease-in-out infinite;
     }
-    @keyframes scanBeam {
-      0%, 100% { transform: translateY(0px); opacity: 0.3; }
-      50% { transform: translateY(150px); opacity: 0.9; }
+    .interactive-card {
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
-
-    .animate-slow-spin { animation: slowSpin 42s linear infinite; }
-    .animate-reverse-spin { animation: reverseSpin 32s linear infinite; }
-    .animate-float { animation: floatSlow 6.5s ease-in-out infinite; }
-    .animate-pulse-orb { animation: pulseOrb 5s ease-in-out infinite; }
-    .animate-dash-flow { animation: dashFlow 2.6s linear infinite; }
-    .animate-marquee {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 28s linear infinite;
+    .interactive-card:hover {
+      transform: translateY(-4px);
+      border-color: #8F64E8;
+      box-shadow: 0 16px 32px -14px rgba(91, 50, 180, 0.45);
     }
-    .animate-marquee:hover { animation-play-state: paused; }
-    .animate-scan-beam { animation: scanBeam 5.5s ease-in-out infinite; }
   </style>
 </head>
-<body class="antialiased selection:bg-gold selection:text-abyss">
+<body class="antialiased selection:bg-gold selection:text-white">
 
-  <!-- Top Graphical Navigation -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-abyss/90 backdrop-blur-xl border-b border-gold/20">
+  <!-- Fixed Top Graphical Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-abyss/95 backdrop-blur-xl border-b border-gold/35">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 h-22 py-3 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3.5 group">
         <div class="relative w-12 h-12 flex items-center justify-center">
-          <svg viewBox="0 0 48 48" class="w-12 h-12 text-gold animate-slow-spin">
-            <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <svg viewBox="0 0 48 48" class="w-12 h-12 text-goldbright animate-slow-spin">
+            <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.5"/>
           </svg>
-          <svg viewBox="0 0 48 48" class="w-12 h-12 text-goldbright/60 absolute inset-0">
-            <rect x="10" y="10" width="28" height="28" fill="none" stroke="currentColor" stroke-width="0.9"/>
-          </svg>
-          <span class="relative font-display text-xs font-bold tracking-widest text-goldbright">PRG</span>
+          <span class="relative font-display text-xs font-bold tracking-widest text-white">PRG</span>
         </div>
         <div>
           <span class="block font-display text-white text-lg sm:text-xl tracking-[0.16em] leading-none">PRG HOSPITALITY</span>
-          <span class="block text-[11px] uppercase tracking-[0.26em] text-gold mt-1.5 font-semibold">F&amp;B &bull; Sourcing &bull; IT Automation</span>
+          <span class="block text-[11px] uppercase tracking-[0.26em] text-goldbright mt-1.5 font-semibold">F&amp;B &bull; Sourcing &bull; IT Automation</span>
         </div>
       </a>
 
       <nav class="hidden lg:flex items-center gap-7">
-        <a href="index.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Home</a>
-        <a href="about.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-goldbright after:w-full">About</a>
-        <a href="services.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Services</a>
-        <a href="sectors.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Sectors</a>
-        <a href="approach.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Approach</a>
-        <a href="contact.html" class="ml-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] transition-all duration-300 border border-gold/80 text-goldbright hover:bg-gold hover:text-abyss font-bold">Contact Us</a>
+        <a href="index.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Home</a>
+        <a href="about.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-white after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:w-full">About</a>
+        <a href="services.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Services</a>
+        <a href="sectors.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Sectors</a>
+        <a href="approach.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Approach</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] bg-gold border border-goldbright/80 text-white hover:bg-white hover:text-abyss font-bold transition-all">Contact Us</a>
       </nav>
 
-      <button id="menu-btn" aria-label="Menu" class="lg:hidden text-gold p-2.5 border border-gold/35">
+      <button id="menu-btn" aria-label="Menu" class="lg:hidden text-white p-2.5 border border-gold/55 bg-obsidian">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-t border-gold/20 px-6 py-5 space-y-1.5">
-      <a href="index.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Home</a>
-      <a href="about.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-goldbright font-bold pl-3 border-l-2 border-gold">About</a>
-      <a href="services.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Services</a>
-      <a href="sectors.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Sectors</a>
-      <a href="approach.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Approach</a>
-      <a href="contact.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Contact Us</a>
+    <div class="w-full h-[2.5px] bg-obsidian overflow-hidden">
+      <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-gold via-goldbright to-white transition-[width] duration-75 ease-out"></div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-t border-gold/30 px-6 py-5 space-y-1.5">
+      <a href="index.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Home</a>
+      <a href="about.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-white font-bold pl-3 border-l-2 border-goldbright">About</a>
+      <a href="services.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Services</a>
+      <a href="sectors.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Sectors</a>
+      <a href="approach.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Approach</a>
+      <a href="contact.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Contact Us</a>
     </div>
   </header>
 
-  <!-- Different Layout from Home: Centered Customer-Value Hero + Split Customer Commitment Cards -->
-  <section class="relative pt-36 pb-20 bg-abyss blueprint-grid border-b border-gold/20 overflow-hidden">
-    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=85" alt="Customer-Focused F&B, Sourcing and IT Automation" class="absolute inset-0 w-full h-full object-cover opacity-20" />
-    <div class="absolute inset-0 bg-gradient-to-b from-abyss/80 via-abyss/92 to-abyss"></div>
+  <!-- 1. WHO ARE YOU (Generous pt-40 top spacing so fixed header never overlaps) -->
+  <section class="relative pt-40 pb-20 bg-abyss blueprint-grid border-b border-gold/30 overflow-hidden">
+    <div class="absolute top-28 right-12 w-80 h-80 rounded-full bg-gold/25 blur-3xl pointer-events-none animate-glow-pulse"></div>
 
-    <!-- Ambient Glow Orbs -->
-    <div class="absolute top-20 left-16 w-72 h-72 rounded-full bg-gold/15 blur-3xl pointer-events-none animate-pulse-orb"></div>
-    <div class="absolute bottom-8 right-16 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl pointer-events-none animate-pulse-orb" style="animation-delay: 2s;"></div>
-
-    <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
-      <!-- Centered Editorial Header (Distinct from Left-Aligned Home Hero) -->
-      <div class="text-center max-w-4xl mx-auto mb-14">
-        <div class="inline-flex items-center gap-3 px-4 py-2 border border-gold/45 bg-obsidian/85 backdrop-blur-md mb-6">
-          <span class="w-2.5 h-2.5 rotate-45 bg-goldbright animate-ping"></span>
-          <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">01 / Built Around Every Customer &amp; Guest</span>
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-goldbright/50 bg-obsidian">
+          <span class="w-2 h-2 rotate-45 bg-goldbright animate-ping"></span>
+          <span class="text-xs uppercase tracking-[0.2em] text-white font-bold">01 / Who We Are</span>
         </div>
-
-        <h1 class="text-4xl sm:text-6xl font-serif text-white leading-[1.1] mb-6 font-bold">
-          Designed Around <span class="text-gold-gradient italic">Your Customers, Patients &amp; Teams.</span>
+        <h1 class="text-4xl sm:text-5xl font-serif text-white font-bold leading-tight">
+          Built to Eliminate <span class="text-gold-gradient italic">Kitchen &amp; Site Friction</span>.
         </h1>
-
-        <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-5">
-          Every decision in PRG Hospitality starts with the person on the receiving end—the banquet or lounge guest expecting seamless service, the hospital patient relying on exact dietary safety, the night-shift engineer needing dependable meal kits, and the office team looking for fast lunches and well-stocked pantries.
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
+          PRG Hospitality is an operational partner uniting culinary execution, ingredient sourcing governance, and IT automation around the <strong>PRG App</strong>. Rather than forcing organizations to stitch together disconnected food vendors, manual spreadsheets, and unmonitored checklists, we design practical workflows where food quality, supply safety, and live operational uptime work in lockstep.
         </p>
-
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl mx-auto mb-8">
-          We pair customer-first F&amp;B execution with vetted sourcing and automated IT telemetry so client teams spend less time chasing stockouts, manual logs, or vendor delays—and more time serving people reliably.
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Every engagement starts with the real operational headaches teams face on the floor—unpredictable food waste, inconsistent supplier batches, peak-hour queues, or late alerts when stock or temperatures drift—and replaces guesswork with clear accountability.
         </p>
-
-        <div class="flex flex-wrap justify-center gap-4">
-          <a href="#customer-promise" class="px-8 py-4 btn-gold-gradient text-abyss text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold transition-all">
-            See Customer Commitments
-          </a>
-          <a href="#customer-journey" class="px-8 py-4 border border-gold/45 bg-obsidian/80 text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
-            Interactive Audience View
-          </a>
-        </div>
       </div>
 
-      <!-- Two-Column Asymmetric Split: Kinetic Customer Service Radar + Customer Promise Panel -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-5 glass-panel p-8 text-center relative overflow-hidden animate-float">
-          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-goldbright to-transparent animate-scan-beam"></div>
-          <svg viewBox="0 0 220 220" class="w-44 h-44 mx-auto mb-4 text-gold">
-            <g style="transform-origin: 110px 110px;" class="animate-slow-spin">
-              <circle cx="110" cy="110" r="96" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 6"/>
-              <polygon points="110,16 204,110 110,204 16,110" fill="none" stroke="#F8E5A6" stroke-width="1.3"/>
+      <!-- Animated Graphical Problem-Resolution Diagram -->
+      <div class="lg:col-span-5 animate-float-slow">
+        <div class="glass-panel p-5">
+          <svg viewBox="0 0 420 220" class="w-full h-auto">
+            <rect x="12" y="14" width="396" height="192" rx="8" fill="#050507" stroke="#5B32B4" stroke-width="1.5"/>
+            <text x="210" y="40" text-anchor="middle" fill="#C4B5FD" font-family="Cinzel, serif" font-size="11" font-weight="700" letter-spacing="1.5">PROBLEMS SOLVED AT THE SOURCE</text>
+
+            <line x1="145" y1="86" x2="178" y2="86" stroke="#8F64E8" stroke-width="2.2" stroke-dasharray="6 4" class="animate-dash-flow"/>
+            <line x1="242" y1="86" x2="275" y2="86" stroke="#8F64E8" stroke-width="2.2" stroke-dasharray="6 4" class="animate-dash-flow"/>
+
+            <rect x="26" y="60" width="119" height="52" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+            <text x="85" y="82" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Supply Gaps</text>
+            <text x="85" y="100" text-anchor="middle" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">Vetted lots &amp; cold chain</text>
+
+            <g style="transform-origin: 210px 86px;" class="animate-glow-pulse">
+              <rect x="178" y="56" width="64" height="60" rx="7" fill="#5B32B4" stroke="#B592FF" stroke-width="2"/>
             </g>
-            <g style="transform-origin: 110px 110px;" class="animate-reverse-spin">
-              <circle cx="110" cy="110" r="68" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="10 5"/>
-              <circle cx="110" cy="110" r="42" fill="none" stroke="currentColor" stroke-width="0.9"/>
-            </g>
-            <text x="110" y="106" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="16" font-weight="700" letter-spacing="2">CLIENT FIRST</text>
-            <text x="110" y="126" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.6">CARE &bull; SPEED &bull; TRUST</text>
+            <text x="210" y="83" text-anchor="middle" fill="#FFFFFF" font-family="Cinzel, serif" font-size="11.5" font-weight="700">PRG</text>
+            <text x="210" y="99" text-anchor="middle" fill="#EDE9FE" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700">APP</text>
+
+            <rect x="275" y="60" width="119" height="52" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+            <text x="334" y="82" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Blind Spots</text>
+            <text x="334" y="100" text-anchor="middle" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">Live KOT &amp; auto alerts</text>
+
+            <text x="210" y="148" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Accountability you can verify every shift</text>
+            <rect x="85" y="164" width="250" height="7" rx="3.5" fill="#14141C"/>
+            <rect x="85" y="164" width="225" height="7" rx="3.5" fill="#8F64E8">
+              <animate attributeName="width" values="170;245;170" dur="3.6s" repeatCount="indefinite"/>
+            </rect>
           </svg>
-          <p class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">Customer-Centric Standard</p>
-          <p class="text-xs text-slate-300 mt-1.5">Tailored Menus &bull; Zero-Surprise Stock &bull; Fast Issue Resolution</p>
-        </div>
-
-        <div class="lg:col-span-7 glass-panel p-8 sm:p-10 space-y-5">
-          <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">Why Customers Choose PRG</span>
-          <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold">
-            Less Friction for Your Teams. Better Experiences for Your People.
-          </h2>
-          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-            Customers judge an operation by how smoothly everyday moments work: hot food arriving on time, dietary and allergen requests respected without hesitation, pantry items never running dry, and automated alerts resolving issues before service is disrupted.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div class="p-4 bg-abyss/90 border border-gold/25">
-              <p class="font-display text-2xl font-bold text-goldbright">01</p>
-              <p class="text-xs uppercase tracking-wider text-white font-bold mt-1">Tailored Fit</p>
-              <p class="text-xs text-slate-300 mt-1">Adapted to each site&rsquo;s real crowd, shift &amp; dietary mix</p>
-            </div>
-            <div class="p-4 bg-abyss/90 border border-gold/25">
-              <p class="font-display text-2xl font-bold text-goldbright">02</p>
-              <p class="text-xs uppercase tracking-wider text-white font-bold mt-1">Proactive Care</p>
-              <p class="text-xs text-slate-300 mt-1">Automated par &amp; cold-chain alerts before stock runs out</p>
-            </div>
-            <div class="p-4 bg-abyss/90 border border-gold/25">
-              <p class="font-display text-2xl font-bold text-goldbright">03</p>
-              <p class="text-xs uppercase tracking-wider text-white font-bold mt-1">Clear Proof</p>
-              <p class="text-xs text-slate-300 mt-1">Transparent batch specs, logs &amp; easy-to-read digests</p>
-            </div>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Continuous Moving Customer Value Ticker -->
-  <div class="bg-obsidian border-y border-gold/25 py-3.5 overflow-hidden">
-    <div class="animate-marquee flex items-center gap-10 text-xs uppercase tracking-[0.24em] text-goldbright font-bold whitespace-nowrap">
-      <span>&#9670; GUEST-READY BANQUET &amp; BAR QUALITY</span>
-      <span>&#9670; SAFE, ACCURATE PATIENT &amp; ALLERGEN TRAYS</span>
-      <span>&#9670; DEPENDABLE 24/7 NIGHT-SHIFT MEAL KITS</span>
-      <span>&#9670; FAST LUNCH LINES &amp; STOCKED PANTRIES</span>
-      <span>&#9670; PROACTIVE LOW-STOCK &amp; COLD-CHAIN ALERTS</span>
-      <span>&#9670; RESPONSIVE MULTI-SITE CUSTOMER SUPPORT</span>
-      <span>&#9670; GUEST-READY BANQUET &amp; BAR QUALITY</span>
-      <span>&#9670; SAFE, ACCURATE PATIENT &amp; ALLERGEN TRAYS</span>
-      <span>&#9670; DEPENDABLE 24/7 NIGHT-SHIFT MEAL KITS</span>
-      <span>&#9670; FAST LUNCH LINES &amp; STOCKED PANTRIES</span>
-      <span>&#9670; PROACTIVE LOW-STOCK &amp; COLD-CHAIN ALERTS</span>
-      <span>&#9670; RESPONSIVE MULTI-SITE CUSTOMER SUPPORT</span>
-    </div>
-  </div>
-
-  <!-- Interactive Customer Perspective Explorer (Distinct from Home's Sector Table) -->
-  <section id="customer-journey" class="py-24 bg-obsidian blueprint-grid">
+  <!-- FOUNDER & CEO MESSAGE (Crisp White + Transparent Purple Tree Rings) -->
+  <section class="py-20 bg-white text-abyss blueprint-grid-light border-b border-gold/25">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
-        <div>
-          <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-3">Customer-First Perspective</p>
-          <h2 class="text-3xl md:text-5xl font-serif text-white font-bold">How We Serve Different Customer Groups</h2>
-        </div>
-
-        <div class="flex flex-wrap gap-2.5" id="customer-role-tabs" role="group" aria-label="Customer group selector">
-          <button type="button" data-role="guests" class="role-btn px-4 py-2.5 text-xs uppercase tracking-[0.18em] font-bold border border-gold bg-gold text-abyss transition-all">Guests &amp; Diners</button>
-          <button type="button" data-role="patients" class="role-btn px-4 py-2.5 text-xs uppercase tracking-[0.18em] font-bold border border-gold/40 bg-abyss/80 text-slate-200 hover:border-goldbright hover:text-goldbright transition-all">Patients &amp; Care</button>
-          <button type="button" data-role="shift-teams" class="role-btn px-4 py-2.5 text-xs uppercase tracking-[0.18em] font-bold border border-gold/40 bg-abyss/80 text-slate-200 hover:border-goldbright hover:text-goldbright transition-all">24/7 Shift Crews</button>
-          <button type="button" data-role="site-leaders" class="role-btn px-4 py-2.5 text-xs uppercase tracking-[0.18em] font-bold border border-gold/40 bg-abyss/80 text-slate-200 hover:border-goldbright hover:text-goldbright transition-all">Site &amp; Office Leads</button>
-        </div>
-      </div>
-
-      <!-- Role Detail Card -->
-      <div id="role-detail-guests" class="role-panel glass-panel p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">Customer Group 01 / Hospitality &amp; Corporate Diners</span>
-          <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">Fresh Flavors, Prompt Service &amp; Zero-Queue Frustration</h3>
-          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-            Whether attending a banquet, enjoying a hotel lounge or bar, or grabbing lunch during a busy corporate workday, customers want dishes served at peak temperature, clear dietary options, and smooth flow without long waits.
-          </p>
-          <ul class="space-y-2.5 text-sm text-slate-200">
-            <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Consistent Quality:</strong> Yield-tested recipes and vetted ingredients keep every serving fresh and reliable.</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Faster Throughput:</strong> Staggered prep waves and smart replenishment keep buffet, bar, and lunch lines moving.</span></li>
-          </ul>
-        </div>
-        <div class="lg:col-span-5">
-          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Welcoming Dining and Guest Experience" class="w-full h-64 object-cover border border-gold/30" />
-        </div>
-      </div>
-
-      <div id="role-detail-patients" class="role-panel glass-panel p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hidden">
-        <div class="lg:col-span-7 space-y-4">
-          <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">Customer Group 02 / Healthcare Wards &amp; Families</span>
-          <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">Diet-Safe Meals, Clear Labels &amp; Calm Peace of Mind</h3>
-          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-            Patients, caregivers, and healthcare staff depend on meals that respect clinical nutrition plans, allergen boundaries, and texture requirements on every single tray.
-          </p>
-          <ul class="space-y-2.5 text-sm text-slate-200">
-            <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Strict Order Matching:</strong> Dual-checked tray release and clear dietary/allergen tags reduce preventable errors.</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Verified Hygiene &amp; Cold Chain:</strong> Auditable temperature logs and segregated prep protect vulnerable diners.</span></li>
-          </ul>
-        </div>
-        <div class="lg:col-span-5">
-          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=85" alt="Care-Focused Healthcare Nutrition & Hygiene" class="w-full h-64 object-cover border border-gold/30" />
-        </div>
-      </div>
-
-      <div id="role-detail-shift-teams" class="role-panel glass-panel p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hidden">
-        <div class="lg:col-span-7 space-y-4">
-          <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">Customer Group 03 / 24/7 Data Center &amp; Technical Crews</span>
-          <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">Round-the-Clock Nourishment Without Compromising Tech Zones</h3>
-          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-            Engineers and technicians working overnight shifts, planned maintenance windows, or critical incidents need dependable meal kits, beverages, and snacks even when nearby outlets are closed.
-          </p>
-          <ul class="space-y-2.5 text-sm text-slate-200">
-            <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Always-Ready Shift Kits:</strong> Pre-staged hot-hold, reheat-ready, and shelf-stable kits plus stocked hydration stations.</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Safe Zone Separation:</strong> Spill-safe packaging and dedicated break areas keep server and technical rooms protected.</span></li>
-          </ul>
-        </div>
-        <div class="lg:col-span-5">
-          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85" alt="Modern Technical Facility & Break Space" class="w-full h-64 object-cover border border-gold/30" />
-        </div>
-      </div>
-
-      <div id="role-detail-site-leaders" class="role-panel glass-panel p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hidden">
-        <div class="lg:col-span-7 space-y-4">
-          <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">Customer Group 04 / Facility, Procurement &amp; Operations Leaders</span>
-          <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">Automated Visibility, Predictable Costs &amp; Fewer Manual Tasks</h3>
-          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-            Client managers overseeing multiple sites or busy campuses need timely reorder alerts, synchronized operational logs, and clear summaries rather than late surprises or manual spreadsheet assembly.
-          </p>
-          <ul class="space-y-2.5 text-sm text-slate-200">
-            <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Automated Stock &amp; Log Sync:</strong> Low-par triggers, SFTP/cloud log mirroring, and telemetry alerts catch issues early.</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-goldbright font-bold">&#9670;</span><span><strong>Actionable Reporting:</strong> Standardized daily and weekly digests simplify vendor reviews and budget control.</span></li>
-          </ul>
-        </div>
-        <div class="lg:col-span-5">
-          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85" alt="Executive Operations & Facility Oversight" class="w-full h-64 object-cover border border-gold/30" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Animated Customer-Centric Service & Automation Loop (SVG) -->
-  <section class="py-22 bg-abyss blueprint-grid border-t border-gold/15">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-        <div>
-          <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-2">Animated Service Promise Flow</p>
-          <h2 class="text-3xl md:text-4xl font-serif text-white font-bold">How Customer Needs Drive Our Systems</h2>
-        </div>
-        <p class="text-slate-300 max-w-md text-sm sm:text-base leading-relaxed">
-          Animated pathways show how customer feedback and site usage trigger vetted sourcing, calibrated F&amp;B service, and automated alerts.
-        </p>
-      </div>
-
-      <div class="glass-panel p-6 sm:p-8 overflow-x-auto">
-        <svg viewBox="0 0 1120 220" class="w-full min-w-[780px] h-auto">
-          <defs>
-            <linearGradient id="custFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#D4AF37"/>
-              <stop offset="100%" stop-color="#F8E5A6"/>
-            </linearGradient>
-          </defs>
-
-          <line x1="185" y1="82" x2="310" y2="82" stroke="url(#custFlowGrad)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
-          <polygon points="310,77 322,82 310,87" fill="#F8E5A6"/>
-
-          <line x1="485" y1="82" x2="610" y2="82" stroke="url(#custFlowGrad)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
-          <polygon points="610,77 622,82 610,87" fill="#F8E5A6"/>
-
-          <line x1="785" y1="82" x2="910" y2="82" stroke="url(#custFlowGrad)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
-          <polygon points="910,77 922,82 910,87" fill="#F8E5A6"/>
-
-          <!-- Step 1 -->
-          <rect x="20" y="24" width="165" height="116" rx="6" fill="#0B101D" stroke="#D4AF37" stroke-width="1.5"/>
-          <text x="102" y="52" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="12" font-weight="700">01 / LISTEN</text>
-          <text x="102" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Customer Needs</text>
-          <text x="102" y="98" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Diets &bull; Shifts &bull; Peaks</text>
-          <text x="102" y="120" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">SITE-SPECIFIC SPECS</text>
-
-          <!-- Step 2 -->
-          <rect x="322" y="24" width="163" height="116" rx="6" fill="#0B101D" stroke="#D4AF37" stroke-width="1.5"/>
-          <text x="403" y="52" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="12" font-weight="700">02 / SOURCE</text>
-          <text x="403" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Trusted Supply</text>
-          <text x="403" y="98" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Audits &bull; Cold-Chain FIFO</text>
-          <text x="403" y="120" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">DUAL-SOURCE SAFETY</text>
-
-          <!-- Step 3 -->
-          <rect x="622" y="24" width="163" height="116" rx="6" fill="#0B101D" stroke="#D4AF37" stroke-width="1.5"/>
-          <text x="703" y="52" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="12" font-weight="700">03 / DELIVER</text>
-          <text x="703" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">On-Time F&amp;B</text>
-          <text x="703" y="98" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Trays &bull; Shifts &bull; Pantries</text>
-          <text x="703" y="120" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">HYGIENE &amp; SPEED</text>
-
-          <!-- Step 4 -->
-          <rect x="922" y="24" width="178" height="116" rx="6" fill="#0B101D" stroke="#F8E5A6" stroke-width="1.8"/>
-          <text x="1011" y="52" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="12" font-weight="700">04 / AUTOMATE</text>
-          <text x="1011" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Smart Alerts &amp; Logs</text>
-          <text x="1011" y="98" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Par Triggers &bull; Sync</text>
-          <text x="1011" y="120" text-anchor="middle" fill="#F8E5A6" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">PROACTIVE CARE</text>
-
-          <rect x="20" y="160" width="1080" height="38" rx="4" fill="#060911" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1"/>
-          <text x="560" y="184" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" letter-spacing="1.1">
-            CUSTOMER-FIRST OUTCOME: RELIABLE MEALS &bull; ZERO UNEXPECTED STOCKOUTS &bull; AUTOMATED TELEMETRY &bull; FAST SLA RESPONSE
-          </text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- Three Customer-Oriented Pillars with Scanning Beams -->
-  <section id="customer-promise" class="py-24 bg-obsidian blueprint-grid border-t border-gold/15">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <p class="text-xs uppercase tracking-[0.28em] text-goldbright font-bold mb-3">Our Customer Commitments</p>
-        <h2 class="text-3xl md:text-5xl font-serif text-white font-bold">Three Promises to Every Client</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="glass-panel p-10 relative overflow-hidden">
-          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-goldbright to-transparent animate-scan-beam"></div>
-          <div class="w-14 h-14 border border-gold/50 bg-abyss flex items-center justify-center mb-6">
-            <svg class="w-7 h-7 text-goldbright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="light-panel interactive-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-4 flex flex-col items-start lg:items-center text-left lg:text-center space-y-3 border-b lg:border-b-0 lg:border-r border-slate-200 pb-6 lg:pb-0 lg:pr-8">
+          <div class="relative w-22 h-22 rounded-full bg-abyss border-2 border-gold flex items-center justify-center shadow-md animate-float-slow">
+            <svg viewBox="0 0 64 64" class="w-14 h-14 text-goldbright">
+              <circle cx="32" cy="22" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M14,52 C14,41 22,35 32,35 C42,35 50,41 50,52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
           </div>
-          <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">Promise 01 / Care &amp; Precision</span>
-          <h3 class="text-2xl font-serif text-white mt-1.5 mb-3 font-bold">Experience Tailored to People</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            From banquet and bar guests to clinical diet patients, night-shift technical teams, and busy office diners, we shape meal cadence, portioning, and pantry service around real human needs.
-          </p>
-        </div>
-
-        <div class="glass-panel p-10 relative overflow-hidden">
-          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-goldbright to-transparent animate-scan-beam" style="animation-delay: 1.8s;"></div>
-          <div class="w-14 h-14 border border-gold/50 bg-abyss flex items-center justify-center mb-6">
-            <svg class="w-7 h-7 text-goldbright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5" stroke-width="1.6"/></svg>
-          </div>
-          <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">Promise 02 / Dependable Supply</span>
-          <h3 class="text-2xl font-serif text-white mt-1.5 mb-3 font-bold">Vetted Sourcing You Can Trust</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Every ingredient, beverage input, and meal kit is backed by vendor compliance checks, cold-chain FIFO rotation, and dual-source contingency planning so your service stays uninterrupted.
-          </p>
-        </div>
-
-        <div class="glass-panel p-10 relative overflow-hidden">
-          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-goldbright to-transparent animate-scan-beam" style="animation-delay: 3.6s;"></div>
-          <div class="w-14 h-14 border border-gold/50 bg-abyss flex items-center justify-center mb-6">
-            <svg class="w-7 h-7 text-goldbright animate-spin" style="animation-duration: 14s;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">Promise 03 / Effortless Visibility</span>
-          <h3 class="text-2xl font-serif text-white mt-1.5 mb-3 font-bold">IT Automation That Lightens Load</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Automated telemetry, log/SFTP synchronization, low-par reorder alerts, and clear operational digests give clients rapid answers without manual tracking overhead.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Executive Graphical CTA Section with Dual Rotating Rings -->
-  <section class="relative py-24 bg-abyss blueprint-grid border-t border-gold/20 overflow-hidden">
-    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none animate-pulse-orb"></div>
-    <svg viewBox="0 0 200 200" class="absolute left-8 bottom-4 w-56 h-56 text-gold/25 animate-slow-spin pointer-events-none">
-      <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 6"/>
-      <polygon points="100,12 188,100 100,188 12,100" fill="none" stroke="currentColor" stroke-width="0.9"/>
-      <circle cx="100" cy="100" r="45" fill="none" stroke="currentColor" stroke-width="0.9"/>
-    </svg>
-    <svg viewBox="0 0 200 200" class="hidden sm:block absolute right-12 bottom-6 w-44 h-44 text-goldbright/20 animate-reverse-spin pointer-events-none">
-      <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 6"/>
-      <rect x="44" y="44" width="112" height="112" fill="none" stroke="currentColor" stroke-width="0.9"/>
-    </svg>
-
-    <div class="relative max-w-5xl mx-auto px-6 text-center">
-      <div class="inline-flex items-center gap-2.5 px-4 py-2 border border-gold/40 bg-obsidian/85 mb-5">
-        <span class="w-2 h-2 rotate-45 bg-goldbright animate-ping"></span>
-        <span class="text-xs uppercase tracking-[0.24em] text-goldbright font-bold">Customer-Focused F&amp;B, Sourcing &amp; IT Automation</span>
-      </div>
-      <h2 class="text-4xl sm:text-5xl font-serif text-white leading-tight mb-6 font-bold">
-        Let&rsquo;s Build a Smoother Experience <span class="text-gold-gradient italic">For Your Customers</span>
-      </h2>
-      <p class="text-slate-200 max-w-2xl mx-auto text-lg md:text-xl font-normal leading-relaxed mb-10">
-        Talk with PRG Hospitality about elevating guest, patient, shift-crew, and office dining through vetted sourcing and automated IT workflows.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="contact.html" class="px-9 py-4 btn-gold-gradient text-abyss text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold transition-all">
-          Start a Customer Brief
-        </a>
-        <a href="services.html" class="px-9 py-4 border border-gold/45 bg-obsidian/80 text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
-          Explore Services
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-abyss text-slate-300 border-t border-gold/15">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid grid-cols-1 md:grid-cols-12 gap-12">
-      <div class="md:col-span-4 space-y-5">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 border border-gold flex items-center justify-center font-display text-goldbright font-bold text-base">PRG</div>
           <div>
-            <span class="block font-display text-white text-lg tracking-[0.16em]">PRG HOSPITALITY</span>
-            <span class="block text-xs uppercase tracking-[0.22em] text-gold font-semibold">F&amp;B &bull; Sourcing &bull; IT Automation</span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-gold font-bold block">Message from Founder &amp; CEO</span>
+            <h2 class="text-xl font-serif text-abyss font-bold mt-1">Leadership Perspective</h2>
+            <p class="text-xs text-slate-600 font-semibold mt-0.5">PRG Hospitality</p>
           </div>
         </div>
-        <p class="text-sm sm:text-base leading-relaxed text-slate-300">
-          Customer-oriented food and beverage operations, ingredient sourcing, and IT automation for hospitality, healthcare, IT data centers, and corporate offices.
-        </p>
-        <div class="flex flex-wrap items-center gap-2.5 pt-2">
-          <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">F&amp;B Ops</span>
-          <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">Sourcing</span>
-          <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">IT Automation</span>
+
+        <div class="lg:col-span-8 space-y-4">
+          <blockquote class="text-lg sm:text-xl font-serif text-abyss leading-relaxed italic">
+            &ldquo;Great operations don&rsquo;t rely on heroic last-minute saves—they rely on disciplined sourcing, calm kitchen flow, and software that flags problems before guests or teams feel them.&rdquo;
+          </blockquote>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Too often, kitchen teams, procurement leads, and facility managers work with partial information until a shortage, delay, or audit issue occurs. We built PRG Hospitality around the <strong>PRG App</strong> so leaders can see what is arriving, how kitchens are moving, and where automation can step in early—earning client trust through steady, verifiable execution every single day.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-gold">
+            <span class="inline-block w-2 h-2 rounded-full bg-gold animate-ping"></span>
+            <span>&mdash; Founder &amp; CEO, PRG Hospitality</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WHAT DO YOU DO & 3. WHO DO YOU SERVE (Jet Black + Royal Purple Grid) -->
+  <section class="py-20 bg-abyss blueprint-grid border-b border-gold/30">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-16">
+      <!-- 2. What Do You Do -->
+      <div>
+        <div class="mb-8">
+          <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">02 / What We Do</span>
+          <h2 class="text-3xl sm:text-4xl font-serif text-white font-bold mt-1">Practical Systems Across Food, Supply &amp; Automation</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-panel interactive-card p-6 space-y-3">
+            <span class="text-xs uppercase tracking-[0.18em] text-goldbright font-bold">F&amp;B Operations</span>
+            <h3 class="text-xl font-serif text-white font-bold">Controlled Prep &amp; Service</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              We structure recipe yields, portion standards, prep schedules, and counter or tray workflows so teams deliver consistent meals without waste spikes or rushed bottlenecks during peak windows.
+            </p>
+          </div>
+
+          <div class="glass-panel interactive-card p-6 space-y-3">
+            <span class="text-xs uppercase tracking-[0.18em] text-goldbright font-bold">Sourcing &amp; Safety</span>
+            <h3 class="text-xl font-serif text-white font-bold">Audited Ingredient Chains</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              We establish clear ingredient specifications, vetted vendor checks, cold-chain temperature discipline, and batch traceability that keep kitchens safe and protect cost margins.
+            </p>
+          </div>
+
+          <div class="glass-panel interactive-card p-6 space-y-3">
+            <span class="text-xs uppercase tracking-[0.18em] text-goldbright font-bold">PRG App &amp; IT Automation</span>
+            <h3 class="text-xl font-serif text-white font-bold">Live Order &amp; Alert Sync</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Through the PRG App, we connect digital ordering, live kitchen routing, automated stock and threshold alerts, and clean operational digests so issues surface immediately rather than at month-end.
+            </p>
+          </div>
         </div>
       </div>
 
-      <div class="md:col-span-2">
-        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">Pages</h4>
-        <ul class="space-y-3 text-sm sm:text-base">
-          <li><a href="index.html" class="hover:text-goldbright transition-colors">Home</a></li>
-          <li><a href="about.html" class="hover:text-goldbright transition-colors">About Us</a></li>
-          <li><a href="services.html" class="hover:text-goldbright transition-colors">Services</a></li>
-          <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></li>
-          <li><a href="approach.html" class="hover:text-goldbright transition-colors">Approach</a></li>
-          <li><a href="contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></li>
-        </ul>
-      </div>
+      <!-- 3. Who Do You Serve (Interactive Selector) -->
+      <div class="pt-8 border-t border-gold/25">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">03 / Who We Serve</span>
+            <h2 class="text-3xl sm:text-4xl font-serif text-white font-bold mt-1">Built for Teams Where Downtime Is Costly</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-client="hospitality" class="role-btn is-selected px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] border border-gold/50 bg-obsidian text-slate-200 transition-all">Hotels &amp; Venues</button>
+            <button type="button" data-client="healthcare" class="role-btn px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] border border-gold/50 bg-obsidian text-slate-200 transition-all">Hospitals</button>
+            <button type="button" data-client="datacenter" class="role-btn px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] border border-gold/50 bg-obsidian text-slate-200 transition-all">IT &amp; Data Centers</button>
+            <button type="button" data-client="corporate" class="role-btn px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] border border-gold/50 bg-obsidian text-slate-200 transition-all">Corporate Offices</button>
+          </div>
+        </div>
 
-      <div class="md:col-span-3">
-        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">Capabilities</h4>
-        <ul class="space-y-3 text-sm sm:text-base">
-          <li><a href="index.html#sector-depth" class="hover:text-goldbright transition-colors">Hospitality F&amp;B &amp; Sourcing</a></li>
-          <li><a href="index.html#sector-depth" class="hover:text-goldbright transition-colors">Healthcare Dietary &amp; Sourcing</a></li>
-          <li><a href="index.html#sector-depth" class="hover:text-goldbright transition-colors">IT &amp; Data Center F&amp;B</a></li>
-          <li><a href="index.html#sector-depth" class="hover:text-goldbright transition-colors">Corporate Office F&amp;B</a></li>
-          <li><a href="index.html#it-automation" class="hover:text-goldbright transition-colors">IT Automation &amp; Telemetry</a></li>
-        </ul>
-      </div>
-
-      <div class="md:col-span-3">
-        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">Advisory Desk</h4>
-        <ul class="space-y-3 text-sm sm:text-base">
-          <li class="flex items-start gap-2.5">
-            <span class="text-goldbright">&#9670;</span>
-            <span>Guwahati, Assam &amp; Multi-Site Operations Desk, India</span>
-          </li>
-          <li class="flex items-center gap-2.5">
-            <span class="text-goldbright">&#9670;</span>
-            <a href="mailto:advisory@prghospitality.com" class="hover:text-goldbright transition-colors">advisory@prghospitality.com</a>
-          </li>
-          <li class="flex items-center gap-2.5">
-            <span class="text-goldbright">&#9670;</span>
-            <span>Mon &ndash; Sat &bull; 09:30 &ndash; 18:30 IST</span>
-          </li>
-        </ul>
+        <div id="client-card" class="glass-panel interactive-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-2">
+            <span id="client-tag" class="text-xs uppercase tracking-[0.18em] text-goldbright font-bold">HOSPITALITY OPERATORS</span>
+            <h3 id="client-headline" class="text-2xl font-serif text-white font-bold">Protecting Guest Experience &amp; Food Cost</h3>
+            <p id="client-problem" class="text-sm text-slate-300 leading-relaxed">
+              Solves over-prep waste, uneven banquet and bar stock, and slow service handoffs by pairing clear yield controls with live PRG App coordination across front and back of house.
+            </p>
+          </div>
+          <div class="lg:col-span-4 bg-abyss/90 border border-gold/45 p-5">
+            <span class="text-[11px] uppercase tracking-[0.16em] text-goldbright font-bold block">Primary Outcome</span>
+            <p id="client-outcome" class="text-sm font-bold text-white mt-1.5 leading-relaxed">Predictable margins, tighter stock accuracy &amp; smooth service peaks</p>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="border-t border-white/10 py-6 px-6 lg:px-10 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-slate-400">
-      <p>&copy; 2026 PRG Hospitality Advisory. All Rights Reserved.</p>
-      <p class="mt-2 sm:mt-0 text-goldbright font-medium">Customer Focus &bull; Verified Sourcing &bull; IT Automation</p>
+  <!-- 4. WHY CHOOSE YOU & 5. WHAT IS YOUR VISION (Crisp White + Transparent Purple Tree Rings) -->
+  <section class="py-20 bg-white text-abyss blueprint-grid-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <!-- 4. Why Choose You -->
+      <div class="lg:col-span-7 light-panel interactive-card p-7 sm:p-8 space-y-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">04 / Why Choose PRG Hospitality</span>
+          <h2 class="text-2xl sm:text-3xl font-serif text-abyss font-bold mt-1">Trust Earned Through Controls, Not Hype</h2>
+          <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+            Clients trust us because we fix root operational causes—aligning ingredient sourcing, kitchen habits, and automated tracking so teams are not firefighting the same gaps every week.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 bg-white border border-gold/25 interactive-card">
+            <h3 class="text-sm font-bold text-abyss uppercase tracking-wider">Single-Thread Execution</h3>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">Sourcing, kitchen flow, and PRG App automation operate as one connected loop instead of shifting blame across disconnected vendors.</p>
+          </div>
+          <div class="p-4 bg-white border border-gold/25 interactive-card">
+            <h3 class="text-sm font-bold text-abyss uppercase tracking-wider">Audit-Ready Standards</h3>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">Traceable ingredient batches, temperature discipline, and clear SOPs keep facilities ready for internal and external checks.</p>
+          </div>
+          <div class="p-4 bg-white border border-gold/25 interactive-card">
+            <h3 class="text-sm font-bold text-abyss uppercase tracking-wider">Proactive Automation</h3>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">Automated alerts and live status updates highlight stock dips, queues, and exceptions while there is still time to act.</p>
+          </div>
+          <div class="p-4 bg-white border border-gold/25 interactive-card">
+            <h3 class="text-sm font-bold text-abyss uppercase tracking-wider">Built for Real Shifts</h3>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">Practical workflows engineered for busy rush hours, overnight shifts, and high-responsibility environments.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. What Is Your Vision (with Animated Graphical Flow) -->
+      <div class="lg:col-span-5 bg-abyss text-white p-7 sm:p-8 border border-gold/45 interactive-card flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">05 / Our Vision</span>
+          <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold">Effortless, Safe &amp; Connected Sites Everywhere</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Our long-term objective is to set the standard for dependable F&amp;B and automated site operations—where every ingredient is traceable, every meal is safe, and the PRG App makes daily coordination calm, fast, and transparent across every location we support.
+          </p>
+        </div>
+
+        <div class="pt-2">
+          <svg viewBox="0 0 360 96" class="w-full h-auto">
+            <line x1="28" y1="48" x2="332" y2="48" stroke="#8F64E8" stroke-width="2.2" stroke-dasharray="6 4" class="animate-dash-flow"/>
+            <circle cx="38" cy="48" r="15" fill="#0D0D12" stroke="#8F64E8" stroke-width="1.8"/>
+            <text x="38" y="52" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">SAFE</text>
+            <g style="transform-origin: 180px 48px;" class="animate-glow-pulse">
+              <circle cx="180" cy="48" r="20" fill="#5B32B4" stroke="#B592FF" stroke-width="2"/>
+            </g>
+            <text x="180" y="52" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">LIVE</text>
+            <circle cx="322" cy="48" r="15" fill="#0D0D12" stroke="#8F64E8" stroke-width="1.8"/>
+            <text x="322" y="52" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">SCALE</text>
+          </svg>
+          <div class="mt-4">
+            <a href="contact.html" class="inline-block px-6 py-3 btn-gold-gradient text-xs uppercase tracking-[0.18em] font-extrabold transition-all">Start a Conversation &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Multi-Column Footer Matching Home -->
+  <footer class="bg-abyss text-slate-300 border-t border-gold/30">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-gold/20">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <a href="index.html" class="inline-flex items-center gap-3.5">
+            <div class="w-11 h-11 bg-gold border border-goldbright/75 flex items-center justify-center">
+              <span class="font-display text-sm font-bold tracking-widest text-white">PRG</span>
+            </div>
+            <div>
+              <span class="block font-display text-white text-lg tracking-[0.16em] leading-none">PRG HOSPITALITY</span>
+              <span class="block text-[11px] uppercase tracking-[0.22em] text-goldbright mt-1.5 font-semibold">F&amp;B &bull; Sourcing &bull; IT Automation</span>
+            </div>
+          </a>
+          <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
+            Food and beverage operations, ingredient sourcing, and IT automation for hospitality, healthcare, IT data centers, and corporate offices.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 text-[11px] uppercase tracking-[0.14em] font-bold bg-obsidian border border-gold/40 text-white">F&amp;B Ops</span>
+            <span class="px-3 py-1 text-[11px] uppercase tracking-[0.14em] font-bold bg-obsidian border border-gold/40 text-white">Sourcing</span>
+            <span class="px-3 py-1 text-[11px] uppercase tracking-[0.14em] font-bold bg-obsidian border border-gold/40 text-white">IT Automation</span>
+          </div>
+        </div>
+
+        <!-- Pages Column -->
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-white font-bold">Pages</h3>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li><a href="index.html" class="hover:text-goldbright transition-colors">Home</a></li>
+            <li><a href="about.html" class="hover:text-goldbright transition-colors">About Us</a></li>
+            <li><a href="services.html" class="hover:text-goldbright transition-colors">Services</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></li>
+            <li><a href="approach.html" class="hover:text-goldbright transition-colors">Approach</a></li>
+            <li><a href="contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Capabilities Column -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-white font-bold">Capabilities</h3>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li><a href="approach.html" class="hover:text-goldbright transition-colors">Cafeteria Rollout &amp; Suite</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Hospitality F&amp;B &amp; Sourcing</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Healthcare Dietary &amp; Sourcing</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">IT &amp; Data Center F&amp;B</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Corporate Office F&amp;B</a></li>
+            <li><a href="services.html" class="hover:text-goldbright transition-colors">IT Automation &amp; Telemetry</a></li>
+          </ul>
+        </div>
+
+        <!-- Advisory Desk Column -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-white font-bold">Advisory Desk</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="text-goldbright mt-1">&diams;</span>
+              <span>Guwahati, Assam &amp; Multi-Site Operations Desk, India</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-goldbright">&diams;</span>
+              <a href="mailto:admin@prghospitality.com" class="hover:text-goldbright transition-colors">admin@prghospitality.com</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-goldbright">&diams;</span>
+              <span>Mon &ndash; Sat &bull; 09:30 &ndash; 18:30 IST</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm text-slate-400">
+        <p>&copy; 2026 PRG Hospitality Advisory. All Rights Reserved.</p>
+        <p class="text-goldbright font-medium">F&amp;B Precision &bull; Verified Sourcing &bull; IT Automation</p>
+      </div>
     </div>
   </footer>
 
   <script>
     const btn = document.getElementById('menu-btn');
     const menu = document.getElementById('mobile-menu');
-    if (btn && menu) {
-      btn.addEventListener('click', () => menu.classList.toggle('hidden'));
-    }
+    if (btn && menu) btn.addEventListener('click', () => menu.classList.toggle('hidden'));
 
-    const roleButtons = document.querySelectorAll('.role-btn');
-    const rolePanels = {
-      'guests': document.getElementById('role-detail-guests'),
-      'patients': document.getElementById('role-detail-patients'),
-      'shift-teams': document.getElementById('role-detail-shift-teams'),
-      'site-leaders': document.getElementById('role-detail-site-leaders')
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      if (!progressBar) return;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = `${h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0}%`;
+    }, { passive: true });
+
+    const clientData = {
+      hospitality: {
+        tag: 'HOSPITALITY OPERATORS',
+        headline: 'Protecting Guest Experience & Food Cost',
+        problem: 'Solves over-prep waste, uneven banquet and bar stock, and slow service handoffs by pairing clear yield controls with live PRG App coordination across front and back of house.',
+        outcome: 'Predictable margins, tighter stock accuracy & smooth service peaks'
+      },
+      healthcare: {
+        tag: 'HEALTHCARE FACILITIES',
+        headline: 'Zero-Compromise Diet & Hygiene Discipline',
+        problem: 'Addresses strict dietary accuracy, cross-contamination risks, and timely meal delivery across clinical care schedules with verified sourcing and structured checks.',
+        outcome: 'Consistent tray accuracy & audit-ready hygiene accountability'
+      },
+      datacenter: {
+        tag: 'IT & DATA CENTER SITES',
+        headline: '24/7 Shift Readiness Without Facility Risk',
+        problem: 'Solves late-shift meal gaps and restocking friction while keeping food and liquids strictly separated from server halls and sensitive technical zones.',
+        outcome: 'Uninterrupted shift support & clean zone boundaries'
+      },
+      corporate: {
+        tag: 'CORPORATE WORKPLACES',
+        headline: 'Fast Midday Flow & Frictionless Pantries',
+        problem: 'Eliminates long lunch queues, erratic pantry stockouts, and manual catering coordination for hybrid teams using PRG App ordering and alerts.',
+        outcome: 'Faster peak throughput & hassle-free workplace dining'
+      }
     };
 
-    roleButtons.forEach((button) => {
+    document.querySelectorAll('.role-btn').forEach((button) => {
       button.addEventListener('click', () => {
-        const selectedRole = button.getAttribute('data-role');
-
-        roleButtons.forEach((b) => {
-          b.classList.remove('bg-gold', 'text-abyss', 'border-gold');
-          b.classList.add('bg-abyss/80', 'text-slate-200', 'border-gold/40');
-        });
-        button.classList.remove('bg-abyss/80', 'text-slate-200', 'border-gold/40');
-        button.classList.add('bg-gold', 'text-abyss', 'border-gold');
-
-        Object.keys(rolePanels).forEach((key) => {
-          if (rolePanels[key]) {
-            rolePanels[key].classList.toggle('hidden', key !== selectedRole);
-          }
-        });
+        const key = button.getAttribute('data-client');
+        const info = clientData[key];
+        if (!info) return;
+        document.querySelectorAll('.role-btn').forEach((b) => b.classList.remove('is-selected'));
+        button.classList.add('is-selected');
+        document.getElementById('client-tag').textContent = info.tag;
+        document.getElementById('client-headline').textContent = info.headline;
+        document.getElementById('client-problem').textContent = info.problem;
+        document.getElementById('client-outcome').textContent = info.outcome;
       });
     });
   </script>
