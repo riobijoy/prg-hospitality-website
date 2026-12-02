@@ -82,6 +82,26 @@
     .glass-panel:hover .sector-media-frame img {
       transform: scale(1.03);
     }
+
+    /* Non-clickable hover dropdown for Sectors in header */
+    .sectors-dropdown-wrap {
+      position: relative;
+    }
+    .sectors-dropdown-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding-top: 12px;
+      width: 340px;
+      z-index: 60;
+    }
+    .sectors-dropdown-wrap:hover .sectors-dropdown-panel,
+    .sectors-dropdown-wrap:focus-within .sectors-dropdown-panel,
+    .sectors-dropdown-wrap.is-open .sectors-dropdown-panel {
+      display: block;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-white">
@@ -106,7 +126,42 @@
         <a href="index.html" data-page="index.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Home</a>
         <a href="about.html" data-page="about.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">About</a>
         <a href="services.html" data-page="services.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Services</a>
-        <a href="sectors.html" data-page="sectors.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-white after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:w-full">Sectors</a>
+
+        <!-- Non-clickable Sectors hover dropdown -->
+        <div class="sectors-dropdown-wrap" tabindex="0" aria-haspopup="true" aria-label="Sectors Menu">
+          <span role="button" aria-disabled="true" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-white inline-flex items-center gap-1.5 cursor-default select-none after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:w-full">
+            <span>Sectors</span>
+            <svg class="w-3.5 h-3.5 text-goldbright transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </span>
+          <div class="sectors-dropdown-panel">
+            <div class="bg-obsidian border border-gold/60 rounded-md shadow-2xl p-2.5 space-y-1">
+              <div class="px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-goldbright font-bold border-b border-gold/25">
+                Hover &amp; Select Sector Brief
+              </div>
+              <a href="#sec-hospitality" class="block px-3 py-2 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-gold/30 transition-colors">
+                Hotels, Resorts &amp; Destination Dining
+              </a>
+              <a href="#sec-healthcare" class="block px-3 py-2 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-gold/30 transition-colors">
+                Hospitals &amp; Clinical Nutrition Environments
+              </a>
+              <a href="#sec-it-datacenter" class="block px-3 py-2 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-gold/30 transition-colors">
+                IT Parks, Data Centres &amp; Round-the-Clock Hubs
+              </a>
+              <a href="#sec-corporate" class="block px-3 py-2 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-gold/30 transition-colors">
+                Corporate Offices &amp; Workplace Cafeterias
+              </a>
+              <a href="#sec-institutional" class="block px-3 py-2 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-gold/30 transition-colors">
+                Institutions, Campuses &amp; Distributed Sites
+              </a>
+              <a href="#sec-malls" class="block px-3 py-2 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-gold/30 transition-colors">
+                Malls and Food Court
+              </a>
+            </div>
+          </div>
+        </div>
+
         <a href="approach.html" data-page="approach.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Approach</a>
         <a href="contact.html" data-page="contact.html" class="ml-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] bg-gold border border-goldbright/80 text-white hover:bg-white hover:text-abyss font-bold transition-all">Contact Us</a>
       </nav>
@@ -138,23 +193,17 @@
       <a href="index.html" data-page="index.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Home</a>
       <a href="about.html" data-page="about.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">About</a>
       <a href="services.html" data-page="services.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Services</a>
-      <a href="sectors.html" data-page="sectors.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-white font-bold pl-3 border-l-2 border-goldbright">Sectors</a>
+      <div class="py-2 space-y-1 border-l-2 border-goldbright pl-3">
+        <span class="block text-sm uppercase tracking-[0.18em] text-white font-bold">Sectors</span>
+        <a href="#sec-hospitality" class="mobile-nav-link block py-1.5 text-xs text-slate-300 hover:text-goldbright">Hotels, Resorts &amp; Destination Dining</a>
+        <a href="#sec-healthcare" class="mobile-nav-link block py-1.5 text-xs text-slate-300 hover:text-goldbright">Hospitals &amp; Clinical Nutrition Environments</a>
+        <a href="#sec-it-datacenter" class="mobile-nav-link block py-1.5 text-xs text-slate-300 hover:text-goldbright">IT Parks, Data Centres &amp; Round-the-Clock Hubs</a>
+        <a href="#sec-corporate" class="mobile-nav-link block py-1.5 text-xs text-slate-300 hover:text-goldbright">Corporate Offices &amp; Workplace Cafeterias</a>
+        <a href="#sec-institutional" class="mobile-nav-link block py-1.5 text-xs text-slate-300 hover:text-goldbright">Institutions, Campuses &amp; Distributed Sites</a>
+        <a href="#sec-malls" class="mobile-nav-link block py-1.5 text-xs text-slate-300 hover:text-goldbright">Malls and Food Court</a>
+      </div>
       <a href="approach.html" data-page="approach.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Approach</a>
       <a href="contact.html" data-page="contact.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Contact Us</a>
-      <div class="pt-3 mt-2 border-t border-gold/25 flex items-center gap-3">
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 flex items-center justify-center rounded bg-abyss border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
-        </a>
-        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 flex items-center justify-center rounded bg-abyss border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"/></svg>
-        </a>
-        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="w-9 h-9 flex items-center justify-center rounded bg-abyss border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 flex items-center justify-center rounded bg-abyss border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
-        </a>
-      </div>
     </div>
   </header>
 
@@ -167,303 +216,491 @@
         <div class="lg:col-span-7 space-y-5">
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-goldbright/50 bg-obsidian">
             <span class="w-2 h-2 rotate-45 bg-goldbright animate-ping"></span>
-            <span class="text-xs uppercase tracking-[0.2em] text-white font-bold">Sectors We Serve</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-white font-bold">Sector Operational Briefs</span>
           </div>
           <h1 class="text-4xl sm:text-5xl font-serif text-white font-bold leading-tight">
-            Tailored Operational Discipline Across <span class="text-gold-gradient italic">Demanding Sectors.</span>
+            Dedicated Operational Playbooks Across <span class="text-gold-gradient italic">Six Core Sectors.</span>
           </h1>
           <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
-            Every operating environment carries distinct compliance rules, shift schedules, safety standards, and uptime expectations. PRG Hospitality adapts Food &amp; Beverage Operations, Strategic Sourcing, and IT Automation to fit each sector&rsquo;s real-world demands.
+            Just as healthcare dining requires timestamped hygiene checklists, shift-calibrated forecasting, and multi-counter visibility rather than generic office catering, every sector in our portfolio runs on its own distinct operational brief.
           </p>
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            From guest-facing hotels and clinical campuses to 24/7 data centres and high-throughput corporate cafeterias, we bring structured workflows, verified supply chains, and automated visibility under one accountable framework.
+            Hover over <strong>Sectors</strong> in the header or use the quick index below to jump directly into each environment&rsquo;s pain points, solutions, deployment steps, and operational controls.
           </p>
 
-          <!-- Sector Jump Pills -->
+          <!-- Sector Jump Pills (All 6 Exact Sectors) -->
           <div class="flex flex-wrap gap-2 pt-2">
-            <a href="#sec-hospitality" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">01 Hospitality &amp; Resorts</a>
-            <a href="#sec-healthcare" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">02 Healthcare</a>
-            <a href="#sec-it-datacenter" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">03 IT &amp; Data Centres</a>
-            <a href="#sec-corporate" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">04 Corporate Offices</a>
-            <a href="#sec-institutional" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">05 Institutional &amp; Multi-Site</a>
+            <a href="#sec-hospitality" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.13em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">Hotels, Resorts &amp; Destination Dining</a>
+            <a href="#sec-healthcare" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.13em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">Hospitals &amp; Clinical Nutrition Environments</a>
+            <a href="#sec-it-datacenter" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.13em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">IT Parks, Data Centres &amp; Round-the-Clock Hubs</a>
+            <a href="#sec-corporate" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.13em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">Corporate Offices &amp; Workplace Cafeterias</a>
+            <a href="#sec-institutional" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.13em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">Institutions, Campuses &amp; Distributed Sites</a>
+            <a href="#sec-malls" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.13em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">Malls and Food Court</a>
           </div>
         </div>
 
-        <!-- Hero Right Visual: Matrix & Live Sector Coverage Diagram -->
+        <!-- Hero Right Visual -->
         <div class="lg:col-span-5 space-y-4">
           <div class="glass-panel p-4 animate-float-slow">
             <svg viewBox="0 0 420 230" class="w-full h-auto">
               <rect x="8" y="8" width="404" height="214" rx="7" fill="#050507" stroke="#5B32B4" stroke-width="1.4"/>
-              <text x="210" y="29" text-anchor="middle" fill="#C4B5FD" font-family="Cinzel, serif" font-size="10.5" font-weight="700" letter-spacing="1.5">MULTI-SECTOR DEPLOYMENT MATRIX</text>
+              <text x="210" y="29" text-anchor="middle" fill="#C4B5FD" font-family="Cinzel, serif" font-size="10.5" font-weight="700" letter-spacing="1.5">SIX-SECTOR BRIEFING ARCHITECTURE</text>
 
               <g class="animate-orbit">
-                <circle cx="210" cy="128" r="54" fill="none" stroke="#8F64E8" stroke-width="1.4" stroke-dasharray="6 5"/>
+                <circle cx="210" cy="128" r="52" fill="none" stroke="#8F64E8" stroke-width="1.4" stroke-dasharray="6 5"/>
               </g>
 
-              <line x1="126" y1="74" x2="180" y2="108" stroke="#8F64E8" stroke-width="1.6" stroke-dasharray="5 4" class="animate-dash-flow"/>
-              <line x1="294" y1="74" x2="240" y2="108" stroke="#8F64E8" stroke-width="1.6" stroke-dasharray="5 4" class="animate-dash-flow"/>
-              <line x1="126" y1="180" x2="180" y2="146" stroke="#8F64E8" stroke-width="1.6" stroke-dasharray="5 4" class="animate-dash-flow"/>
-              <line x1="294" y1="180" x2="240" y2="146" stroke="#8F64E8" stroke-width="1.6" stroke-dasharray="5 4" class="animate-dash-flow"/>
+              <line x1="126" y1="70" x2="180" y2="108" stroke="#8F64E8" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <line x1="294" y1="70" x2="240" y2="108" stroke="#8F64E8" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <line x1="126" y1="184" x2="180" y2="146" stroke="#8F64E8" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <line x1="294" y1="184" x2="240" y2="146" stroke="#8F64E8" stroke-width="1.5" stroke-dasharray="5 4"/>
 
               <g style="transform-origin: 210px 128px;" class="animate-glow-pulse">
                 <rect x="178" y="102" width="64" height="52" rx="7" fill="#5B32B4" stroke="#B592FF" stroke-width="1.8"/>
               </g>
               <text x="210" y="125" text-anchor="middle" fill="#FFFFFF" font-family="Cinzel, serif" font-size="11" font-weight="700">PRG</text>
-              <text x="210" y="140" text-anchor="middle" fill="#EDE9FE" font-size="7.5" font-weight="700">SECTORS</text>
+              <text x="210" y="140" text-anchor="middle" fill="#EDE9FE" font-size="7.5" font-weight="700">6 SECTORS</text>
 
-              <rect x="18" y="48" width="108" height="40" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
-              <text x="72" y="65" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">Hospitality</text>
-              <text x="72" y="78" text-anchor="middle" fill="#C4B5FD" font-size="7.5">Hotels &bull; Resorts &bull; Dining</text>
+              <rect x="16" y="46" width="112" height="38" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="72" y="63" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700">Hotels &amp; Resorts</text>
+              <text x="72" y="75" text-anchor="middle" fill="#C4B5FD" font-size="7">Banquets &bull; Yield &bull; SOPs</text>
 
-              <rect x="294" y="48" width="108" height="40" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
-              <text x="348" y="65" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">Healthcare</text>
-              <text x="348" y="78" text-anchor="middle" fill="#C4B5FD" font-size="7.5">Dietary &bull; Cold Chain</text>
+              <rect x="292" y="46" width="112" height="38" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="348" y="63" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700">Hospitals &amp; Clinical</text>
+              <text x="348" y="75" text-anchor="middle" fill="#C4B5FD" font-size="7">105+ Checks &bull; Shifts</text>
 
-              <rect x="18" y="164" width="108" height="40" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
-              <text x="72" y="181" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">IT &amp; Data Centres</text>
-              <text x="72" y="194" text-anchor="middle" fill="#C4B5FD" font-size="7.5">24/7 Shifts &bull; Telemetry</text>
+              <rect x="16" y="166" width="112" height="38" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="72" y="183" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700">IT &amp; Data Centres</text>
+              <text x="72" y="195" text-anchor="middle" fill="#C4B5FD" font-size="7">24/7 Ops &bull; Telemetry</text>
 
-              <rect x="294" y="164" width="108" height="40" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
-              <text x="348" y="181" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">Corporate &amp; Inst.</text>
-              <text x="348" y="194" text-anchor="middle" fill="#C4B5FD" font-size="7.5">Cafeterias &bull; Multi-Site</text>
+              <rect x="292" y="166" width="112" height="38" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="348" y="183" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700">Corp, Inst. &amp; Malls</text>
+              <text x="348" y="195" text-anchor="middle" fill="#C4B5FD" font-size="7">Cafeterias &bull; Food Courts</text>
             </svg>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTORS 01 & 02: LIGHT SECTIONS WITH TRANSPARENT PURPLE TREE RINGS -->
+    <!-- LIGHT BAND: SECTOR 01 & SECTOR 02 -->
     <section class="py-20 bg-white text-abyss blueprint-grid-light border-b border-gold/25">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-16">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-20">
 
-        <!-- 01. Hospitality, Hotels & Resorts -->
-        <div id="sec-hospitality" class="light-panel sector-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 bg-abyss text-white text-xs font-bold uppercase tracking-[0.18em]">
-              <span>01</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
-              <span>Hospitality &amp; Resorts</span>
+        <!-- 01. Hotels, Resorts & Destination Dining -->
+        <article id="sec-hospitality" class="light-panel sector-card p-7 sm:p-10 space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-abyss text-white text-xs font-bold uppercase tracking-[0.18em]">
+                <span>01</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+                <span>Hospitality Brief</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-serif text-abyss font-bold leading-snug">
+                Hotels, Resorts &amp; Destination Dining
+              </h2>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Destination resorts, city hotels, and standalone dining venues face intense demand swings between mid-week quiet spells, weekend surges, large banquet blocks, and in-room dining peaks. Guest perception hinges on plate consistency, speed from pass to table, and tight food-cost discipline without cutting corners on culinary craft.
+              </p>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                PRG Hospitality structures multi-outlet kitchen workflows, recipe yield controls, banquet prep timelines, and seasonal sourcing so general managers and culinary leads can protect gross profit margins while keeping guest reviews high across every outlet.
+              </p>
+              <div class="sector-media-frame">
+                <img src="./images/sector-hospitality.jpg" alt="Hotels, Resorts & Destination Dining operations" loading="lazy" />
+              </div>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-serif text-abyss font-bold leading-snug">
-              Hotels, Resorts &amp; Destination Dining
-            </h2>
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-              Elevate guest satisfaction, protect gross food and beverage margins, and keep kitchen-to-table service consistent across peak occupancy, banquets, room service, and seasonal dining outlets. We help property teams coordinate prep schedules, control ingredient waste, and deliver dependable dining standards without slowing down front-of-house hospitality.
-            </p>
-            <div class="sector-media-frame">
-              <img src="./images/sector-hospitality.jpg" alt="Hospitality, hotels and resort dining operations" loading="lazy" />
-            </div>
-            <div class="p-4 bg-abyss rounded-md border border-gold/45">
-              <div class="text-[11px] uppercase tracking-[0.16em] text-goldbright font-bold mb-2">Core Focus Areas</div>
-              <div class="grid grid-cols-2 gap-2 text-xs text-white font-semibold">
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Menu &amp; Yield Control</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Banquet &amp; Outlet SOPs</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Seasonal Sourcing</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Pre-Opening Advisory</div>
+
+            <div class="lg:col-span-7 space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-md bg-slate-50 border border-gold/25 space-y-2.5">
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-rose-600 font-extrabold flex items-center gap-2"><svg class="w-4 h-4 text-rose-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg><span>Property Pain Points</span></h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-abyss">
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Uncontrolled recipe cost drift and trimming waste across all-day dining, bars, and banquets</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Bottlenecks between cold larder, hot line, and banqueting during simultaneous events</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Seasonal ingredient price spikes and inconsistent perishables during peak travel dates</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Paper-based prep sheets and ad-hoc outlet handovers causing opening or closing delays</span></li>
+                  </ul>
+                </div>
+                <div class="p-5 rounded-md bg-abyss text-white border border-gold/50 space-y-2.5">
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-emerald-400 font-extrabold flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/><polyline points="8.5 12.5 11 15 15.8 9.8"/></svg><span>PRG Hospitality Playbook</span></h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Standard recipe cards, yield testing, portion weights, and menu margin engineering</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Station-by-station prep schedules linking banquet events, room service, and specialty outlets</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Multi-vendor produce &amp; dry-goods sourcing with par levels and strict FIFO rotation</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Pre-opening readiness checklists, hygiene audits, and weekly outlet cost reviews</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-md bg-white border border-gold/30">
+                <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-extrabold mb-3">How PRG Deploys in Hospitality &amp; Destination Venues</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-abyss">
+                  <div class="p-3 rounded bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-gold mb-1">1. Outlet &amp; Margin Audit</div>
+                    <p class="text-slate-700">We review outlet footfall, menu mix, recipe costing, and kitchen pass flow to pinpoint margin leaks.</p>
+                  </div>
+                  <div class="p-3 rounded bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-gold mb-1">2. Brigade &amp; Prep Alignment</div>
+                    <p class="text-slate-700">We install shift-wise prep targets, banquet run-sheets, and FIFO cold-room discipline with chefs.</p>
+                  </div>
+                  <div class="p-3 rounded bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-gold mb-1">3. Seasonal &amp; Launch Control</div>
+                    <p class="text-slate-700">We support new outlet openings, seasonal menu shifts, and ongoing food-cost variance tracking.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+        </article>
 
-          <div class="lg:col-span-7 bg-white border border-gold/25 p-6 space-y-5">
-            <div>
-              <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-3">How PRG Supports Hospitality Properties:</h3>
-              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-abyss font-medium">
-                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Multi-outlet F&amp;B operations supervision, pass coordination, and service flow design</span></li>
-                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Standardized recipe costing, yield tracking, portion control, and menu engineering</span></li>
-                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Banquet execution, in-room dining, and live-station prep alignment during high occupancy</span></li>
-                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Vetted ingredient sourcing, par-level planning, and strict FIFO stock rotation</span></li>
-                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Food safety checks, sanitation checklists, kitchen SOP manuals, and brigade readiness</span></li>
-                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Pre-opening launch planning, cost-variance reviews, and ongoing outlet audits</span></li>
-              </ul>
+        <!-- 02. Hospitals & Clinical Nutrition Environments -->
+        <article id="sec-healthcare" class="light-panel sector-card p-7 sm:p-10 space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-gold text-white text-xs font-bold uppercase tracking-[0.18em]">
+                <span>02</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                <span>Clinical Nutrition Brief</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-serif text-abyss font-bold leading-snug">
+                Hospitals &amp; Clinical Nutrition Environments
+              </h2>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Hospital and clinical nutrition environments impose requirements on food service that go well beyond standard commercial dining. Food safety in a medical campus is directly tied to patient recovery, therapeutic diet accuracy, allergen segregation, and inspection readiness at any hour.
+              </p>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Across multi-specialty hospitals, clinical campuses, and rotating medical shifts, PRG structures timestamped hygiene checkpoints, shift-calibrated meal forecasting, cold-chain verification, and unified oversight across staff canteens, visitor dining, and ward meal points.
+              </p>
+              <div class="sector-media-frame">
+                <img src="./images/sector-healthcare.jpg" alt="Hospitals & Clinical Nutrition Environments operations" loading="lazy" />
+              </div>
             </div>
-          </div>
-        </div>
 
-        <!-- 02. Healthcare & Clinical Dietary Facilities -->
-        <div id="sec-healthcare" class="light-panel sector-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 bg-gold text-white text-xs font-bold uppercase tracking-[0.18em]">
-              <span>02</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
-              <span>Healthcare &amp; Dietary</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-serif text-abyss font-bold leading-snug">
-              Hospitals &amp; Clinical Nutrition Environments
-            </h2>
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-              In healthcare environments, food service is tied directly to patient recovery, therapeutic diet accuracy, allergen segregation, strict sanitation, and uninterrupted daily meal schedules for clinical staff, attendants, and visitors.
-            </p>
-            <div class="sector-media-frame">
-              <img src="./images/sector-healthcare.jpg" alt="Healthcare clinical dietary and cold-chain operations" loading="lazy" />
-            </div>
-            <div class="p-4 bg-abyss rounded-md border border-gold/45">
-              <div class="text-[11px] uppercase tracking-[0.16em] text-goldbright font-bold mb-2">Core Focus Areas</div>
-              <div class="grid grid-cols-2 gap-2 text-xs text-white font-semibold">
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Allergen &amp; Diet Control</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Cold-Chain Integrity</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Sanitation Compliance</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Ward &amp; Visitor Flow</div>
+            <div class="lg:col-span-7 space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-md bg-slate-50 border border-gold/25 space-y-2.5">
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-rose-600 font-extrabold flex items-center gap-2"><svg class="w-4 h-4 text-rose-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg><span>Clinical &amp; Campus Pain Points</span></h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-abyss">
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Paper hygiene logs lacking timestamped digital trails for NABH or FSSAI inspections</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Fixed meal windows leaving night-shift clinicians, nurses, and rotating staff underserved</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Multiple campus food points, visitor courts, and ward needs lacking single-view oversight</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Manual handling of special dietary rules, allergen controls, and vendor food-safety scoring</span></li>
+                  </ul>
+                </div>
+                <div class="p-5 rounded-md bg-abyss text-white border border-gold/50 space-y-2.5">
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-emerald-400 font-extrabold flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/><polyline points="8.5 12.5 11 15 15.8 9.8"/></svg><span>PRG Clinical Nutrition Controls</span></h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>105+ digital hygiene &amp; sanitation checkpoints per meal occasion with full audit trails</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Shift-aware demand forecasting and pre-ordering aligned to morning, evening &amp; night shifts</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Centralised multi-counter dashboard tracking vendor KPIs, hygiene scores &amp; feedback tickets</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Cold-chain temperature logs, allergen segregation rules &amp; contactless visitor/staff ordering</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-md bg-white border border-gold/30">
+                <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-extrabold mb-3">Six-Stage Healthcare Rollout Process</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-abyss">
+                  <div class="p-3 rounded bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-gold mb-1">1–2. Assessment &amp; Compliance</div>
+                    <p class="text-slate-700">Map all campus dining points, shift rosters, FSSAI/NABH rules, and trained hygiene teams.</p>
+                  </div>
+                  <div class="p-3 rounded bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-gold mb-1">3–4. Vendor Audit &amp; Shift Forecast</div>
+                    <p class="text-slate-700">Vet vendors and staff medical fitness, then tune meal volume forecasts to shift windows.</p>
+                  </div>
+                  <div class="p-3 rounded bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-gold mb-1">5–6. Go-Live &amp; Audit Trail</div>
+                    <p class="text-slate-700">Activate live dashboards, visitor kiosks/NFC ordering, and continuous inspection logs.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-
-          <div class="lg:col-span-7 bg-white border border-gold/25 p-6 space-y-5">
-            <div>
-              <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-3">How PRG Supports Healthcare Facilities:</h3>
-              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-abyss font-medium">
-                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Structured sourcing for therapeutic diets, low-sodium/clinical needs, and allergen-safe goods</span></li>
-                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Continuous chill/freeze temperature logging and cold-chain handoff verification</span></li>
-                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>High-discipline kitchen sanitation, cross-contamination controls, and inspection readiness</span></li>
-                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>On-time meal tray routing for wards alongside reliable cafeteria service for care teams</span></li>
-                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Automated low-stock and reorder alerts so essential supplies never run short</span></li>
-                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Supplier documentation checks, batch traceability, and clear written SOPs</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        </article>
 
       </div>
     </section>
 
-    <!-- SECTORS 03, 04 & 05: DARK SECTIONS WITH ROYAL PURPLE BLUEPRINT GRID -->
+    <!-- DARK BAND: SECTOR 03, SECTOR 04, SECTOR 05 & SECTOR 06 -->
     <section class="py-20 bg-abyss blueprint-grid border-b border-gold/30">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-16">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-20">
 
-        <!-- 03. IT Parks, Data Centres & Mission-Critical Campuses -->
-        <div id="sec-it-datacenter" class="glass-panel sector-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
-              <span>03</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
-              <span>IT &amp; Data Centres</span>
+        <!-- 03. IT Parks, Data Centres & Round-the-Clock Hubs -->
+        <article id="sec-it-datacenter" class="glass-panel sector-card p-7 sm:p-10 space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
+                <span>03</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+                <span>24/7 Tech &amp; Telemetry Brief</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
+                IT Parks, Data Centres &amp; Round-the-Clock Hubs
+              </h2>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                Data centres, NOC rooms, and 24/7 technology parks operate on continuous shift rotations, strict access zones, and zero-tolerance monitoring windows. Engineers on night watches or incident bridges need fast, reliable meal access alongside automated operational reporting that removes manual spreadsheet lag.
+              </p>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                PRG combines round-the-clock shift catering and grab-and-go meal scheduling with practical IT automation—SFTP/file data pipelines, telemetry health checks, threshold alerts, and multi-site operational dashboards.
+              </p>
+              <div class="sector-media-frame">
+                <img src="./images/sector-it-datacenter.jpg" alt="IT Parks, Data Centres & Round-the-Clock Hubs operations" loading="lazy" />
+              </div>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
-              IT Parks, Data Centres &amp; Round-the-Clock Hubs
-            </h2>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Mission-critical technology hubs and data centres run across rotating shifts, tight maintenance windows, and high expectations for uptime, security, and reporting accuracy. We pair dependable shift dining with practical IT automation, data pipelines, and real-time operational alerts.
-            </p>
-            <div class="sector-media-frame">
-              <img src="./images/sector-it-datacenter.jpg" alt="IT park and data centre 24/7 operations and telemetry" loading="lazy" />
-            </div>
-            <div class="p-4 bg-abyss rounded-md border border-gold/45">
-              <div class="text-[11px] uppercase tracking-[0.16em] text-goldbright font-bold mb-2">Core Focus Areas</div>
-              <div class="grid grid-cols-2 gap-2 text-xs text-white font-semibold">
-                <div class="p-2 rounded bg-obsidian border border-gold/30">24/7 Shift Catering</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">SFTP &amp; Data Sync</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Live Telemetry Alerts</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Automated Dashboards</div>
+
+            <div class="lg:col-span-7 space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-md bg-obsidian/90 border border-gold/35 space-y-2.5">
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-extrabold">24/7 Hub Pain Points</h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Late-night and graveyard shift engineers facing closed counters or cold leftover options</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Manual daily data consolidation across remote sites, SFTP drops, or sensor/telemetry feeds</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Delayed discovery of threshold breaches, stock shortages, or reporting pipeline failures</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Fragmented status updates across multiple tech campuses and operational shifts</span></li>
+                  </ul>
+                </div>
+                <div class="p-5 rounded-md bg-abyss border border-goldbright/50 space-y-2.5">
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-emerald-400 font-extrabold flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/><polyline points="8.5 12.5 11 15 15.8 9.8"/></svg><span>PRG Automation &amp; Shift Brief</span></h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Shift-matched hot meals, pre-ordered pickups &amp; smart pantry/vending access for 24/7 crews</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Automated SFTP/file ingestion, scheduled report builders &amp; rolling operational summaries</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Remote telemetry checks, connectivity monitoring &amp; instant threshold/stock alerts</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Unified multi-site status views reducing manual follow-ups and human reporting errors</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-md bg-obsidian/80 border border-gold/30">
+                <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-extrabold mb-3">Deployment Workflow for 24/7 Facilities</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-200">
+                  <div class="p-3 rounded bg-abyss border border-gold/25">
+                    <div class="font-bold text-goldbright mb-1">1. Shift &amp; Data Mapping</div>
+                    <p class="text-slate-300">Audit shift headcounts, security access rules, and existing data/telemetry feeds.</p>
+                  </div>
+                  <div class="p-3 rounded bg-abyss border border-gold/25">
+                    <div class="font-bold text-goldbright mb-1">2. Pipeline &amp; Meal Setup</div>
+                    <p class="text-slate-300">Configure automated sync scripts, alert rules, and shift-timed meal or vending slots.</p>
+                  </div>
+                  <div class="p-3 rounded bg-abyss border border-gold/25">
+                    <div class="font-bold text-goldbright mb-1">3. Continuous Oversight</div>
+                    <p class="text-slate-300">Track uptime, alert response, and meal demand across shifts with minimal manual effort.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+        </article>
 
-          <div class="lg:col-span-7 bg-obsidian/90 border border-gold/30 p-6">
-            <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold mb-4">How PRG Supports Technology &amp; Infrastructure Sites:</h3>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200 font-medium">
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>24/7 shift-aligned meal planning, night-shift options, and rapid grab-and-go service</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Automated data ingestion, SFTP/file synchronization, and scheduled report generation</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Remote telemetry status checks, connectivity health tracking, and threshold notifications</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Proactive stock-level and replenishment alerts to keep site pantry and supply rooms ready</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Consolidated multi-site dashboards giving leadership clear daily operational visibility</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Rule-based workflow automation that eliminates repetitive spreadsheet and status follow-ups</span></li>
-            </ul>
-          </div>
-        </div>
+        <!-- 04. Corporate Offices & Workplace Cafeterias -->
+        <article id="sec-corporate" class="glass-panel sector-card p-7 sm:p-10 space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
+                <span>04</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+                <span>Workplace Dining Brief</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
+                Corporate Offices &amp; Workplace Cafeterias
+              </h2>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                Corporate cafeterias have a compressed lunch window where hundreds or thousands of employees arrive together. Long counter queues, repetitive menus, awkward digital ordering, or unmonitored food vendors quickly turn a workplace perk into a daily frustration.
+              </p>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                PRG designs right-sized cafeterias around actual occupancy and hybrid attendance curves, curates and governs food partners on measurable SLAs, and streamlines pre-ordering and express pickup flow.
+              </p>
+              <div class="sector-media-frame">
+                <img src="./images/sector-corporate.jpg" alt="Corporate Offices & Workplace Cafeterias operations" loading="lazy" />
+              </div>
+            </div>
 
-        <!-- 04. Corporate Offices & Commercial Campuses -->
-        <div id="sec-corporate" class="glass-panel sector-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
-              <span>04</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
-              <span>Corporate Campuses</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
-              Corporate Offices &amp; Workplace Cafeterias
-            </h2>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Workplace dining needs predictable peak-hour throughput, varied everyday menus, smooth digital ordering, and transparent vendor governance so employees can eat well and return to work without long queues or service friction.
-            </p>
-            <div class="sector-media-frame">
-              <img src="./images/sector-corporate.jpg" alt="Corporate office cafeteria and workplace dining flow" loading="lazy" />
-            </div>
-            <div class="p-4 bg-abyss rounded-md border border-gold/45">
-              <div class="text-[11px] uppercase tracking-[0.16em] text-goldbright font-bold mb-2">Core Focus Areas</div>
-              <div class="grid grid-cols-2 gap-2 text-xs text-white font-semibold">
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Cafeteria Setup</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Digital Ordering</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Food Partner Rollout</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Peak-Hour Flow</div>
+            <div class="lg:col-span-7 space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-md bg-obsidian/90 border border-gold/35 space-y-2.5">
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-extrabold">Corporate Cafeteria Pain Points</h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Peak lunch-hour bottlenecks at billing counters, hot lines, and pickup shelves</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Menu fatigue and inconsistent food quality across multiple in-house food partners</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Low employee adoption of digital ordering tools due to confusing flows or wait times</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Workplace admin teams spending hours chasing vendor SLAs, hygiene checks &amp; complaints</span></li>
+                  </ul>
+                </div>
+                <div class="p-5 rounded-md bg-abyss border border-goldbright/50 space-y-2.5">
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-emerald-400 font-extrabold flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/><polyline points="8.5 12.5 11 15 15.8 9.8"/></svg><span>PRG Workplace Solutions</span></h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Headcount, hybrid-day &amp; seating capacity planning with dedicated express pickup lanes</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Structured partner onboarding, tasting trials, rotating menus &amp; SLA scorecards</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Guided digital pre-ordering rollout with clear slot times and quick payment options</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Regular hygiene/service audits and closed-loop diner feedback for workplace leaders</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-md bg-obsidian/80 border border-gold/30">
+                <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-extrabold mb-3">How PRG Rolls Out Corporate Dining</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-200">
+                  <div class="p-3 rounded bg-abyss border border-gold/25">
+                    <div class="font-bold text-goldbright mb-1">1. Demand &amp; Flow Study</div>
+                    <p class="text-slate-300">Analyze peak arrival windows, seating density, and counter queue paths.</p>
+                  </div>
+                  <div class="p-3 rounded bg-abyss border border-gold/25">
+                    <div class="font-bold text-goldbright mb-1">2. Partner &amp; Tech Launch</div>
+                    <p class="text-slate-300">Onboard vetted food partners, configure digital ordering, and train counter teams.</p>
+                  </div>
+                  <div class="p-3 rounded bg-abyss border border-gold/25">
+                    <div class="font-bold text-goldbright mb-1">3. SLA &amp; Menu Tuning</div>
+                    <p class="text-slate-300">Refresh menus using employee feedback and audit vendor compliance on schedule.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+        </article>
 
-          <div class="lg:col-span-7 bg-obsidian/90 border border-gold/30 p-6">
-            <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold mb-4">How PRG Supports Corporate Environments:</h3>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200 font-medium">
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Occupancy, shift-stagger, and demographic assessments for right-sized cafeteria design</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Serving counter, express pick-up lane, and dining seating flow tuned for lunch rushes</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Structured evaluation, onboarding, and SLA scorecards for culinary and food partners</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Digital pre-ordering and cafeteria app rollout with practical employee onboarding</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Scheduled menu cycles, tasting trials, and continuous updates based on diner feedback</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Post-launch hygiene and service audits plus clear governance reporting for workplace teams</span></li>
-            </ul>
-          </div>
-        </div>
+        <!-- 05. Institutions, Campuses & Distributed Sites -->
+        <article id="sec-institutional" class="glass-panel sector-card p-7 sm:p-10 space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
+                <span>05</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+                <span>Multi-Site &amp; Campus Brief</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
+                Institutions, Campuses &amp; Distributed Sites
+              </h2>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                Educational campuses, residential training centres, and regional multi-site networks serve large daily meal counts under tight budgets and institutional governance rules. Without unified SOPs and centralized procurement, each site quickly drifts into its own local habits and cost structure.
+              </p>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                PRG standardizes dining hall workflows, coordinates multi-site purchasing and vendor contracts, supports operational turnarounds at lagging locations, and delivers clean cross-site summary reporting.
+              </p>
+              <div class="sector-media-frame">
+                <img src="./images/sector-institutional.jpg" alt="Institutions, Campuses & Distributed Sites operations" loading="lazy" />
+              </div>
+            </div>
 
-        <!-- 05. Institutional, Educational & Multi-Site Facilities -->
-        <div id="sec-institutional" class="glass-panel sector-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
-              <span>05</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
-              <span>Institutional &amp; Multi-Site</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
-              Institutions, Campuses &amp; Distributed Sites
-            </h2>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Organisations managing educational campuses, training centres, or distributed regional sites need standardized SOPs, coordinated procurement, and consistent reporting across every location so quality does not vary from site to site.
-            </p>
-            <div class="sector-media-frame">
-              <img src="./images/sector-institutional.jpg" alt="Institutional and multi-site campus operations" loading="lazy" />
-            </div>
-            <div class="p-4 bg-abyss rounded-md border border-gold/45">
-              <div class="text-[11px] uppercase tracking-[0.16em] text-goldbright font-bold mb-2">Core Focus Areas</div>
-              <div class="grid grid-cols-2 gap-2 text-xs text-white font-semibold">
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Standardized SOPs</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Multi-Site Supply</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Contract Audits</div>
-                <div class="p-2 rounded bg-obsidian border border-gold/30">Restructuring</div>
+            <div class="lg:col-span-7 space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-md bg-obsidian/90 border border-gold/35 space-y-2.5">
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-extrabold">Institutional &amp; Multi-Site Pain Points</h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Wide variation in food quality, portion sizes, and hygiene across regional or campus sites</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Uncoordinated local buying leading to price gaps, contract blind spots, and waste</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>High-volume dining halls experiencing rush-hour congestion and uneven prep discipline</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Underperforming sites lacking clear turnaround plans and consolidated leadership reports</span></li>
+                  </ul>
+                </div>
+                <div class="p-5 rounded-md bg-abyss border border-goldbright/50 space-y-2.5">
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-emerald-400 font-extrabold flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/><polyline points="8.5 12.5 11 15 15.8 9.8"/></svg><span>PRG Governance &amp; Turnaround Brief</span></h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Written, practical SOP manuals built around institutional rules and food safety norms</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Coordinated multi-site sourcing, rate benchmarking &amp; vendor contract reviews</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Structured dining hall serving lines, batch prep schedules &amp; high-volume controls</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Turnaround interventions for lagging sites plus unified multi-location reporting</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-md bg-obsidian/80 border border-gold/30">
+                <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-extrabold mb-3">Multi-Site Standardization Cycle</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-200">
+                  <div class="p-3 rounded bg-abyss border border-gold/25">
+                    <div class="font-bold text-goldbright mb-1">1. Estate &amp; Contract Review</div>
+                    <p class="text-slate-300">Benchmark site performance, vendor contracts, and procurement spend across locations.</p>
+                  </div>
+                  <div class="p-3 rounded bg-abyss border border-gold/25">
+                    <div class="font-bold text-goldbright mb-1">2. SOP &amp; Line Rollout</div>
+                    <p class="text-slate-300">Deploy common operating checklists, batch prep plans, and dining hall flow standards.</p>
+                  </div>
+                  <div class="p-3 rounded bg-abyss border border-gold/25">
+                    <div class="font-bold text-goldbright mb-1">3. Turnaround &amp; Reporting</div>
+                    <p class="text-slate-300">Execute targeted site fixes and deliver consolidated cross-campus reports.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+        </article>
 
-          <div class="lg:col-span-7 bg-obsidian/90 border border-gold/30 p-6">
-            <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold mb-4">How PRG Supports Institutional &amp; Multi-Site Operators:</h3>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200 font-medium">
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Practical standard operating procedures aligned with institutional rules and safety norms</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Coordinated multi-site purchasing, rate benchmarks, and vendor agreement reviews</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Disciplined dining hall and mess workflows built for high daily meal counts</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Targeted operational restructuring and turnaround support for lagging facilities</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Unified cross-site summary reports for straightforward leadership review</span></li>
-              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Routine spot audits, kitchen walk-throughs, and steady process refinements</span></li>
-            </ul>
+        <!-- 06. Malls and Food Court -->
+        <article id="sec-malls" class="glass-panel sector-card p-7 sm:p-10 space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
+                <span>06</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+                <span>Retail &amp; Food Court Brief</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
+                Malls and Food Court
+              </h2>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                Shopping malls and multi-brand food courts thrive on high footfall, diverse cuisine mix, fast table turnover, and spotless shared common areas—especially during weekend rushes, festive seasons, and movie or retail peak hours. Mall operators must balance tenant performance, brand variety, hygiene compliance, and common-area throughput.
+              </p>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                PRG supports food court planning, multi-brand counter and seating flow, tenant hygiene and operational standards, and peak-hour crowd and turnover discipline so shoppers enjoy a smooth dining experience and operators sustain strong sales velocity.
+              </p>
+              <div class="sector-media-frame">
+                <img src="./images/sector-malls-food-court.jpg" alt="Malls and Food Court operations and dining flow" loading="lazy" />
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-md bg-obsidian/90 border border-gold/35 space-y-2.5">
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-extrabold">Food Court &amp; Mall Pain Points</h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Weekend and festive crowding causing long order queues, tray clutter, and slow table turns</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Uneven food-safety, cleanliness, and waste-disposal standards across multiple food stalls</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Unbalanced cuisine mix or weak counter visibility leading to underperforming food court zones</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Difficulty tracking tenant readiness, peak-hour bottlenecks, and shared service standards</span></li>
+                  </ul>
+                </div>
+                <div class="p-5 rounded-md bg-abyss border border-goldbright/50 space-y-2.5">
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-emerald-400 font-extrabold flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/><polyline points="8.5 12.5 11 15 15.8 9.8"/></svg><span>PRG Mall &amp; Food Court Brief</span></h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Zone zoning, queue routing, seating turnover flow &amp; tray-clearance rhythm for peak footfall</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Shared hygiene, sanitation, grease/waste discipline &amp; vendor compliance checklists</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Cuisine mix balance, kiosk/counter placement &amp; peak-window prep readiness across stalls</span></li>
+                    <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polyline points="5.2 8.2 7.1 10.1 11 6"/></svg><span>Operational audits, visitor flow reviews &amp; practical performance tracking for mall teams</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-md bg-obsidian/80 border border-gold/30">
+                <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-extrabold mb-3">Food Court Execution Framework</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-200">
+                  <div class="p-3 rounded bg-abyss border border-gold/25">
+                    <div class="font-bold text-goldbright mb-1">1. Footfall &amp; Layout Audit</div>
+                    <p class="text-slate-300">Map shopper movement, queue choke points, seating turnover, and kiosk sightlines.</p>
+                  </div>
+                  <div class="p-3 rounded bg-abyss border border-gold/25">
+                    <div class="font-bold text-goldbright mb-1">2. Tenant &amp; Hygiene Standards</div>
+                    <p class="text-slate-300">Align stalls on prep readiness, sanitation checklists, and common-area turnover rules.</p>
+                  </div>
+                  <div class="p-3 rounded bg-abyss border border-gold/25">
+                    <div class="font-bold text-goldbright mb-1">3. Peak Surge Readiness</div>
+                    <p class="text-slate-300">Tune weekend and holiday staffing, replenishment, and table-clearing workflows.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </article>
 
       </div>
     </section>
 
-    <!-- SECTOR COMPARISON MATRIX & CTA (Crisp White + Transparent Purple Tree Rings) -->
+    <!-- SIX-SECTOR COMPARISON MATRIX & CTA -->
     <section class="py-20 bg-white text-abyss blueprint-grid-light">
       <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-14">
 
         <div class="space-y-4">
-          <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">Sector Alignment</span>
-          <h2 class="text-3xl sm:text-4xl font-serif text-abyss font-bold">How Our Capabilities Match Each Environment</h2>
+          <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">Sector Matrix</span>
+          <h2 class="text-3xl sm:text-4xl font-serif text-abyss font-bold">At-a-Glance Brief Across All Six Sectors</h2>
           <p class="text-sm sm:text-base text-slate-700 max-w-3xl leading-relaxed">
-            Whether your priority is guest hospitality, clinical dietary safety, 24/7 telemetry, or multi-site supply control, we assemble the right mix of services.
+            Each sector has its own operational rhythm and governance requirements. Here is how PRG aligns its capabilities to every environment.
           </p>
 
           <div class="overflow-x-auto light-panel p-4 sm:p-6">
@@ -471,35 +708,40 @@
               <thead>
                 <tr class="border-b border-gold/30 text-xs uppercase tracking-[0.15em] text-gold">
                   <th class="py-3 pr-4 font-extrabold">Sector</th>
-                  <th class="py-3 px-4 font-extrabold">Primary Operational Priority</th>
-                  <th class="py-3 pl-4 font-extrabold">Key PRG Solutions</th>
+                  <th class="py-3 px-4 font-extrabold">Core Operational Focus</th>
+                  <th class="py-3 pl-4 font-extrabold">Primary PRG Deliverables</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200 text-abyss">
                 <tr>
-                  <td class="py-3.5 pr-4 font-bold">Hospitality &amp; Resorts</td>
-                  <td class="py-3.5 px-4 text-slate-700">Guest experience, menu margins &amp; event consistency</td>
-                  <td class="py-3.5 pl-4 font-medium">F&amp;B Operations, Menu/Yield Control, Sourcing &amp; Advisory</td>
+                  <td class="py-3.5 pr-4 font-bold">Hotels, Resorts &amp; Destination Dining</td>
+                  <td class="py-3.5 px-4 text-slate-700">Guest consistency, banquet &amp; outlet flow, food margin control</td>
+                  <td class="py-3.5 pl-4 font-medium">Recipe costing, yield/FIFO controls, outlet SOPs &amp; launch support</td>
                 </tr>
                 <tr>
-                  <td class="py-3.5 pr-4 font-bold">Healthcare Facilities</td>
-                  <td class="py-3.5 px-4 text-slate-700">Dietary accuracy, hygiene &amp; cold-chain reliability</td>
-                  <td class="py-3.5 pl-4 font-medium">Strategic Sourcing, Cold-Chain/FIFO &amp; Hygiene Audits</td>
+                  <td class="py-3.5 pr-4 font-bold">Hospitals &amp; Clinical Nutrition Environments</td>
+                  <td class="py-3.5 px-4 text-slate-700">Patient/clinical safety, shift meal windows, audit readiness</td>
+                  <td class="py-3.5 pl-4 font-medium">Digital hygiene checklists, shift demand planning &amp; multi-point oversight</td>
                 </tr>
                 <tr>
-                  <td class="py-3.5 pr-4 font-bold">IT &amp; Data Centres</td>
-                  <td class="py-3.5 px-4 text-slate-700">24/7 shift coverage, uptime &amp; real-time visibility</td>
-                  <td class="py-3.5 pl-4 font-medium">IT Automation, Telemetry/SFTP Sync &amp; Shift Catering</td>
+                  <td class="py-3.5 pr-4 font-bold">IT Parks, Data Centres &amp; Round-the-Clock Hubs</td>
+                  <td class="py-3.5 px-4 text-slate-700">24/7 shift coverage, automated data sync &amp; telemetry alerts</td>
+                  <td class="py-3.5 pl-4 font-medium">Shift meal/pantry setup, SFTP/report automation &amp; alert monitoring</td>
                 </tr>
                 <tr>
-                  <td class="py-3.5 pr-4 font-bold">Corporate Offices</td>
-                  <td class="py-3.5 px-4 text-slate-700">Fast peak-hour service, variety &amp; digital convenience</td>
-                  <td class="py-3.5 pl-4 font-medium">Cafeteria Setup, Partner Deployment &amp; Digital Ordering</td>
+                  <td class="py-3.5 pr-4 font-bold">Corporate Offices &amp; Workplace Cafeterias</td>
+                  <td class="py-3.5 px-4 text-slate-700">Peak lunch throughput, digital ordering &amp; food partner SLAs</td>
+                  <td class="py-3.5 pl-4 font-medium">Capacity &amp; queue layout, partner onboarding, pre-order flow &amp; audits</td>
                 </tr>
                 <tr>
-                  <td class="py-3.5 pr-4 font-bold">Institutional &amp; Multi-Site</td>
-                  <td class="py-3.5 px-4 text-slate-700">Standardized execution &amp; cost accountability across sites</td>
-                  <td class="py-3.5 pl-4 font-medium">Institutional Consultancy, SOPs &amp; Multi-Site Sourcing</td>
+                  <td class="py-3.5 pr-4 font-bold">Institutions, Campuses &amp; Distributed Sites</td>
+                  <td class="py-3.5 px-4 text-slate-700">Multi-site consistency, contract governance &amp; high-volume halls</td>
+                  <td class="py-3.5 pl-4 font-medium">Standardized SOPs, multi-site sourcing, turnarounds &amp; roll-up reports</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-bold">Malls and Food Court</td>
+                  <td class="py-3.5 px-4 text-slate-700">Peak footfall flow, table turnover &amp; multi-stall hygiene</td>
+                  <td class="py-3.5 pl-4 font-medium">Queue &amp; seating flow planning, shared hygiene rules &amp; surge readiness</td>
                 </tr>
               </tbody>
             </table>
@@ -511,10 +753,10 @@
           <div class="lg:col-span-8 space-y-3">
             <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">Sector Consultation</span>
             <h2 class="text-2xl sm:text-4xl font-serif text-white font-bold">
-              Planning Operations for Your Facility or Campus?
+              Need a Tailored Brief for Your Site or Campus?
             </h2>
             <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Speak with our advisory team to map out F&amp;B operations, sourcing controls, cafeteria setup, or IT automation tailored to your sector.
+              Connect with PRG Hospitality to scope operations, sourcing controls, cafeteria setup, or IT automation around your exact sector requirements.
             </p>
           </div>
           <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end justify-start">
@@ -547,7 +789,7 @@
             </div>
           </a>
           <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
-            Food and beverage operations, ingredient sourcing, and IT automation for hospitality, healthcare, IT data centers, and corporate offices.
+            Food and beverage operations, ingredient sourcing, and IT automation for hospitality, healthcare, IT data centers, corporate offices, institutions, and malls.
           </p>
           <div class="flex flex-wrap gap-2 pt-1">
             <span class="px-3 py-1 text-[11px] uppercase tracking-[0.14em] font-bold bg-obsidian border border-gold/40 text-white">F&amp;B Ops</span>
@@ -582,12 +824,12 @@
         <div class="lg:col-span-2 space-y-3">
           <h3 class="text-xs uppercase tracking-[0.2em] text-white font-bold">Pages</h3>
           <ul class="space-y-2.5 text-sm text-slate-300">
-            <li><a href="index.html" class="hover:text-goldbright transition-colors">Home</a></li>
-            <li><a href="about.html" class="hover:text-goldbright transition-colors">About Us</a></li>
-            <li><a href="services.html" class="hover:text-goldbright transition-colors">Services</a></li>
-            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></li>
-            <li><a href="approach.html" class="hover:text-goldbright transition-colors">Approach</a></li>
-            <li><a href="contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></li>
+            <li><a href="index.html" class="hover:text-goldbright transition-colors">Home</a></span></li>
+            <li><a href="about.html" class="hover:text-goldbright transition-colors">About Us</a></span></li>
+            <li><a href="services.html" class="hover:text-goldbright transition-colors">Services</a></span></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></span></li>
+            <li><a href="approach.html" class="hover:text-goldbright transition-colors">Approach</a></span></li>
+            <li><a href="contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></span></li>
           </ul>
         </div>
 
@@ -596,11 +838,12 @@
           <h3 class="text-xs uppercase tracking-[0.2em] text-white font-bold">Capabilities</h3>
           <ul class="space-y-2.5 text-sm text-slate-300">
             <li><a href="approach.html" class="hover:text-goldbright transition-colors">Cafeteria Rollout &amp; Suite</a></li>
-            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Hospitality F&amp;B &amp; Sourcing</a></li>
-            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Healthcare Dietary &amp; Sourcing</a></li>
-            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">IT &amp; Data Center F&amp;B</a></li>
-            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Corporate Office F&amp;B</a></li>
-            <li><a href="services.html" class="hover:text-goldbright transition-colors">IT Automation &amp; Telemetry</a></li>
+            <li><a href="#sec-hospitality" class="hover:text-goldbright transition-colors">Hotels, Resorts &amp; Destination Dining</a></li>
+            <li><a href="#sec-healthcare" class="hover:text-goldbright transition-colors">Hospitals &amp; Clinical Nutrition Environments</a></li>
+            <li><a href="#sec-it-datacenter" class="hover:text-goldbright transition-colors">IT Parks, Data Centres &amp; Round-the-Clock Hubs</a></li>
+            <li><a href="#sec-corporate" class="hover:text-goldbright transition-colors">Corporate Offices &amp; Workplace Cafeterias</a></li>
+            <li><a href="#sec-institutional" class="hover:text-goldbright transition-colors">Institutions, Campuses &amp; Distributed Sites</a></li>
+            <li><a href="#sec-malls" class="hover:text-goldbright transition-colors">Malls and Food Court</a></li>
           </ul>
         </div>
 
@@ -639,6 +882,23 @@
         btn.addEventListener('click', () => {
           const isHidden = menu.classList.toggle('hidden');
           btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+
+      // Keep Sectors trigger non-clickable while allowing touch/keyboard toggle
+      const sectorWrap = document.querySelector('.sectors-dropdown-wrap');
+      if (sectorWrap) {
+        const trigger = sectorWrap.querySelector('[role="button"]');
+        if (trigger) {
+          trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            sectorWrap.classList.toggle('is-open');
+          });
+        }
+        document.addEventListener('click', (e) => {
+          if (!sectorWrap.contains(e.target)) {
+            sectorWrap.classList.remove('is-open');
+          }
         });
       }
 
