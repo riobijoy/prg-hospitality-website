@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Services | PRG Hospitality — Customer-First F&amp;B, Sourcing, Sales, Marketing &amp; IT</title>
+  <title>Services | PRG Hospitality — F&amp;B, Sourcing &amp; IT Automation</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050507'/%3E%3Cpolygon points='32,5 59,32 32,59 5,32' fill='none' stroke='%235B32B4' stroke-width='2.8'/%3E%3Crect x='16' y='16' width='32' height='32' fill='none' stroke='%239B72F2' stroke-width='1.5'/%3E%3Ctext x='32' y='37' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia, serif' font-size='15' font-weight='700' letter-spacing='1.5'%3EPRG%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            abyss: '#060911',
-            obsidian: '#0B101D',
-            slatecard: '#111827',
-            gold: '#D4AF37',
-            goldbright: '#F3D98B',
-            golddim: '#8C6D1F',
-            ivory: '#F8F6F0',
+            abyss: '#050507',
+            obsidian: '#0D0D12',
+            slatecard: '#14141C',
+            gold: '#5B32B4',
+            goldbright: '#8F64E8',
+            golddim: '#3F1F87',
+            ivory: '#FFFFFF',
           },
           fontFamily: {
             display: ['"Cinzel"', 'Georgia', 'serif'],
@@ -31,624 +33,775 @@
     }
   </script>
   <style>
-    html {
-      font-size: 17.5px;
-      scroll-behavior: smooth;
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
-    @media (min-width: 1280px) {
-      html {
-        font-size: 18.5px;
-      }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 0.92; transform: scale(1.06); }
     }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #060911;
-      color: #F1F5F9;
-      font-size: 1.05rem;
-      line-height: 1.72;
-      overflow-x: hidden;
-    }
-    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
-    .font-display { font-family: 'Cinzel', Georgia, serif; }
-
-    /* Architectural Blueprint Grid Overlay */
-    .blueprint-grid {
-      background-size: 48px 48px;
-      background-image:
-        linear-gradient(to right, rgba(212, 175, 55, 0.075) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.075) 1px, transparent 1px);
-    }
-
-    /* Gold Shimmer Text & Borders */
-    .text-gold-gradient {
-      background: linear-gradient(135deg, #F8E5A6 0%, #D4AF37 50%, #A67C1E 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .btn-gold-gradient {
-      background: linear-gradient(135deg, #E5C158 0%, #C59B27 100%);
-      box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.55);
-    }
-    .btn-gold-gradient:hover {
-      background: linear-gradient(135deg, #F3D98B 0%, #D4AF37 100%);
-      box-shadow: 0 14px 36px -8px rgba(212, 175, 55, 0.75);
-    }
-
-    /* Glassmorphism Cards */
-    .glass-panel {
-      background: linear-gradient(145deg, rgba(17, 24, 39, 0.86), rgba(11, 16, 29, 0.96));
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .glass-panel:hover {
-      border-color: rgba(243, 217, 139, 0.65);
-      transform: translateY(-6px);
-      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.75), 0 0 28px rgba(212, 175, 55, 0.14);
-    }
-
-    /* Moving & Kinetic Graphics Animations */
-    @keyframes slowSpin {
+    @keyframes orbitSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    @keyframes reverseSpin {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
+    .animate-float-slow {
+      animation: floatSlow 5.2s ease-in-out infinite;
     }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+    .animate-glow-pulse {
+      animation: glowPulse 4.2s ease-in-out infinite;
     }
-    @keyframes pulseOrb {
-      0%, 100% { transform: scale(1); opacity: 0.35; }
-      50% { transform: scale(1.18); opacity: 0.75; }
+    .animate-orbit {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: orbitSpin 16s linear infinite;
     }
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -48; }
+    .service-card {
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: #8F64E8;
+      box-shadow: 0 18px 34px -14px rgba(91, 50, 180, 0.42);
     }
-    @keyframes scanBeam {
-      0%, 100% { transform: translateY(0px); opacity: 0.3; }
-      50% { transform: translateY(150px); opacity: 0.9; }
+    .section-media-frame img {
+      transition: transform 0.55s ease;
     }
-
-    .animate-slow-spin { animation: slowSpin 42s linear infinite; }
-    .animate-reverse-spin { animation: reverseSpin 32s linear infinite; }
-    .animate-float { animation: floatSlow 6.5s ease-in-out infinite; }
-    .animate-pulse-orb { animation: pulseOrb 5s ease-in-out infinite; }
-    .animate-dash-flow { animation: dashFlow 2.6s linear infinite; }
-    .animate-marquee {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 28s linear infinite;
+    .service-card:hover .section-media-frame img,
+    .glass-panel:hover .section-media-frame img {
+      transform: scale(1.03);
     }
-    .animate-marquee:hover { animation-play-state: paused; }
-    .animate-scan-beam { animation: scanBeam 5.5s ease-in-out infinite; }
   </style>
 </head>
-<body class="antialiased selection:bg-gold selection:text-abyss">
+<body class="antialiased selection:bg-gold selection:text-white">
 
-  <!-- Top Graphical Navigation -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-abyss/90 backdrop-blur-xl border-b border-gold/20">
+  <!-- Fixed Top Graphical Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-abyss/95 backdrop-blur-xl border-b border-gold/35">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 h-22 py-3 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3.5 group">
         <div class="relative w-12 h-12 flex items-center justify-center">
-          <svg viewBox="0 0 48 48" class="w-12 h-12 text-gold animate-slow-spin">
-            <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <svg viewBox="0 0 48 48" class="w-12 h-12 text-goldbright animate-slow-spin">
+            <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.5"/>
           </svg>
-          <svg viewBox="0 0 48 48" class="w-12 h-12 text-goldbright/60 absolute inset-0">
-            <rect x="10" y="10" width="28" height="28" fill="none" stroke="currentColor" stroke-width="0.9"/>
-          </svg>
-          <span class="relative font-display text-xs font-bold tracking-widest text-goldbright">PRG</span>
+          <span class="relative font-display text-xs font-bold tracking-widest text-white">PRG</span>
         </div>
         <div>
           <span class="block font-display text-white text-lg sm:text-xl tracking-[0.16em] leading-none">PRG HOSPITALITY</span>
-          <span class="block text-[11px] uppercase tracking-[0.26em] text-gold mt-1.5 font-semibold">F&amp;B &bull; Sourcing &bull; Sales &amp; IT</span>
+          <span class="block text-[11px] uppercase tracking-[0.26em] text-goldbright mt-1.5 font-semibold">F&amp;B &bull; Sourcing &bull; IT Automation</span>
         </div>
       </a>
 
       <nav class="hidden lg:flex items-center gap-7">
-        <a href="index.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Home</a>
-        <a href="about.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">About</a>
-        <a href="services.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-goldbright after:w-full">Services</a>
-        <a href="sectors.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Sectors</a>
-        <a href="approach.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Approach</a>
-        <a href="contact.html" class="ml-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] transition-all duration-300 border border-gold/80 text-goldbright hover:bg-gold hover:text-abyss font-bold">Contact Us</a>
+        <a href="index.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Home</a>
+        <a href="about.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">About</a>
+        <a href="services.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-white after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:w-full">Services</a>
+        <a href="sectors.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Sectors</a>
+        <a href="approach.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Approach</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] bg-gold border border-goldbright/80 text-white hover:bg-white hover:text-abyss font-bold transition-all">Contact Us</a>
       </nav>
 
-      <button id="menu-btn" aria-label="Menu" class="lg:hidden text-gold p-2.5 border border-gold/35">
+      <button id="menu-btn" aria-label="Menu" class="lg:hidden text-white p-2.5 border border-gold/55 bg-obsidian">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-t border-gold/20 px-6 py-5 space-y-1.5">
-      <a href="index.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Home</a>
-      <a href="about.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">About</a>
-      <a href="services.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-goldbright font-bold pl-3 border-l-2 border-gold">Services</a>
-      <a href="sectors.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Sectors</a>
-      <a href="approach.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Approach</a>
-      <a href="contact.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Contact Us</a>
+    <div class="w-full h-[2.5px] bg-obsidian overflow-hidden">
+      <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-gold via-goldbright to-white transition-[width] duration-75 ease-out"></div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-t border-gold/30 px-6 py-5 space-y-1.5">
+      <a href="index.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Home</a>
+      <a href="about.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">About</a>
+      <a href="services.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-white font-bold pl-3 border-l-2 border-goldbright">Services</a>
+      <a href="sectors.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Sectors</a>
+      <a href="approach.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Approach</a>
+      <a href="contact.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Contact Us</a>
     </div>
   </header>
 
-  <!-- Different Layout from Home & About: Split Hero with Service Filter Matrix -->
-  <section class="relative pt-36 pb-20 bg-abyss blueprint-grid border-b border-gold/20 overflow-hidden">
-    <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=85" alt="Customer-First F&B, Sourcing, Sales, Marketing and IT Services" class="absolute inset-0 w-full h-full object-cover opacity-20" />
-    <div class="absolute inset-0 bg-gradient-to-b from-abyss/80 via-abyss/92 to-abyss"></div>
+  <!-- HERO: OUR SERVICES (pt-40 clearance below fixed header) -->
+  <section class="relative pt-40 pb-20 bg-abyss blueprint-grid border-b border-gold/30 overflow-hidden">
+    <div class="absolute top-28 right-10 w-80 h-80 rounded-full bg-gold/25 blur-3xl pointer-events-none animate-glow-pulse"></div>
 
-    <div class="absolute top-24 right-16 w-80 h-80 rounded-full bg-gold/15 blur-3xl pointer-events-none animate-pulse-orb"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-goldbright/50 bg-obsidian">
+          <span class="w-2 h-2 rotate-45 bg-goldbright animate-ping"></span>
+          <span class="text-xs uppercase tracking-[0.2em] text-white font-bold">Our Services</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif text-white font-bold leading-tight">
+          Integrated Solutions. <span class="text-gold-gradient italic">Smarter Operations.</span> Measurable Results.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
+          PRG Hospitality delivers integrated Food &amp; Beverage Operations, Strategic Sourcing, and IT Automation solutions designed to improve operational efficiency, strengthen quality controls, and simplify complex business processes.
+        </p>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          We combine industry expertise, structured management systems, technology integration, and operational oversight to support organisations across hospitality, healthcare, IT infrastructure, data centres, and corporate environments.
+        </p>
 
-    <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-3 px-4 py-2 border border-gold/45 bg-obsidian/85 backdrop-blur-md mb-6">
-            <span class="w-2.5 h-2.5 rotate-45 bg-goldbright animate-ping"></span>
-            <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">02 / Full-Spectrum Customer Services</span>
+        <!-- Quick Service Jump Pills -->
+        <div class="flex flex-wrap gap-2 pt-2">
+          <a href="#svc-01" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">01 F&amp;B Ops</a>
+          <a href="#svc-02" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">02 Strategic Sourcing</a>
+          <a href="#svc-03" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">03 IT Automation</a>
+          <a href="#svc-04" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">04 Cafeteria Setup</a>
+          <a href="#svc-05" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">05 Consultancy</a>
+        </div>
+      </div>
+
+      <!-- Hero Visual Showcase: Commercial Kitchen Pass Photo + Animated 5-Pillar Hub -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="glass-panel p-3 section-media-frame overflow-hidden">
+          <div class="relative rounded-md overflow-hidden border border-gold/40">
+            <img
+              src="./images/hero-kitchen.jpg"
+              alt="Commercial kitchen pass and culinary service line in operation"
+              class="w-full h-48 object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/35 to-transparent"></div>
+            <div class="absolute bottom-2.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] font-bold">
+              <span class="text-white">Live Pass &amp; Service Line</span>
+              <span class="text-goldbright">PRG Operations</span>
+            </div>
           </div>
+        </div>
 
-          <h1 class="text-4xl sm:text-6xl font-serif text-white leading-[1.1] mb-6 font-bold">
-            F&amp;B, Sourcing, Sales, Marketing &amp; <span class="text-gold-gradient italic">IT Built Around Customers.</span>
-          </h1>
+        <div class="glass-panel p-4 animate-float-slow">
+          <svg viewBox="0 0 420 218" class="w-full h-auto">
+            <rect x="8" y="8" width="404" height="202" rx="7" fill="#050507" stroke="#5B32B4" stroke-width="1.4"/>
+            <text x="210" y="29" text-anchor="middle" fill="#C4B5FD" font-family="Cinzel, serif" font-size="10.5" font-weight="700" letter-spacing="1.5">5-PILLAR SERVICE ARCHITECTURE</text>
 
-          <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-5">
-            Every service we deliver is designed to improve real customer experience—faster meal and beverage service, safer dietary and shift nutrition, stronger guest/client acquisition, clear brand messaging, and dependable automated IT systems.
+            <!-- Orbiting ring around central PRG node -->
+            <g class="animate-orbit">
+              <circle cx="210" cy="122" r="50" fill="none" stroke="#8F64E8" stroke-width="1.5" stroke-dasharray="7 5"/>
+              <circle cx="210" cy="72" r="3.8" fill="#EDE9FE"/>
+              <circle cx="260" cy="122" r="3.8" fill="#B592FF"/>
+              <circle cx="210" cy="172" r="3.8" fill="#8F64E8"/>
+              <circle cx="160" cy="122" r="3.8" fill="#C4B5FD"/>
+            </g>
+
+            <!-- Animated flow lines -->
+            <line x1="126" y1="74" x2="180" y2="104" stroke="#8F64E8" stroke-width="1.8" stroke-dasharray="5 4" class="animate-dash-flow"/>
+            <line x1="126" y1="168" x2="180" y2="138" stroke="#8F64E8" stroke-width="1.8" stroke-dasharray="5 4" class="animate-dash-flow"/>
+            <line x1="294" y1="74" x2="240" y2="104" stroke="#8F64E8" stroke-width="1.8" stroke-dasharray="5 4" class="animate-dash-flow"/>
+            <line x1="294" y1="168" x2="240" y2="138" stroke="#8F64E8" stroke-width="1.8" stroke-dasharray="5 4" class="animate-dash-flow"/>
+
+            <!-- Central Core -->
+            <g style="transform-origin: 210px 122px;" class="animate-glow-pulse">
+              <rect x="180" y="95" width="60" height="54" rx="7" fill="#5B32B4" stroke="#B592FF" stroke-width="1.8"/>
+            </g>
+            <text x="210" y="120" text-anchor="middle" fill="#FFFFFF" font-family="Cinzel, serif" font-size="11" font-weight="700">PRG</text>
+            <text x="210" y="135" text-anchor="middle" fill="#EDE9FE" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="700">SERVICES</text>
+
+            <!-- Outer Nodes -->
+            <rect x="20" y="52" width="106" height="36" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+            <text x="73" y="68" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">01 F&amp;B Ops</text>
+            <text x="73" y="80" text-anchor="middle" fill="#C4B5FD" font-size="7.5">Kitchen &amp; Service</text>
+
+            <rect x="20" y="154" width="106" height="36" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+            <text x="73" y="170" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">02 Sourcing</text>
+            <text x="73" y="182" text-anchor="middle" fill="#C4B5FD" font-size="7.5">Cold Chain &amp; FIFO</text>
+
+            <rect x="294" y="52" width="106" height="36" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+            <text x="347" y="68" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">03 IT &amp; Telemetry</text>
+            <text x="347" y="80" text-anchor="middle" fill="#C4B5FD" font-size="7.5">SFTP &amp; Live Alerts</text>
+
+            <rect x="294" y="154" width="106" height="36" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+            <text x="347" y="170" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">04 &amp; 05 Setup/Adv</text>
+            <text x="347" y="182" text-anchor="middle" fill="#C4B5FD" font-size="7.5">Cafeteria &amp; Audits</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 & 02: F&B OPERATIONS + STRATEGIC PROCUREMENT (Crisp White + Transparent Purple Tree Rings) -->
+  <section class="py-20 bg-white text-abyss blueprint-grid-light border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-16">
+
+      <!-- 01. Food & Beverage Operations Management -->
+      <div id="svc-01" class="light-panel service-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-abyss text-white text-xs font-bold uppercase tracking-[0.18em]">
+            <span>01</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+            <span>F&amp;B Operations</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-serif text-abyss font-bold leading-snug">
+            Food &amp; Beverage Operations Management
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            We provide end-to-end F&amp;B operational solutions designed to improve service quality, control operating costs, and maintain consistent food service standards.
           </p>
 
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-8">
-            Filter our services below by customer domain—or explore every end-to-end track from kitchen and pantry operations to B2B/guest sales, digital &amp; on-site marketing, and automated infrastructure.
+          <!-- Chef Plating & Kitchen Precision Photo -->
+          <div class="section-media-frame rounded-md overflow-hidden border border-gold/35 shadow-sm">
+            <img
+              src="./images/svc-01-fb-ops.jpg"
+              alt="Chef plating precision dish under commercial kitchen heat lamps"
+              class="w-full h-44 object-cover"
+            />
+          </div>
+
+          <!-- Animated Kitchen, Cloche & Service Flow Graphic -->
+          <div class="p-4 bg-abyss rounded-md border border-gold/45 animate-float-slow">
+            <svg viewBox="0 0 340 142" class="w-full h-auto">
+              <rect x="6" y="6" width="328" height="130" rx="7" fill="#050507" stroke="#5B32B4" stroke-width="1.2"/>
+              <text x="170" y="24" text-anchor="middle" fill="#C4B5FD" font-size="9" font-weight="700" letter-spacing="1.2">LIVE KITCHEN LINE &bull; YIELD &bull; SERVICE</text>
+
+              <!-- Animated Cloche / Dome -->
+              <g>
+                <path d="M36,78 C36,56 76,56 76,78 Z" fill="#5B32B4" stroke="#B592FF" stroke-width="1.5">
+                  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="2.6s" repeatCount="indefinite"/>
+                </path>
+                <line x1="30" y1="81" x2="82" y2="81" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="56" cy="54" r="3" fill="#EDE9FE">
+                  <animate attributeName="cy" values="54;47;54" dur="2.6s" repeatCount="indefinite"/>
+                </circle>
+                <text x="56" y="96" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">Plating &amp; SOP</text>
+              </g>
+
+              <!-- Moving ticket / order dot along line -->
+              <line x1="88" y1="68" x2="148" y2="68" stroke="#8F64E8" stroke-width="1.8" stroke-dasharray="4 4" class="animate-dash-flow"/>
+              <circle cx="92" cy="68" r="4" fill="#FFFFFF">
+                <animate attributeName="cx" values="90;146;90" dur="2.2s" repeatCount="indefinite"/>
+              </circle>
+
+              <!-- Animated Yield & Cost Bars -->
+              <rect x="152" y="38" width="84" height="64" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="194" y="51" text-anchor="middle" fill="#C4B5FD" font-size="7.5" font-weight="700">YIELD &amp; COST</text>
+              <rect x="164" y="60" width="12" height="32" rx="2" fill="#8F64E8">
+                <animate attributeName="height" values="18;32;22;32;18" dur="3.2s" repeatCount="indefinite"/>
+                <animate attributeName="y" values="74;60;70;60;74" dur="3.2s" repeatCount="indefinite"/>
+              </rect>
+              <rect x="188" y="56" width="12" height="36" rx="2" fill="#B592FF">
+                <animate attributeName="height" values="26;36;20;36;26" dur="2.8s" repeatCount="indefinite"/>
+                <animate attributeName="y" values="66;56;72;56;66" dur="2.8s" repeatCount="indefinite"/>
+              </rect>
+              <rect x="212" y="62" width="12" height="30" rx="2" fill="#5B32B4" stroke="#8F64E8">
+                <animate attributeName="height" values="16;30;24;30;16" dur="3.5s" repeatCount="indefinite"/>
+                <animate attributeName="y" values="76;62;68;62;76" dur="3.5s" repeatCount="indefinite"/>
+              </rect>
+
+              <line x1="242" y1="68" x2="274" y2="68" stroke="#8F64E8" stroke-width="1.8" stroke-dasharray="4 4" class="animate-dash-flow"/>
+
+              <!-- Banquet / Hygiene Shield -->
+              <g style="transform-origin: 298px 68px;" class="animate-glow-pulse">
+                <polygon points="298,42 320,52 320,76 298,92 276,76 276,52" fill="#5B32B4" stroke="#B592FF" stroke-width="1.5"/>
+              </g>
+              <text x="298" y="68" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700">AUDIT</text>
+              <text x="298" y="106" text-anchor="middle" fill="#C4B5FD" font-size="8">Hygiene OK</text>
+
+              <rect x="24" y="118" width="292" height="6" rx="3" fill="#14141C"/>
+              <rect x="24" y="118" width="240" height="6" rx="3" fill="#8F64E8">
+                <animate attributeName="width" values="110;292;110" dur="4s" repeatCount="indefinite"/>
+              </rect>
+            </svg>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white border border-gold/25 p-6">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-4">Our Services Include:</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-abyss font-medium">
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Hotel, Resort &amp; Restaurant F&amp;B Management</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Cafeteria &amp; Institutional Food Service Management</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Menu Planning &amp; Engineering</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Food Costing &amp; Yield Management</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Banquet, Buffet &amp; Catering Operations</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Kitchen Workflow &amp; SOP Development</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Manpower Planning &amp; Operational Supervision</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Food Safety, Hygiene &amp; Quality Control</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80 sm:col-span-2"><span class="text-gold font-bold">&bull;</span><span>Performance Monitoring &amp; Operational Audits</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 02. Strategic Procurement & Culinary Sourcing -->
+      <div id="svc-02" class="light-panel service-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-gold text-white text-xs font-bold uppercase tracking-[0.18em]">
+            <span>02</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+            <span>Strategic Sourcing</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-serif text-abyss font-bold leading-snug">
+            Strategic Procurement &amp; Culinary Sourcing
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            We establish structured procurement and sourcing systems to ensure consistent ingredient quality, supplier reliability, cost control, and supply chain transparency.
           </p>
 
-          <div class="flex flex-wrap gap-3.5">
-            <a href="#service-catalog" class="px-7 py-3.5 btn-gold-gradient text-abyss text-xs uppercase tracking-[0.2em] font-extrabold transition-all">
-              Browse All Services
-            </a>
-            <a href="contact.html" class="px-7 py-3.5 border border-gold/45 bg-obsidian/80 text-white text-xs uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
-              Request Service Scope
-            </a>
+          <!-- Cold-Chain & Ingredient Sourcing Photo -->
+          <div class="section-media-frame rounded-md overflow-hidden border border-gold/35 shadow-sm">
+            <img
+              src="./images/svc-02-sourcing.jpg"
+              alt="Cold-storage facility with organized produce crates and chilled seafood on ice"
+              class="w-full h-44 object-cover"
+            />
+          </div>
+
+          <!-- Animated Cold-Chain Transport & FIFO Graphic -->
+          <div class="p-4 bg-abyss rounded-md border border-gold/45 animate-float-slow">
+            <svg viewBox="0 0 340 142" class="w-full h-auto">
+              <rect x="6" y="6" width="328" height="130" rx="7" fill="#050507" stroke="#5B32B4" stroke-width="1.2"/>
+              <text x="170" y="24" text-anchor="middle" fill="#C4B5FD" font-size="9" font-weight="700" letter-spacing="1.2">COLD-CHAIN &bull; VENDOR AUDIT &bull; FIFO LOTS</text>
+
+              <!-- Route track -->
+              <line x1="26" y1="74" x2="314" y2="74" stroke="#8F64E8" stroke-width="2" stroke-dasharray="6 4" class="animate-dash-flow"/>
+
+              <!-- Moving Cold-Chain Truck -->
+              <g>
+                <animateTransform attributeName="transform" type="translate" values="18,48; 168,48; 18,48" dur="5.5s" repeatCount="indefinite"/>
+                <rect x="0" y="4" width="44" height="22" rx="3" fill="#5B32B4" stroke="#B592FF" stroke-width="1.4"/>
+                <rect x="44" y="10" width="16" height="16" rx="2" fill="#8F64E8" stroke="#FFFFFF" stroke-width="1.2"/>
+                <text x="22" y="18" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="700">2&deg;C - 4&deg;C</text>
+                <circle cx="12" cy="29" r="4.5" fill="#FFFFFF" stroke="#050507" stroke-width="1.2"/>
+                <circle cx="48" cy="29" r="4.5" fill="#FFFFFF" stroke="#050507" stroke-width="1.2"/>
+              </g>
+
+              <!-- FIFO Lot Badges at right -->
+              <rect x="242" y="40" width="76" height="22" rx="4" fill="#0D0D12" stroke="#8F64E8"/>
+              <text x="280" y="54" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700">LOT #1 FIRST</text>
+              <rect x="242" y="84" width="76" height="22" rx="4" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="280" y="98" text-anchor="middle" fill="#C4B5FD" font-size="8" font-weight="700">ALLERGEN SAFE</text>
+
+              <text x="170" y="122" text-anchor="middle" fill="#CBD5E1" font-size="8.5">Verified suppliers &bull; Temperature &amp; FIFO control</text>
+            </svg>
           </div>
         </div>
 
-        <div class="lg:col-span-5 glass-panel p-8 relative overflow-hidden animate-float">
-          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-goldbright to-transparent animate-scan-beam"></div>
-          <p class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold mb-4">5 Integrated Customer Pillars</p>
-          <div class="space-y-3 text-sm">
-            <a href="#fb-ops" class="flex items-center justify-between p-3 bg-abyss/90 border border-gold/25 hover:border-goldbright transition-colors">
-              <span class="font-semibold text-white">01. F&amp;B &amp; Guest/Shift Dining</span>
-              <span class="text-goldbright text-xs uppercase font-bold">Explore &rarr;</span>
-            </a>
-            <a href="#sourcing" class="flex items-center justify-between p-3 bg-abyss/90 border border-gold/25 hover:border-goldbright transition-colors">
-              <span class="font-semibold text-white">02. Vetted Sourcing &amp; Cold Chain</span>
-              <span class="text-goldbright text-xs uppercase font-bold">Explore &rarr;</span>
-            </a>
-            <a href="#sales" class="flex items-center justify-between p-3 bg-abyss/90 border border-gold/25 hover:border-goldbright transition-colors">
-              <span class="font-semibold text-white">03. Customer Acquisition &amp; Sales</span>
-              <span class="text-goldbright text-xs uppercase font-bold">Explore &rarr;</span>
-            </a>
-            <a href="#marketing" class="flex items-center justify-between p-3 bg-abyss/90 border border-gold/25 hover:border-goldbright transition-colors">
-              <span class="font-semibold text-white">04. Brand &amp; Customer Marketing</span>
-              <span class="text-goldbright text-xs uppercase font-bold">Explore &rarr;</span>
-            </a>
-            <a href="#it-systems" class="flex items-center justify-between p-3 bg-abyss/90 border border-gold/25 hover:border-goldbright transition-colors">
-              <span class="font-semibold text-white">05. IT Automation, Cloud &amp; Telemetry</span>
-              <span class="text-goldbright text-xs uppercase font-bold">Explore &rarr;</span>
-            </a>
-          </div>
+        <div class="lg:col-span-7 bg-white border border-gold/25 p-6">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-4">Our Services Include:</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-abyss font-medium">
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Food &amp; Beverage Procurement Planning</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Supplier Identification &amp; Evaluation</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Vendor Audits &amp; Compliance Verification</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Ingredient Specifications &amp; Quality Standards</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Cold-Chain Management &amp; Temperature Monitoring</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Inventory Management &amp; FIFO Implementation</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Procurement Cost Optimisation</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Multi-Location Supply Coordination</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80 sm:col-span-2"><span class="text-gold font-bold">&bull;</span><span>Allergen &amp; Special Dietary Ingredient Sourcing</span></li>
+          </ul>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- Continuous Moving Service Capabilities Strip -->
-  <div class="bg-obsidian border-y border-gold/25 py-3.5 overflow-hidden">
-    <div class="animate-marquee flex items-center gap-10 text-xs uppercase tracking-[0.24em] text-goldbright font-bold whitespace-nowrap">
-      <span>&#9670; BANQUET, LOUNGE &amp; SHIFT F&amp;B</span>
-      <span>&#9670; AUDITED SUPPLIERS &amp; FIFO COLD CHAIN</span>
-      <span>&#9670; B2B &amp; GUEST PIPELINE SALES</span>
-      <span>&#9670; CAMPAIGNS, MENU &amp; LOYALTY MARKETING</span>
-      <span>&#9670; AUTOMATED TELEMETRY, SFTP &amp; NETWORK OPS</span>
-      <span>&#9670; FAST CUSTOMER SLA SUPPORT</span>
-      <span>&#9670; BANQUET, LOUNGE &amp; SHIFT F&amp;B</span>
-      <span>&#9670; AUDITED SUPPLIERS &amp; FIFO COLD CHAIN</span>
-      <span>&#9670; B2B &amp; GUEST PIPELINE SALES</span>
-      <span>&#9670; CAMPAIGNS, MENU &amp; LOYALTY MARKETING</span>
-      <span>&#9670; AUTOMATED TELEMETRY, SFTP &amp; NETWORK OPS</span>
-      <span>&#9670; FAST CUSTOMER SLA SUPPORT</span>
-    </div>
-  </div>
+  <!-- 03, 04 & 05: IT AUTOMATION, CAFETERIA SETUP & CONSULTANCY (Jet Black + Royal Purple Grid) -->
+  <section class="py-20 bg-abyss blueprint-grid border-b border-gold/30">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-16">
 
-  <!-- Interactive Filterable Service Catalog -->
-  <section id="service-catalog" class="py-24 bg-obsidian blueprint-grid">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
-        <div>
-          <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-3">Interactive Service Filter</p>
-          <h2 class="text-3xl md:text-5xl font-serif text-white font-bold">Services Tailored to Customer Outcomes</h2>
+      <!-- 03. IT Automation & Digital Infrastructure -->
+      <div id="svc-03" class="glass-panel service-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
+            <span>03</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+            <span>IT &amp; Digital Systems</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
+            IT Automation &amp; Digital Infrastructure
+          </h2>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            We integrate technology and automation into operational environments to reduce manual processes, improve visibility, and enable data-driven decision-making.
+          </p>
+
+          <!-- Server Rack & Multi-Monitor Telemetry Photo -->
+          <div class="section-media-frame rounded-md overflow-hidden border border-gold/45">
+            <img
+              src="./images/svc-03-it-automation.jpg"
+              alt="Data center server aisle with multi-screen telemetry monitoring console"
+              class="w-full h-44 object-cover"
+            />
+          </div>
+
+          <!-- Animated Telemetry Waveform & SFTP Packet Stream Graphic -->
+          <div class="p-4 bg-abyss rounded-md border border-gold/45 animate-float-slow">
+            <svg viewBox="0 0 340 142" class="w-full h-auto">
+              <rect x="6" y="6" width="328" height="130" rx="7" fill="#050507" stroke="#5B32B4" stroke-width="1.2"/>
+              <text x="170" y="24" text-anchor="middle" fill="#C4B5FD" font-size="9" font-weight="700" letter-spacing="1.2">TELEMETRY &bull; SFTP SYNC &bull; LIVE ALERTS</text>
+
+              <!-- Animated Pulse Graph -->
+              <rect x="18" y="36" width="126" height="68" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="81" y="49" text-anchor="middle" fill="#94A3B8" font-size="7.5" font-weight="700">NODE PULSE</text>
+              <polyline points="26,82 44,68 62,88 80,56 98,78 116,62 134,74" fill="none" stroke="#8F64E8" stroke-width="2" stroke-dasharray="180" stroke-dashoffset="0">
+                <animate attributeName="stroke-dashoffset" values="180;0;0" dur="3s" repeatCount="indefinite"/>
+              </polyline>
+              <circle cx="80" cy="56" r="3.5" fill="#FFFFFF">
+                <animate attributeName="opacity" values="0.2;1;0.2" dur="1.4s" repeatCount="indefinite"/>
+              </circle>
+
+              <!-- Moving SFTP Packets -->
+              <line x1="148" y1="68" x2="206" y2="68" stroke="#8F64E8" stroke-width="1.8" stroke-dasharray="5 4" class="animate-dash-flow"/>
+              <rect x="150" y="62" width="14" height="12" rx="2" fill="#8F64E8">
+                <animate attributeName="x" values="150;192;150" dur="2s" repeatCount="indefinite"/>
+              </rect>
+
+              <!-- Dashboard / Alert Box -->
+              <rect x="210" y="36" width="112" height="68" rx="5" fill="#0D0D12" stroke="#8F64E8"/>
+              <text x="266" y="51" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">SFTP + ALERTS</text>
+              <circle cx="230" cy="68" r="4" fill="#8F64E8">
+                <animate attributeName="r" values="3;5.5;3" dur="1.6s" repeatCount="indefinite"/>
+              </circle>
+              <text x="272" y="71" text-anchor="middle" fill="#C4B5FD" font-size="8">Auto Sync Active</text>
+              <rect x="222" y="82" width="88" height="10" rx="3" fill="#5B32B4"/>
+              <text x="266" y="90" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="700">MULTI-SITE READY</text>
+
+              <text x="170" y="122" text-anchor="middle" fill="#CBD5E1" font-size="8.5">Automated reporting, replenishment triggers &amp; uptime visibility</text>
+            </svg>
+          </div>
         </div>
 
-        <div class="flex flex-wrap gap-2" id="service-filter-bar" role="group" aria-label="Filter services by pillar">
-          <button type="button" data-filter="all" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.16em] font-bold border border-gold bg-gold text-abyss transition-all">All Services</button>
-          <button type="button" data-filter="fb-sourcing" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.16em] font-bold border border-gold/40 bg-abyss/80 text-slate-200 hover:border-goldbright hover:text-goldbright transition-all">F&amp;B &amp; Sourcing</button>
-          <button type="button" data-filter="sales-mktg" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.16em] font-bold border border-gold/40 bg-abyss/80 text-slate-200 hover:border-goldbright hover:text-goldbright transition-all">Sales &amp; Marketing</button>
-          <button type="button" data-filter="it-ops" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.16em] font-bold border border-gold/40 bg-abyss/80 text-slate-200 hover:border-goldbright hover:text-goldbright transition-all">IT &amp; Automation</button>
+        <div class="lg:col-span-7 bg-obsidian/90 border border-gold/30 p-6">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold mb-4">Our Services Include:</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200 font-medium">
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>IT Infrastructure &amp; Systems Management</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Automated Telemetry &amp; Remote Monitoring</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Data Synchronisation &amp; SFTP Integration</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Automated Reporting &amp; Dashboard Development</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Inventory &amp; Replenishment Alert Systems</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Workflow Automation &amp; Process Integration</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Server &amp; Network Monitoring</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Digital Operations Management</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20 sm:col-span-2"><span class="text-goldbright font-bold">&bull;</span><span>Multi-Site Monitoring &amp; Reporting Solutions</span></li>
+          </ul>
         </div>
       </div>
 
-      <div class="space-y-12">
+      <!-- 04. Cafeteria Planning, Setup & Management -->
+      <div id="svc-04" class="glass-panel service-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
+            <span>04</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+            <span>Cafeteria Rollout</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
+            Cafeteria Planning, Setup &amp; Management
+          </h2>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            From initial feasibility studies to operational go-live, we support organisations in establishing efficient, technology-enabled cafeteria operations.
+          </p>
 
-        <!-- 01: F&B Operations -->
-        <div id="fb-ops" data-category="fb-sourcing" class="service-card glass-panel p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-28">
-          <div class="lg:col-span-5">
-            <div class="border border-gold/35 p-2 bg-abyss">
-              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85" alt="Customer-Oriented F&B and Dining Operations" class="w-full h-72 object-cover" />
-            </div>
-            <div class="mt-3 grid grid-cols-3 gap-2 text-center">
-              <div class="bg-abyss border border-gold/25 p-2">
-                <span class="block font-display text-goldbright text-xs font-bold">GUESTS</span>
-                <span class="text-[11px] text-slate-300">Banquet &amp; Bar</span>
-              </div>
-              <div class="bg-abyss border border-gold/25 p-2">
-                <span class="block font-display text-goldbright text-xs font-bold">WARDS</span>
-                <span class="text-[11px] text-slate-300">Diet-Safe Trays</span>
-              </div>
-              <div class="bg-abyss border border-gold/25 p-2">
-                <span class="block font-display text-goldbright text-xs font-bold">24/7 CREW</span>
-                <span class="text-[11px] text-slate-300">Shift &amp; Pantry</span>
-              </div>
-            </div>
+          <!-- Cafeteria Counter & Digital Ordering Photo -->
+          <div class="section-media-frame rounded-md overflow-hidden border border-gold/45">
+            <img
+              src="./images/svc-04-cafeteria.jpg"
+              alt="Modern cafeteria dining hall with pick-up service counter and mobile ordering"
+              class="w-full h-44 object-cover"
+            />
           </div>
 
-          <div class="lg:col-span-7 space-y-4">
-            <div class="flex items-center gap-3">
-              <span class="px-3 py-1 bg-gold text-abyss text-xs uppercase tracking-[0.2em] font-extrabold">Service 01</span>
-              <span class="text-xs uppercase tracking-widest text-goldbright font-semibold">Food &amp; Beverage Customer Experience</span>
-            </div>
-            <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">F&amp;B Operations, Dietary Trays &amp; Shift Meal Kits</h3>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-              We run and optimize dining, beverage, and pantry experiences so every guest, patient, shift technician, and office employee gets punctual, safe, and satisfying meals.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <div class="bg-abyss/85 border border-gold/20 p-4">
-                <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Guest &amp; Corporate Dining</h4>
-                <p class="text-xs text-slate-300 leading-relaxed">Fast lunch lines, banquet &amp; lounge beverage flow, seasonal menus, and stocked office pantries.</p>
-              </div>
-              <div class="bg-abyss/85 border border-gold/20 p-4">
-                <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Clinical Diets &amp; 24/7 Shift Kits</h4>
-                <p class="text-xs text-slate-300 leading-relaxed">Allergen-aware patient trays plus night-shift meal kits and hydration for round-the-clock teams.</p>
-              </div>
-            </div>
-          </div>
-        </div>
+          <!-- Animated Cafeteria Floorplan, Tray & Go-Live Graphic -->
+          <div class="p-4 bg-abyss rounded-md border border-gold/45 animate-float-slow">
+            <svg viewBox="0 0 340 142" class="w-full h-auto">
+              <rect x="6" y="6" width="328" height="130" rx="7" fill="#050507" stroke="#5B32B4" stroke-width="1.2"/>
+              <text x="170" y="24" text-anchor="middle" fill="#C4B5FD" font-size="9" font-weight="700" letter-spacing="1.2">SITE STUDY &bull; FLOORPLAN &bull; DIGITAL GO-LIVE</text>
 
-        <!-- 02: Sourcing & Cold Chain -->
-        <div id="sourcing" data-category="fb-sourcing" class="service-card glass-panel p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-28">
-          <div class="lg:col-span-7 order-2 lg:order-1 space-y-4">
-            <div class="flex items-center gap-3">
-              <span class="px-3 py-1 bg-gold text-abyss text-xs uppercase tracking-[0.2em] font-extrabold">Service 02</span>
-              <span class="text-xs uppercase tracking-widest text-goldbright font-semibold">Supply Reliability &amp; Quality</span>
-            </div>
-            <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">Ingredient Sourcing, Vendor Audits &amp; Cold-Chain FIFO</h3>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Customers feel supply failures immediately when staples run out or quality slips. We vet suppliers, enforce cold-chain temperature discipline, and maintain backup sourcing channels.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <div class="bg-abyss/85 border border-gold/20 p-4">
-                <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Approved Supplier Network</h4>
-                <p class="text-xs text-slate-300 leading-relaxed">Batch specs, hygiene/compliance checks, fair unit pricing, and dual-vendor redundancy.</p>
-              </div>
-              <div class="bg-abyss/85 border border-gold/20 p-4">
-                <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Par Levels &amp; Waste Control</h4>
-                <p class="text-xs text-slate-300 leading-relaxed">FIFO rotation, automated reorder thresholds, and portion yield tracking to cut spoilage.</p>
-              </div>
-            </div>
-          </div>
+              <!-- Animated Dining / Counter Zones -->
+              <rect x="20" y="38" width="90" height="58" rx="5" fill="#0D0D12" stroke="#8F64E8"/>
+              <text x="65" y="54" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700">KITCHEN &amp; PASS</text>
+              <circle cx="42" cy="74" r="8" fill="#5B32B4" stroke="#B592FF">
+                <animate attributeName="r" values="7;9.5;7" dur="2.2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="65" cy="74" r="8" fill="#5B32B4" stroke="#B592FF">
+                <animate attributeName="r" values="9.5;7;9.5" dur="2.2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="88" cy="74" r="8" fill="#5B32B4" stroke="#B592FF">
+                <animate attributeName="r" values="7;9.5;7" dur="2.2s" repeatCount="indefinite"/>
+              </circle>
 
-          <div class="lg:col-span-5 order-1 lg:order-2">
-            <div class="border border-gold/35 p-2 bg-abyss">
-              <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=85" alt="Vetted Sourcing and Quality Standards" class="w-full h-72 object-cover" />
-            </div>
+              <!-- Moving Tray / Order Token -->
+              <line x1="114" y1="67" x2="224" y2="67" stroke="#8F64E8" stroke-width="1.8" stroke-dasharray="5 4" class="animate-dash-flow"/>
+              <g>
+                <animateTransform attributeName="transform" type="translate" values="118,57; 196,57; 118,57" dur="3.4s" repeatCount="indefinite"/>
+                <rect x="0" y="0" width="24" height="18" rx="3" fill="#5B32B4" stroke="#FFFFFF" stroke-width="1.2"/>
+                <text x="12" y="12" text-anchor="middle" fill="#FFFFFF" font-size="7" font-weight="700">APP</text>
+              </g>
+
+              <!-- Go-Live Status Card -->
+              <rect x="228" y="38" width="92" height="58" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="274" y="56" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">GO-LIVE READY</text>
+              <text x="274" y="71" text-anchor="middle" fill="#C4B5FD" font-size="7.5">Staff &amp; User Sync</text>
+              <rect x="242" y="79" width="64" height="8" rx="4" fill="#14141C"/>
+              <rect x="242" y="79" width="58" height="8" rx="4" fill="#8F64E8">
+                <animate attributeName="width" values="24;64;24" dur="3.5s" repeatCount="indefinite"/>
+              </rect>
+
+              <text x="170" y="122" text-anchor="middle" fill="#CBD5E1" font-size="8.5">Feasibility, partner rollout, menu trials &amp; post-launch tuning</text>
+            </svg>
           </div>
         </div>
 
-        <!-- 03: Customer & B2B Sales -->
-        <div id="sales" data-category="sales-mktg" class="service-card glass-panel p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-28">
-          <div class="lg:col-span-5">
-            <div class="border border-gold/35 p-2 bg-abyss">
-              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=85" alt="Customer Acquisition, Corporate Sales and Account Growth" class="w-full h-72 object-cover" />
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 space-y-4">
-            <div class="flex items-center gap-3">
-              <span class="px-3 py-1 bg-gold text-abyss text-xs uppercase tracking-[0.2em] font-extrabold">Service 03</span>
-              <span class="text-xs uppercase tracking-widest text-goldbright font-semibold">Revenue, Accounts &amp; Guest Conversion</span>
-            </div>
-            <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">Customer &amp; B2B Sales Enablement, Banquets &amp; Retention</h3>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Great service grows when customers can easily discover, book, and stay loyal. We structure sales playbooks, corporate &amp; event packages, and account follow-ups focused on real customer needs.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <div class="bg-abyss/85 border border-gold/20 p-4">
-                <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Corporate, Event &amp; Dining Sales</h4>
-                <p class="text-xs text-slate-300 leading-relaxed">Tailored banquet, dining, and facility service proposals, fast quote turnarounds, and upsell bundles.</p>
-              </div>
-              <div class="bg-abyss/85 border border-gold/20 p-4">
-                <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">CRM Pipeline &amp; Renewals</h4>
-                <p class="text-xs text-slate-300 leading-relaxed">Lead tracking, feedback loops, repeat-customer offers, and smooth contract renewals.</p>
-              </div>
-            </div>
-          </div>
+        <div class="lg:col-span-7 bg-obsidian/90 border border-gold/30 p-6">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold mb-4">Our Services Include:</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200 font-medium">
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Site &amp; Demographic Studies</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Cafeteria Feasibility &amp; Operational Assessment</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Kitchen Layout &amp; Infrastructure Planning</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Food Partner Identification &amp; Deployment</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Menu Development &amp; Food Trials</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Digital Cafeteria Platform Implementation</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Staff &amp; User Onboarding</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Transition &amp; Go-Live Management</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20 sm:col-span-2"><span class="text-goldbright font-bold">&bull;</span><span>Post-Launch Monitoring &amp; Optimisation</span></li>
+          </ul>
         </div>
-
-        <!-- 04: Customer & Brand Marketing -->
-        <div id="marketing" data-category="sales-mktg" class="service-card glass-panel p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-28">
-          <div class="lg:col-span-7 order-2 lg:order-1 space-y-4">
-            <div class="flex items-center gap-3">
-              <span class="px-3 py-1 bg-gold text-abyss text-xs uppercase tracking-[0.2em] font-extrabold">Service 04</span>
-              <span class="text-xs uppercase tracking-widest text-goldbright font-semibold">Brand Positioning, Campaigns &amp; Loyalty</span>
-            </div>
-            <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">Customer-Centric Marketing, Menu &amp; Digital Campaigns</h3>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-              We build clear, honest brand storytelling and targeted campaigns that highlight what matters most to customers—fresh menus, dietary clarity, convenient hours, and dependable service.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <div class="bg-abyss/85 border border-gold/20 p-4">
-                <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Brand &amp; Menu Merchandising</h4>
-                <p class="text-xs text-slate-300 leading-relaxed">Clear menu boards, seasonal promotions, digital landing pages, and local search/map visibility.</p>
-              </div>
-              <div class="bg-abyss/85 border border-gold/20 p-4">
-                <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Loyalty &amp; Customer Insights</h4>
-                <p class="text-xs text-slate-300 leading-relaxed">Member perks, campaign performance tracking, and satisfaction surveys that shape future offerings.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 order-1 lg:order-2">
-            <div class="border border-gold/35 p-2 bg-abyss">
-              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85" alt="Customer Marketing and Brand Experience" class="w-full h-72 object-cover" />
-            </div>
-          </div>
-        </div>
-
-        <!-- 05: IT Automation, Cloud, Telemetry & Support -->
-        <div id="it-systems" data-category="it-ops" class="service-card glass-panel p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-28">
-          <div class="lg:col-span-5">
-            <div class="border border-gold/35 p-2 bg-abyss">
-              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85" alt="IT Automation, Telemetry Dashboards and Network Operations" class="w-full h-72 object-cover" />
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 space-y-4">
-            <div class="flex items-center gap-3">
-              <span class="px-3 py-1 bg-gold text-abyss text-xs uppercase tracking-[0.2em] font-extrabold">Service 05</span>
-              <span class="text-xs uppercase tracking-widest text-goldbright font-semibold">Automation, Telemetry, Sync &amp; IT Support</span>
-            </div>
-            <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">IT Automation, Telemetry Dashboards &amp; Reliable Ops</h3>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-              We automate routine data flows, monitor site health, and keep networks and endpoints dependable so customers and operations teams never lose time to manual spreadsheets or blind spots.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <div class="bg-abyss/85 border border-gold/20 p-4">
-                <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Automated Sync &amp; Dashboards</h4>
-                <p class="text-xs text-slate-300 leading-relaxed">Scheduled SFTP/file mirroring, cloud database dashboards, low-stock alerts, and automated digests.</p>
-              </div>
-              <div class="bg-abyss/85 border border-gold/20 p-4">
-                <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Network, Server &amp; POS/IT Care</h4>
-                <p class="text-xs text-slate-300 leading-relaxed">Segmented Wi-Fi/VLANs, firewall &amp; switch health, POS/kiosk uptime, and fast customer ticket resolution.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
+
+      <!-- 05. Hospitality & Institutional Consultancy -->
+      <div id="svc-05" class="glass-panel service-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
+            <span>05</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+            <span>Advisory &amp; Consultancy</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
+            Hospitality &amp; Institutional Consultancy
+          </h2>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            We provide management advisory and operational consulting services for organisations seeking to establish, restructure, or improve their hospitality and institutional operations.
+          </p>
+
+          <!-- Hospitality Pre-Opening & Floorplan Advisory Photo -->
+          <div class="section-media-frame rounded-md overflow-hidden border border-gold/45">
+            <img
+              src="./images/svc-05-consultancy.jpg"
+              alt="Hospitality consultants reviewing floorplans in a luxury hotel lobby"
+              class="w-full h-44 object-cover"
+            />
+          </div>
+
+          <!-- Animated Advisory Compass & Audit Dial Graphic -->
+          <div class="p-4 bg-abyss rounded-md border border-gold/45 animate-float-slow">
+            <svg viewBox="0 0 340 142" class="w-full h-auto">
+              <rect x="6" y="6" width="328" height="130" rx="7" fill="#050507" stroke="#5B32B4" stroke-width="1.2"/>
+              <text x="170" y="24" text-anchor="middle" fill="#C4B5FD" font-size="9" font-weight="700" letter-spacing="1.2">PRE-OPENING &bull; SOP AUDITS &bull; RESTRUCTURING</text>
+
+              <!-- Rotating Governance Ring -->
+              <g class="animate-orbit">
+                <circle cx="80" cy="72" r="28" fill="none" stroke="#8F64E8" stroke-width="1.5" stroke-dasharray="6 4"/>
+              </g>
+              <circle cx="80" cy="72" r="18" fill="#5B32B4" stroke="#B592FF" stroke-width="1.5"/>
+              <text x="80" y="75" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700">SOP</text>
+
+              <!-- Advisory Pillars -->
+              <rect x="132" y="42" width="188" height="24" rx="4" fill="#0D0D12" stroke="#8F64E8"/>
+              <text x="226" y="57" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700">Pre-Opening &amp; Resort / Food Advisory</text>
+
+              <rect x="132" y="74" width="188" height="24" rx="4" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="226" y="89" text-anchor="middle" fill="#C4B5FD" font-size="8" font-weight="700">Operational Audits, Contracts &amp; Restructuring</text>
+
+              <text x="170" y="122" text-anchor="middle" fill="#CBD5E1" font-size="8.5">Structured SOP governance &amp; measurable service quality</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-obsidian/90 border border-gold/30 p-6">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold mb-4">Our Services Include:</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200 font-medium">
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Pre-Opening Planning &amp; Consultancy</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Hotel &amp; Resort Operations Advisory</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Restaurant &amp; Food Service Development</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Standard Operating Procedure Development</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Operational Audits &amp; Performance Reviews</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Service Quality Improvement</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Vendor &amp; Contract Management</span></li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Operational Restructuring &amp; Process Improvement</span></li>
+          </ul>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- Animated Cross-Functional Service Flow (SVG) -->
-  <section class="py-22 bg-abyss blueprint-grid border-t border-gold/15">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-        <div>
-          <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-2">Animated Service Architecture</p>
-          <h2 class="text-3xl md:text-4xl font-serif text-white font-bold">How F&amp;B, Sourcing, Sales, Marketing &amp; IT Connect</h2>
-        </div>
-        <p class="text-slate-300 max-w-md text-sm sm:text-base leading-relaxed">
-          Animated pathways show how customer demand, sales &amp; marketing, vetted supply, and IT automation work as one unified system.
+  <!-- OUR APPROACH + CTA (Crisp White + Transparent Purple Tree Rings) -->
+  <section class="py-20 bg-white text-abyss blueprint-grid-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-14">
+
+      <div class="space-y-4">
+        <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">Our Approach</span>
+        <h2 class="text-3xl sm:text-4xl font-serif text-abyss font-bold">Every Engagement Follows a Structured Process</h2>
+        <p class="text-sm sm:text-base text-slate-700 max-w-3xl leading-relaxed">
+          From initial discovery to continuous tuning, our four-stage methodology keeps stakeholders aligned and operational outcomes measurable.
         </p>
-      </div>
 
-      <div class="glass-panel p-6 sm:p-8 overflow-x-auto">
-        <svg viewBox="0 0 1120 220" class="w-full min-w-[780px] h-auto">
-          <defs>
-            <linearGradient id="svcFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#D4AF37"/>
-              <stop offset="100%" stop-color="#F8E5A6"/>
-            </linearGradient>
-          </defs>
+        <!-- Approach Photo + Animated 4-Stage Pipeline SVG -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-4 section-media-frame rounded-lg overflow-hidden border border-gold/35 shadow-sm">
+            <img
+              src="./images/approach-review.jpg"
+              alt="Executive chef and operations advisors reviewing kitchen blueprint and checklist"
+              class="w-full h-44 object-cover"
+            />
+          </div>
 
-          <line x1="185" y1="82" x2="295" y2="82" stroke="url(#svcFlowGrad)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
-          <polygon points="295,77 307,82 295,87" fill="#F8E5A6"/>
+          <div class="lg:col-span-8 p-4 bg-abyss rounded-lg border border-gold/40">
+            <svg viewBox="0 0 840 108" class="w-full h-auto">
+              <line x1="105" y1="54" x2="735" y2="54" stroke="#8F64E8" stroke-width="2.5" stroke-dasharray="7 5" class="animate-dash-flow"/>
+              <circle cx="105" cy="54" r="22" fill="#5B32B4" stroke="#B592FF" stroke-width="2"/>
+              <text x="105" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">01 ASSESS</text>
 
-          <line x1="465" y1="82" x2="575" y2="82" stroke="url(#svcFlowGrad)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
-          <polygon points="575,77 587,82 575,87" fill="#F8E5A6"/>
+              <circle cx="315" cy="54" r="22" fill="#0D0D12" stroke="#8F64E8" stroke-width="2"/>
+              <text x="315" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">02 PLAN</text>
 
-          <line x1="745" y1="82" x2="855" y2="82" stroke="url(#svcFlowGrad)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
-          <polygon points="855,77 867,82 855,87" fill="#F8E5A6"/>
+              <circle cx="525" cy="54" r="22" fill="#0D0D12" stroke="#8F64E8" stroke-width="2"/>
+              <text x="525" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">03 IMPLEMENT</text>
 
-          <!-- Block 1 -->
-          <rect x="20" y="24" width="165" height="116" rx="6" fill="#0B101D" stroke="#D4AF37" stroke-width="1.5"/>
-          <text x="102" y="52" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="11.5" font-weight="700">SALES &amp; MKTG</text>
-          <text x="102" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Customer Demand</text>
-          <text x="102" y="98" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Leads &bull; Menus &bull; Loyalty</text>
-          <text x="102" y="120" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600">CLEAR PROMISE</text>
-
-          <!-- Block 2 -->
-          <rect x="307" y="24" width="158" height="116" rx="6" fill="#0B101D" stroke="#D4AF37" stroke-width="1.5"/>
-          <text x="386" y="52" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="11.5" font-weight="700">SOURCING</text>
-          <text x="386" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Vetted Supply</text>
-          <text x="386" y="98" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Audits &bull; Cold-Chain FIFO</text>
-          <text x="386" y="120" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600">STOCK CONTINUITY</text>
-
-          <!-- Block 3 -->
-          <rect x="587" y="24" width="158" height="116" rx="6" fill="#0B101D" stroke="#D4AF37" stroke-width="1.5"/>
-          <text x="666" y="52" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="11.5" font-weight="700">F&amp;B DELIVERY</text>
-          <text x="666" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Service &amp; Meals</text>
-          <text x="666" y="98" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Guests &bull; Diets &bull; Shifts</text>
-          <text x="666" y="120" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600">ON-TIME CARE</text>
-
-          <!-- Block 4 -->
-          <rect x="867" y="24" width="233" height="116" rx="6" fill="#0B101D" stroke="#F8E5A6" stroke-width="1.8"/>
-          <text x="983" y="52" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="11.5" font-weight="700">IT &amp; AUTOMATION</text>
-          <text x="983" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Telemetry &amp; Support</text>
-          <text x="983" y="98" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Alerts &bull; SFTP Sync &bull; Networks</text>
-          <text x="983" y="120" text-anchor="middle" fill="#F8E5A6" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600">FAST SLA &amp; INSIGHTS</text>
-
-          <rect x="20" y="160" width="1080" height="38" rx="4" fill="#060911" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1"/>
-          <text x="560" y="184" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" letter-spacing="1.1">
-            UNIFIED CUSTOMER OUTCOME: SEAMLESS SERVICE &bull; GROWING ACCOUNTS &bull; AUTOMATED VISIBILITY &bull; RESPONSIVE SUPPORT
-          </text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- Executive Graphical CTA Section with Dual Rotating Rings -->
-  <section class="relative py-24 bg-obsidian blueprint-grid border-t border-gold/20 overflow-hidden">
-    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none animate-pulse-orb"></div>
-    <svg viewBox="0 0 200 200" class="absolute left-8 bottom-4 w-56 h-56 text-gold/25 animate-slow-spin pointer-events-none">
-      <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 6"/>
-      <polygon points="100,12 188,100 100,188 12,100" fill="none" stroke="currentColor" stroke-width="0.9"/>
-      <circle cx="100" cy="100" r="45" fill="none" stroke="currentColor" stroke-width="0.9"/>
-    </svg>
-    <svg viewBox="0 0 200 200" class="hidden sm:block absolute right-12 bottom-6 w-44 h-44 text-goldbright/20 animate-reverse-spin pointer-events-none">
-      <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 6"/>
-      <rect x="44" y="44" width="112" height="112" fill="none" stroke="currentColor" stroke-width="0.9"/>
-    </svg>
-
-    <div class="relative max-w-5xl mx-auto px-6 text-center">
-      <div class="inline-flex items-center gap-2.5 px-4 py-2 border border-gold/40 bg-obsidian/85 mb-5">
-        <span class="w-2 h-2 rotate-45 bg-goldbright animate-ping"></span>
-        <span class="text-xs uppercase tracking-[0.24em] text-goldbright font-bold">Customer-First Service Scope</span>
-      </div>
-      <h2 class="text-4xl sm:text-5xl font-serif text-white leading-tight mb-6 font-bold">
-        Need F&amp;B, Sourcing, Sales, Marketing or <span class="text-gold-gradient italic">IT Automation?</span>
-      </h2>
-      <p class="text-slate-200 max-w-2xl mx-auto text-lg md:text-xl font-normal leading-relaxed mb-10">
-        Engage PRG Hospitality for a tailored service plan built around your customers&rsquo; daily experience and your team&rsquo;s operational goals.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="contact.html" class="px-9 py-4 btn-gold-gradient text-abyss text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold transition-all">
-          Start a Service Consultation
-        </a>
-        <a href="sectors.html" class="px-9 py-4 border border-gold/45 bg-obsidian/80 text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
-          Explore Sectors
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-abyss text-slate-300 border-t border-gold/15">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid grid-cols-1 md:grid-cols-12 gap-12">
-      <div class="md:col-span-4 space-y-5">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 border border-gold flex items-center justify-center font-display text-goldbright font-bold text-base">PRG</div>
-          <div>
-            <span class="block font-display text-white text-lg tracking-[0.16em]">PRG HOSPITALITY</span>
-            <span class="block text-xs uppercase tracking-[0.22em] text-gold font-semibold">F&amp;B &bull; Sourcing &bull; Sales &amp; IT</span>
+              <g style="transform-origin: 735px 54px;" class="animate-glow-pulse">
+                <circle cx="735" cy="54" r="24" fill="#5B32B4" stroke="#FFFFFF" stroke-width="2"/>
+              </g>
+              <text x="735" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">04 OPTIMISE</text>
+            </svg>
           </div>
         </div>
-        <p class="text-sm sm:text-base leading-relaxed text-slate-300">
-          Customer-oriented F&amp;B operations, sourcing, sales, marketing, and IT automation for hospitality, healthcare, IT data centers, and corporate offices.
-        </p>
-        <div class="flex flex-wrap items-center gap-2.5 pt-2">
-          <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">F&amp;B &amp; Sourcing</span>
-          <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">Sales &amp; Mktg</span>
-          <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">IT Automation</span>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
+          <div class="light-panel service-card p-6 space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-gold">01. Assess</span>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Understand business requirements, infrastructure, existing workflows, and operational challenges.
+            </p>
+          </div>
+          <div class="light-panel service-card p-6 space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-gold">02. Plan</span>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Develop customised strategies, operating procedures, sourcing frameworks, and technology solutions.
+            </p>
+          </div>
+          <div class="light-panel service-card p-6 space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-gold">03. Implement</span>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Coordinate deployment, partner onboarding, system integration, and operational transition.
+            </p>
+          </div>
+          <div class="light-panel service-card p-6 space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-gold">04. Optimise</span>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Monitor performance, analyse results, and continuously improve operational efficiency.
+            </p>
+          </div>
         </div>
       </div>
 
-      <div class="md:col-span-2">
-        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">Pages</h4>
-        <ul class="space-y-3 text-sm sm:text-base">
-          <li><a href="index.html" class="hover:text-goldbright transition-colors">Home</a></li>
-          <li><a href="about.html" class="hover:text-goldbright transition-colors">About Us</a></li>
-          <li><a href="services.html" class="hover:text-goldbright transition-colors">Services</a></li>
-          <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></li>
-          <li><a href="approach.html" class="hover:text-goldbright transition-colors">Approach</a></li>
-          <li><a href="contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></li>
-        </ul>
+      <!-- Let's Build Better Operations Together CTA Banner -->
+      <div class="bg-abyss text-white p-8 sm:p-10 border border-gold/50 service-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">Advisory &amp; Deployment</span>
+          <h2 class="text-2xl sm:text-4xl font-serif text-white font-bold">
+            Let&rsquo;s Build Better Operations Together
+          </h2>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Whether you are establishing a new facility, improving existing operations, or implementing technology-driven management systems, PRG Hospitality is ready to support your requirements. Contact our advisory team to discuss your project.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end justify-start">
+          <a href="contact.html" class="w-full sm:w-auto lg:w-full text-center px-6 py-3.5 btn-gold-gradient text-xs uppercase tracking-[0.18em] font-extrabold transition-all">
+            Contact Advisory Team &rarr;
+          </a>
+          <a href="approach.html" class="w-full sm:w-auto lg:w-full text-center px-6 py-3 border border-gold/60 bg-obsidian text-white hover:border-goldbright text-xs uppercase tracking-[0.18em] font-bold transition-all">
+            Explore Our Approach
+          </a>
+        </div>
       </div>
 
-      <div class="md:col-span-3">
-        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">Service Pillars</h4>
-        <ul class="space-y-3 text-sm sm:text-base">
-          <li><a href="services.html#fb-ops" class="hover:text-goldbright transition-colors">F&amp;B, Dietary Trays &amp; Shift Kits</a></li>
-          <li><a href="services.html#sourcing" class="hover:text-goldbright transition-colors">Sourcing, Vendor Audits &amp; FIFO</a></li>
-          <li><a href="services.html#sales" class="hover:text-goldbright transition-colors">Customer &amp; B2B Sales Growth</a></li>
-          <li><a href="services.html#marketing" class="hover:text-goldbright transition-colors">Brand, Menu &amp; Loyalty Marketing</a></li>
-          <li><a href="services.html#it-systems" class="hover:text-goldbright transition-colors">IT Automation, Telemetry &amp; Ops</a></li>
-        </ul>
-      </div>
-
-      <div class="md:col-span-3">
-        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">Advisory Desk</h4>
-        <ul class="space-y-3 text-sm sm:text-base">
-          <li class="flex items-start gap-2.5">
-            <span class="text-goldbright">&#9670;</span>
-            <span>Guwahati, Assam &amp; Multi-Site Operations Desk, India</span>
-          </li>
-          <li class="flex items-center gap-2.5">
-            <span class="text-goldbright">&#9670;</span>
-            <a href="mailto:advisory@prghospitality.com" class="hover:text-goldbright transition-colors">advisory@prghospitality.com</a>
-          </li>
-          <li class="flex items-center gap-2.5">
-            <span class="text-goldbright">&#9670;</span>
-            <span>Mon &ndash; Sat &bull; 09:30 &ndash; 18:30 IST</span>
-          </li>
-        </ul>
-      </div>
     </div>
+  </section>
 
-    <div class="border-t border-white/10 py-6 px-6 lg:px-10 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-slate-400">
-      <p>&copy; 2026 PRG Hospitality Advisory. All Rights Reserved.</p>
-      <p class="mt-2 sm:mt-0 text-goldbright font-medium">Customer Focus &bull; Sales &amp; Marketing &bull; F&amp;B &amp; IT</p>
+  <!-- Full Multi-Column Footer Matching About & Home -->
+  <footer class="bg-abyss text-slate-300 border-t border-gold/30">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-gold/20">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <a href="index.html" class="inline-flex items-center gap-3.5">
+            <div class="w-11 h-11 bg-gold border border-goldbright/75 flex items-center justify-center">
+              <span class="font-display text-sm font-bold tracking-widest text-white">PRG</span>
+            </div>
+            <div>
+              <span class="block font-display text-white text-lg tracking-[0.16em] leading-none">PRG HOSPITALITY</span>
+              <span class="block text-[11px] uppercase tracking-[0.22em] text-goldbright mt-1.5 font-semibold">F&amp;B &bull; Sourcing &bull; IT Automation</span>
+            </div>
+          </a>
+          <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
+            Food and beverage operations, ingredient sourcing, and IT automation for hospitality, healthcare, IT data centers, and corporate offices.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 text-[11px] uppercase tracking-[0.14em] font-bold bg-obsidian border border-gold/40 text-white">F&amp;B Ops</span>
+            <span class="px-3 py-1 text-[11px] uppercase tracking-[0.14em] font-bold bg-obsidian border border-gold/40 text-white">Sourcing</span>
+            <span class="px-3 py-1 text-[11px] uppercase tracking-[0.14em] font-bold bg-obsidian border border-gold/40 text-white">IT Automation</span>
+          </div>
+        </div>
+
+        <!-- Pages Column -->
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-white font-bold">Pages</h3>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li><a href="index.html" class="hover:text-goldbright transition-colors">Home</a></li>
+            <li><a href="about.html" class="hover:text-goldbright transition-colors">About Us</a></li>
+            <li><a href="services.html" class="hover:text-goldbright transition-colors">Services</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></li>
+            <li><a href="approach.html" class="hover:text-goldbright transition-colors">Approach</a></li>
+            <li><a href="contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Capabilities Column -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-white font-bold">Capabilities</h3>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li><a href="approach.html" class="hover:text-goldbright transition-colors">Cafeteria Rollout &amp; Suite</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Hospitality F&amp;B &amp; Sourcing</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Healthcare Dietary &amp; Sourcing</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">IT &amp; Data Center F&amp;B</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Corporate Office F&amp;B</a></li>
+            <li><a href="services.html" class="hover:text-goldbright transition-colors">IT Automation &amp; Telemetry</a></li>
+          </ul>
+        </div>
+
+        <!-- Advisory Desk Column -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-white font-bold">Advisory Desk</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="text-goldbright mt-1">&diams;</span>
+              <span>Guwahati, Assam &amp; Multi-Site Operations Desk, India</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-goldbright">&diams;</span>
+              <a href="mailto:admin@prghospitality.com" class="hover:text-goldbright transition-colors">admin@prghospitality.com</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-goldbright">&diams;</span>
+              <span>Mon &ndash; Sat &bull; 09:30 &ndash; 18:30 IST</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm text-slate-400">
+        <p>&copy; 2026 PRG Hospitality Advisory. All Rights Reserved.</p>
+        <p class="text-goldbright font-medium">F&amp;B Precision &bull; Verified Sourcing &bull; IT Automation</p>
+      </div>
     </div>
   </footer>
 
   <script>
     const btn = document.getElementById('menu-btn');
     const menu = document.getElementById('mobile-menu');
-    if (btn && menu) {
-      btn.addEventListener('click', () => menu.classList.toggle('hidden'));
-    }
+    if (btn && menu) btn.addEventListener('click', () => menu.classList.toggle('hidden'));
 
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const serviceCards = document.querySelectorAll('.service-card');
-
-    filterButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const selectedFilter = button.getAttribute('data-filter');
-
-        filterButtons.forEach((b) => {
-          b.classList.remove('bg-gold', 'text-abyss', 'border-gold');
-          b.classList.add('bg-abyss/80', 'text-slate-200', 'border-gold/40');
-        });
-        button.classList.remove('bg-abyss/80', 'text-slate-200', 'border-gold/40');
-        button.classList.add('bg-gold', 'text-abyss', 'border-gold');
-
-        serviceCards.forEach((card) => {
-          const category = card.getAttribute('data-category');
-          const matches = selectedFilter === 'all' || category === selectedFilter;
-          card.classList.toggle('hidden', !matches);
-        });
-      });
-    });
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      if (!progressBar) return;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = `${h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0}%`;
+    }, { passive: true });
   </script>
 </body>
 </html>
