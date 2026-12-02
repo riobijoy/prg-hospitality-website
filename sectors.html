@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sectors | PRG Hospitality — Hospitality, Healthcare, IT Data Centers &amp; Corporate Facilities</title>
+  <title>Sectors | PRG Hospitality — F&amp;B, Sourcing &amp; IT Automation</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050507'/%3E%3Cpolygon points='32,5 59,32 32,59 5,32' fill='none' stroke='%235B32B4' stroke-width='2.8'/%3E%3Crect x='16' y='16' width='32' height='32' fill='none' stroke='%239B72F2' stroke-width='1.5'/%3E%3Ctext x='32' y='37' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia, serif' font-size='15' font-weight='700' letter-spacing='1.5'%3EPRG%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            abyss: '#060911',
-            obsidian: '#0B101D',
-            slatecard: '#111827',
-            gold: '#D4AF37',
-            goldbright: '#F3D98B',
-            golddim: '#8C6D1F',
-            ivory: '#F8F6F0',
+            abyss: '#050507',
+            obsidian: '#0D0D12',
+            slatecard: '#14141C',
+            gold: '#5B32B4',
+            goldbright: '#8F64E8',
+            golddim: '#3F1F87',
+            ivory: '#FFFFFF',
           },
           fontFamily: {
             display: ['"Cinzel"', 'Georgia', 'serif'],
@@ -31,851 +33,622 @@
     }
   </script>
   <style>
-    html {
-      font-size: 17.5px;
-      scroll-behavior: smooth;
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
     }
-    @media (min-width: 1280px) {
-      html {
-        font-size: 18.5px;
-      }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.52; transform: scale(1); }
+      50% { opacity: 0.92; transform: scale(1.05); }
     }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #060911;
-      color: #F1F5F9;
-      font-size: 1.05rem;
-      line-height: 1.72;
-      overflow-x: hidden;
-    }
-    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
-    .font-display { font-family: 'Cinzel', Georgia, serif; }
-
-    /* Architectural Blueprint Grid Overlay */
-    .blueprint-grid {
-      background-size: 48px 48px;
-      background-image:
-        linear-gradient(to right, rgba(212, 175, 55, 0.075) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.075) 1px, transparent 1px);
-    }
-
-    /* Gold Shimmer Text & Borders */
-    .text-gold-gradient {
-      background: linear-gradient(135deg, #F8E5A6 0%, #D4AF37 50%, #A67C1E 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .btn-gold-gradient {
-      background: linear-gradient(135deg, #E5C158 0%, #C59B27 100%);
-      box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.55);
-    }
-    .btn-gold-gradient:hover {
-      background: linear-gradient(135deg, #F3D98B 0%, #D4AF37 100%);
-      box-shadow: 0 14px 36px -8px rgba(212, 175, 55, 0.75);
-    }
-
-    /* Glassmorphism Cards */
-    .glass-panel {
-      background: linear-gradient(145deg, rgba(17, 24, 39, 0.86), rgba(11, 16, 29, 0.96));
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .glass-panel:hover {
-      border-color: rgba(243, 217, 139, 0.65);
-      transform: translateY(-6px);
-      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.75), 0 0 28px rgba(212, 175, 55, 0.14);
-    }
-
-    /* Moving & Kinetic Graphics Animations */
-    @keyframes slowSpin {
+    @keyframes orbitSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    @keyframes reverseSpin {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
+    .animate-float-slow {
+      animation: floatSlow 5.4s ease-in-out infinite;
     }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+    .animate-glow-pulse {
+      animation: glowPulse 4.2s ease-in-out infinite;
     }
-    @keyframes pulseOrb {
-      0%, 100% { transform: scale(1); opacity: 0.35; }
-      50% { transform: scale(1.18); opacity: 0.75; }
+    .animate-orbit {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: orbitSpin 18s linear infinite;
     }
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -48; }
+    .sector-card {
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
+    .sector-card:hover {
+      transform: translateY(-4px);
+      border-color: #8F64E8;
+      box-shadow: 0 18px 34px -14px rgba(91, 50, 180, 0.42);
     }
-    @keyframes scanBeam {
-      0%, 100% { transform: translateY(0px); opacity: 0.3; }
-      50% { transform: translateY(150px); opacity: 0.9; }
+    .sector-media-frame {
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid rgba(143, 100, 232, 0.35);
+      background: #0D0D12;
+      aspect-ratio: 16 / 9;
     }
-
-    .animate-slow-spin { animation: slowSpin 42s linear infinite; }
-    .animate-reverse-spin { animation: reverseSpin 32s linear infinite; }
-    .animate-float { animation: floatSlow 6.5s ease-in-out infinite; }
-    .animate-pulse-orb { animation: pulseOrb 5s ease-in-out infinite; }
-    .animate-dash-flow { animation: dashFlow 2.6s linear infinite; }
-    .animate-marquee {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 28s linear infinite;
+    .sector-media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s ease;
     }
-    .animate-marquee:hover { animation-play-state: paused; }
-    .animate-scan-beam { animation: scanBeam 5.5s ease-in-out infinite; }
+    .sector-card:hover .sector-media-frame img,
+    .glass-panel:hover .sector-media-frame img {
+      transform: scale(1.03);
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-gold selection:text-abyss">
+<body class="antialiased selection:bg-gold selection:text-white">
 
-  <!-- Top Graphical Navigation with Sectors Dropdown -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-abyss/90 backdrop-blur-xl border-b border-gold/20">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-22 py-3 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3.5 group">
+  <!-- Universal Fixed Top Navigation -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 bg-abyss/95 backdrop-blur-xl border-b border-gold/35">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-22 py-3 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
         <div class="relative w-12 h-12 flex items-center justify-center">
-          <svg viewBox="0 0 48 48" class="w-12 h-12 text-gold animate-slow-spin">
-            <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <svg viewBox="0 0 48 48" class="w-12 h-12 text-goldbright animate-slow-spin">
+            <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.5"/>
           </svg>
-          <svg viewBox="0 0 48 48" class="w-12 h-12 text-goldbright/60 absolute inset-0">
-            <rect x="10" y="10" width="28" height="28" fill="none" stroke="currentColor" stroke-width="0.9"/>
-          </svg>
-          <span class="relative font-display text-xs font-bold tracking-widest text-goldbright">PRG</span>
+          <span class="relative font-display text-xs font-bold tracking-widest text-white">PRG</span>
         </div>
         <div>
           <span class="block font-display text-white text-lg sm:text-xl tracking-[0.16em] leading-none">PRG HOSPITALITY</span>
-          <span class="block text-[11px] uppercase tracking-[0.26em] text-gold mt-1.5 font-semibold">Hotels &bull; Healthcare &bull; Data Centers &bull; IT</span>
+          <span class="block text-[11px] uppercase tracking-[0.26em] text-goldbright mt-1.5 font-semibold">F&amp;B &bull; Sourcing &bull; IT Automation</span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-7">
-        <a href="index.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Home</a>
-        <a href="about.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">About</a>
-        <a href="services.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Services</a>
-
-        <!-- Desktop Sectors Dropdown -->
-        <div class="relative group" id="nav-sectors-dropdown">
-          <div class="flex items-center gap-1">
-            <a href="sectors.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold text-goldbright after:w-full">Sectors</a>
-            <button type="button" id="nav-sectors-toggle" aria-expanded="false" aria-controls="nav-sectors-menu" aria-label="Toggle Sectors Menu" class="p-1 text-goldbright hover:text-white transition-colors">
-              <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-          </div>
-          <div id="nav-sectors-menu" class="hidden group-hover:block absolute left-0 top-full pt-3 w-72 z-50">
-            <div class="glass-panel p-2.5 shadow-2xl border border-gold/40 space-y-1">
-              <a href="#hospitality-resorts" class="block px-3.5 py-2.5 text-xs text-slate-200 hover:bg-abyss hover:text-goldbright transition-colors">
-                <span class="block font-bold uppercase tracking-wider">01. Hospitality &amp; Resorts</span>
-                <span class="block text-[11px] text-slate-400">Hotels, banquets, F&amp;B &amp; guest sales</span>
-              </a>
-              <a href="#healthcare-hospitals" class="block px-3.5 py-2.5 text-xs text-slate-200 hover:bg-abyss hover:text-goldbright transition-colors">
-                <span class="block font-bold uppercase tracking-wider">02. Healthcare &amp; Hospitals</span>
-                <span class="block text-[11px] text-slate-400">Clinical diets, visitor dining &amp; hygiene</span>
-              </a>
-              <a href="#it-datacenter" class="block px-3.5 py-2.5 text-xs text-slate-200 hover:bg-abyss hover:text-goldbright transition-colors">
-                <span class="block font-bold uppercase tracking-wider">03. IT, Data Centers &amp; Telemetry</span>
-                <span class="block text-[11px] text-slate-400">24/7 NOC/shift meals, SFTP sync &amp; uptime</span>
-              </a>
-              <a href="#corporate-campuses" class="block px-3.5 py-2.5 text-xs text-slate-200 hover:bg-abyss hover:text-goldbright transition-colors">
-                <span class="block font-bold uppercase tracking-wider">04. Corporate Offices &amp; Campuses</span>
-                <span class="block text-[11px] text-slate-400">Cafeterias, townhalls, marketing &amp; IT</span>
-              </a>
-              <a href="#field-infrastructure" class="block px-3.5 py-2.5 text-xs text-slate-200 hover:bg-abyss hover:text-goldbright transition-colors">
-                <span class="block font-bold uppercase tracking-wider">05. Field &amp; Multi-Site Operations</span>
-                <span class="block text-[11px] text-slate-400">Remote crew logistics, stock &amp; telemetry</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <a href="approach.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-gold after:transition-all after:duration-300 text-slate-200 hover:text-goldbright after:w-0 hover:after:w-full">Approach</a>
-        <a href="contact.html" class="ml-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] transition-all duration-300 border border-gold/80 text-goldbright hover:bg-gold hover:text-abyss font-bold">Contact Us</a>
+      <nav id="desktop-nav" aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+        <a href="index.html" data-page="index.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Home</a>
+        <a href="about.html" data-page="about.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">About</a>
+        <a href="services.html" data-page="services.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Services</a>
+        <a href="sectors.html" data-page="sectors.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-white after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:w-full">Sectors</a>
+        <a href="approach.html" data-page="approach.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Approach</a>
+        <a href="contact.html" data-page="contact.html" class="ml-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] bg-gold border border-goldbright/80 text-white hover:bg-white hover:text-abyss font-bold transition-all">Contact Us</a>
       </nav>
 
-      <button id="menu-btn" aria-label="Menu" class="lg:hidden text-gold p-2.5 border border-gold/35">
+      <div class="hidden sm:flex lg:hidden xl:flex items-center gap-2 shrink-0" aria-label="Header Social Links">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-8 h-8 flex items-center justify-center rounded bg-obsidian border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 flex items-center justify-center rounded bg-obsidian border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"/></svg>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="w-8 h-8 flex items-center justify-center rounded bg-obsidian border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+
+      <button id="menu-btn" aria-label="Menu" aria-expanded="false" class="lg:hidden text-white p-2.5 border border-gold/55 bg-obsidian">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-t border-gold/20 px-6 py-5 space-y-1.5">
-      <a href="index.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Home</a>
-      <a href="about.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">About</a>
-      <a href="services.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Services</a>
-      <a href="sectors.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-goldbright font-bold pl-3 border-l-2 border-gold">Sectors</a>
-      <div class="pl-5 space-y-1 border-l border-gold/25 ml-2">
-        <a href="#hospitality-resorts" class="block py-1.5 text-xs text-slate-300 hover:text-goldbright">01. Hospitality &amp; Resorts</a>
-        <a href="#healthcare-hospitals" class="block py-1.5 text-xs text-slate-300 hover:text-goldbright">02. Healthcare &amp; Hospitals</a>
-        <a href="#it-datacenter" class="block py-1.5 text-xs text-slate-300 hover:text-goldbright">03. IT, Data Centers &amp; Telemetry</a>
-        <a href="#corporate-campuses" class="block py-1.5 text-xs text-slate-300 hover:text-goldbright">04. Corporate Offices &amp; Campuses</a>
-        <a href="#field-infrastructure" class="block py-1.5 text-xs text-slate-300 hover:text-goldbright">05. Field &amp; Multi-Site Operations</a>
+    <div class="w-full h-[2.5px] bg-obsidian overflow-hidden">
+      <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-gold via-goldbright to-white transition-[width] duration-75 ease-out"></div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-t border-gold/30 px-6 py-5 space-y-1.5">
+      <a href="index.html" data-page="index.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Home</a>
+      <a href="about.html" data-page="about.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">About</a>
+      <a href="services.html" data-page="services.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Services</a>
+      <a href="sectors.html" data-page="sectors.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-white font-bold pl-3 border-l-2 border-goldbright">Sectors</a>
+      <a href="approach.html" data-page="approach.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Approach</a>
+      <a href="contact.html" data-page="contact.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Contact Us</a>
+      <div class="pt-3 mt-2 border-t border-gold/25 flex items-center gap-3">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 flex items-center justify-center rounded bg-abyss border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 flex items-center justify-center rounded bg-abyss border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"/></svg>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="w-9 h-9 flex items-center justify-center rounded bg-abyss border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 flex items-center justify-center rounded bg-abyss border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
+        </a>
       </div>
-      <a href="approach.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Approach</a>
-      <a href="contact.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-gold">Contact Us</a>
     </div>
   </header>
 
-  <!-- Hero with Interactive Sector Selector Dropdown & Live Briefing Card -->
-  <section class="relative pt-36 pb-20 bg-abyss blueprint-grid border-b border-gold/20 overflow-hidden">
-    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=85" alt="Sectors Served by PRG Hospitality" class="absolute inset-0 w-full h-full object-cover opacity-20" />
-    <div class="absolute inset-0 bg-gradient-to-b from-abyss/80 via-abyss/92 to-abyss"></div>
-    <div class="absolute top-24 right-16 w-80 h-80 rounded-full bg-gold/15 blur-3xl pointer-events-none animate-pulse-orb"></div>
+  <main>
+    <!-- HERO: SECTORS WE SERVE -->
+    <section class="relative pt-40 pb-20 bg-abyss blueprint-grid border-b border-gold/30 overflow-hidden">
+      <div class="absolute top-28 right-10 w-80 h-80 rounded-full bg-gold/25 blur-3xl pointer-events-none animate-glow-pulse"></div>
 
-    <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-3 px-4 py-2 border border-gold/45 bg-obsidian/85 backdrop-blur-md mb-6">
-            <span class="w-2.5 h-2.5 rotate-45 bg-goldbright animate-ping"></span>
-            <span class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold">03 / Industry &amp; Operational Sectors</span>
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-goldbright/50 bg-obsidian">
+            <span class="w-2 h-2 rotate-45 bg-goldbright animate-ping"></span>
+            <span class="text-xs uppercase tracking-[0.2em] text-white font-bold">Sectors We Serve</span>
           </div>
-
-          <h1 class="text-4xl sm:text-6xl font-serif text-white leading-[1.1] mb-6 font-bold">
-            Tailored Solutions Across <span class="text-gold-gradient italic">Five High-Stakes Sectors.</span>
+          <h1 class="text-4xl sm:text-5xl font-serif text-white font-bold leading-tight">
+            Tailored Operational Discipline Across <span class="text-gold-gradient italic">Demanding Sectors.</span>
           </h1>
-
-          <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-6">
-            Select a sector from the dropdown below to jump straight to its operational challenges, F&amp;B and sourcing playbooks, sales &amp; marketing support, and IT automation stack.
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
+            Every operating environment carries distinct compliance rules, shift schedules, safety standards, and uptime expectations. PRG Hospitality adapts Food &amp; Beverage Operations, Strategic Sourcing, and IT Automation to fit each sector&rsquo;s real-world demands.
+          </p>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            From guest-facing hotels and clinical campuses to 24/7 data centres and high-throughput corporate cafeterias, we bring structured workflows, verified supply chains, and automated visibility under one accountable framework.
           </p>
 
-          <!-- Prominent Interactive Sector Dropdown -->
-          <div class="glass-panel p-5 sm:p-6 mb-7 max-w-2xl">
-            <label for="sector-select-dropdown" class="block text-xs uppercase tracking-[0.2em] text-goldbright font-bold mb-2.5">
-              Choose Target Sector (Dropdown)
-            </label>
-            <div class="flex flex-col sm:flex-row gap-3">
-              <div class="relative flex-1">
-                <select id="sector-select-dropdown" aria-label="Select a sector to view or jump to" class="w-full appearance-none bg-abyss border border-gold/50 text-white text-sm sm:text-base font-semibold px-4 py-3.5 pr-11 focus:outline-none focus:border-goldbright transition-colors cursor-pointer">
-                  <option value="all">All Sectors — Full Overview (5 Industries)</option>
-                  <option value="hospitality-resorts">01. Hospitality, Hotels &amp; Banquets</option>
-                  <option value="healthcare-hospitals">02. Healthcare, Hospitals &amp; Care Centers</option>
-                  <option value="it-datacenter">03. IT, Data Centers &amp; 24/7 Telemetry Sites</option>
-                  <option value="corporate-campuses">04. Corporate Offices, Tech Parks &amp; Campuses</option>
-                  <option value="field-infrastructure">05. Field &amp; Multi-Site Infrastructure Crews</option>
-                </select>
-                <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-goldbright">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                  </svg>
-                </span>
+          <!-- Sector Jump Pills -->
+          <div class="flex flex-wrap gap-2 pt-2">
+            <a href="#sec-hospitality" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">01 Hospitality &amp; Resorts</a>
+            <a href="#sec-healthcare" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">02 Healthcare</a>
+            <a href="#sec-it-datacenter" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">03 IT &amp; Data Centres</a>
+            <a href="#sec-corporate" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">04 Corporate Offices</a>
+            <a href="#sec-institutional" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-bold bg-obsidian border border-gold/50 text-white hover:border-goldbright hover:bg-gold/30 transition-all">05 Institutional &amp; Multi-Site</a>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual: Matrix & Live Sector Coverage Diagram -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-panel p-4 animate-float-slow">
+            <svg viewBox="0 0 420 230" class="w-full h-auto">
+              <rect x="8" y="8" width="404" height="214" rx="7" fill="#050507" stroke="#5B32B4" stroke-width="1.4"/>
+              <text x="210" y="29" text-anchor="middle" fill="#C4B5FD" font-family="Cinzel, serif" font-size="10.5" font-weight="700" letter-spacing="1.5">MULTI-SECTOR DEPLOYMENT MATRIX</text>
+
+              <g class="animate-orbit">
+                <circle cx="210" cy="128" r="54" fill="none" stroke="#8F64E8" stroke-width="1.4" stroke-dasharray="6 5"/>
+              </g>
+
+              <line x1="126" y1="74" x2="180" y2="108" stroke="#8F64E8" stroke-width="1.6" stroke-dasharray="5 4" class="animate-dash-flow"/>
+              <line x1="294" y1="74" x2="240" y2="108" stroke="#8F64E8" stroke-width="1.6" stroke-dasharray="5 4" class="animate-dash-flow"/>
+              <line x1="126" y1="180" x2="180" y2="146" stroke="#8F64E8" stroke-width="1.6" stroke-dasharray="5 4" class="animate-dash-flow"/>
+              <line x1="294" y1="180" x2="240" y2="146" stroke="#8F64E8" stroke-width="1.6" stroke-dasharray="5 4" class="animate-dash-flow"/>
+
+              <g style="transform-origin: 210px 128px;" class="animate-glow-pulse">
+                <rect x="178" y="102" width="64" height="52" rx="7" fill="#5B32B4" stroke="#B592FF" stroke-width="1.8"/>
+              </g>
+              <text x="210" y="125" text-anchor="middle" fill="#FFFFFF" font-family="Cinzel, serif" font-size="11" font-weight="700">PRG</text>
+              <text x="210" y="140" text-anchor="middle" fill="#EDE9FE" font-size="7.5" font-weight="700">SECTORS</text>
+
+              <rect x="18" y="48" width="108" height="40" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="72" y="65" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">Hospitality</text>
+              <text x="72" y="78" text-anchor="middle" fill="#C4B5FD" font-size="7.5">Hotels &bull; Resorts &bull; Dining</text>
+
+              <rect x="294" y="48" width="108" height="40" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="348" y="65" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">Healthcare</text>
+              <text x="348" y="78" text-anchor="middle" fill="#C4B5FD" font-size="7.5">Dietary &bull; Cold Chain</text>
+
+              <rect x="18" y="164" width="108" height="40" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="72" y="181" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">IT &amp; Data Centres</text>
+              <text x="72" y="194" text-anchor="middle" fill="#C4B5FD" font-size="7.5">24/7 Shifts &bull; Telemetry</text>
+
+              <rect x="294" y="164" width="108" height="40" rx="5" fill="#0D0D12" stroke="#5B32B4"/>
+              <text x="348" y="181" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">Corporate &amp; Inst.</text>
+              <text x="348" y="194" text-anchor="middle" fill="#C4B5FD" font-size="7.5">Cafeterias &bull; Multi-Site</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTORS 01 & 02: LIGHT SECTIONS WITH TRANSPARENT PURPLE TREE RINGS -->
+    <section class="py-20 bg-white text-abyss blueprint-grid-light border-b border-gold/25">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-16">
+
+        <!-- 01. Hospitality, Hotels & Resorts -->
+        <div id="sec-hospitality" class="light-panel sector-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-abyss text-white text-xs font-bold uppercase tracking-[0.18em]">
+              <span>01</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+              <span>Hospitality &amp; Resorts</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-serif text-abyss font-bold leading-snug">
+              Hotels, Resorts &amp; Destination Dining
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Elevate guest satisfaction, protect gross food and beverage margins, and keep kitchen-to-table service consistent across peak occupancy, banquets, room service, and seasonal dining outlets. We help property teams coordinate prep schedules, control ingredient waste, and deliver dependable dining standards without slowing down front-of-house hospitality.
+            </p>
+            <div class="sector-media-frame">
+              <img src="./images/sector-hospitality.jpg" alt="Hospitality, hotels and resort dining operations" loading="lazy" />
+            </div>
+            <div class="p-4 bg-abyss rounded-md border border-gold/45">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-goldbright font-bold mb-2">Core Focus Areas</div>
+              <div class="grid grid-cols-2 gap-2 text-xs text-white font-semibold">
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Menu &amp; Yield Control</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Banquet &amp; Outlet SOPs</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Seasonal Sourcing</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Pre-Opening Advisory</div>
               </div>
-              <a id="sector-jump-btn" href="#sector-profiles" class="px-6 py-3.5 btn-gold-gradient text-abyss text-xs uppercase tracking-[0.2em] font-extrabold flex items-center justify-center whitespace-nowrap transition-all">
-                View Sector &rarr;
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white border border-gold/25 p-6 space-y-5">
+            <div>
+              <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-3">How PRG Supports Hospitality Properties:</h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-abyss font-medium">
+                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Multi-outlet F&amp;B operations supervision, pass coordination, and service flow design</span></li>
+                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Standardized recipe costing, yield tracking, portion control, and menu engineering</span></li>
+                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Banquet execution, in-room dining, and live-station prep alignment during high occupancy</span></li>
+                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Vetted ingredient sourcing, par-level planning, and strict FIFO stock rotation</span></li>
+                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Food safety checks, sanitation checklists, kitchen SOP manuals, and brigade readiness</span></li>
+                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Pre-opening launch planning, cost-variance reviews, and ongoing outlet audits</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02. Healthcare & Clinical Dietary Facilities -->
+        <div id="sec-healthcare" class="light-panel sector-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-gold text-white text-xs font-bold uppercase tracking-[0.18em]">
+              <span>02</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+              <span>Healthcare &amp; Dietary</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-serif text-abyss font-bold leading-snug">
+              Hospitals &amp; Clinical Nutrition Environments
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              In healthcare environments, food service is tied directly to patient recovery, therapeutic diet accuracy, allergen segregation, strict sanitation, and uninterrupted daily meal schedules for clinical staff, attendants, and visitors.
+            </p>
+            <div class="sector-media-frame">
+              <img src="./images/sector-healthcare.jpg" alt="Healthcare clinical dietary and cold-chain operations" loading="lazy" />
+            </div>
+            <div class="p-4 bg-abyss rounded-md border border-gold/45">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-goldbright font-bold mb-2">Core Focus Areas</div>
+              <div class="grid grid-cols-2 gap-2 text-xs text-white font-semibold">
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Allergen &amp; Diet Control</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Cold-Chain Integrity</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Sanitation Compliance</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Ward &amp; Visitor Flow</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white border border-gold/25 p-6 space-y-5">
+            <div>
+              <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-3">How PRG Supports Healthcare Facilities:</h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-abyss font-medium">
+                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Structured sourcing for therapeutic diets, low-sodium/clinical needs, and allergen-safe goods</span></li>
+                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Continuous chill/freeze temperature logging and cold-chain handoff verification</span></li>
+                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>High-discipline kitchen sanitation, cross-contamination controls, and inspection readiness</span></li>
+                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>On-time meal tray routing for wards alongside reliable cafeteria service for care teams</span></li>
+                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Automated low-stock and reorder alerts so essential supplies never run short</span></li>
+                <li class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-200/80"><span class="text-gold font-bold">&bull;</span><span>Supplier documentation checks, batch traceability, and clear written SOPs</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTORS 03, 04 & 05: DARK SECTIONS WITH ROYAL PURPLE BLUEPRINT GRID -->
+    <section class="py-20 bg-abyss blueprint-grid border-b border-gold/30">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-16">
+
+        <!-- 03. IT Parks, Data Centres & Mission-Critical Campuses -->
+        <div id="sec-it-datacenter" class="glass-panel sector-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
+              <span>03</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+              <span>IT &amp; Data Centres</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
+              IT Parks, Data Centres &amp; Round-the-Clock Hubs
+            </h2>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Mission-critical technology hubs and data centres run across rotating shifts, tight maintenance windows, and high expectations for uptime, security, and reporting accuracy. We pair dependable shift dining with practical IT automation, data pipelines, and real-time operational alerts.
+            </p>
+            <div class="sector-media-frame">
+              <img src="./images/sector-it-datacenter.jpg" alt="IT park and data centre 24/7 operations and telemetry" loading="lazy" />
+            </div>
+            <div class="p-4 bg-abyss rounded-md border border-gold/45">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-goldbright font-bold mb-2">Core Focus Areas</div>
+              <div class="grid grid-cols-2 gap-2 text-xs text-white font-semibold">
+                <div class="p-2 rounded bg-obsidian border border-gold/30">24/7 Shift Catering</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">SFTP &amp; Data Sync</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Live Telemetry Alerts</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Automated Dashboards</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-obsidian/90 border border-gold/30 p-6">
+            <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold mb-4">How PRG Supports Technology &amp; Infrastructure Sites:</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200 font-medium">
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>24/7 shift-aligned meal planning, night-shift options, and rapid grab-and-go service</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Automated data ingestion, SFTP/file synchronization, and scheduled report generation</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Remote telemetry status checks, connectivity health tracking, and threshold notifications</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Proactive stock-level and replenishment alerts to keep site pantry and supply rooms ready</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Consolidated multi-site dashboards giving leadership clear daily operational visibility</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Rule-based workflow automation that eliminates repetitive spreadsheet and status follow-ups</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 04. Corporate Offices & Commercial Campuses -->
+        <div id="sec-corporate" class="glass-panel sector-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
+              <span>04</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+              <span>Corporate Campuses</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
+              Corporate Offices &amp; Workplace Cafeterias
+            </h2>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Workplace dining needs predictable peak-hour throughput, varied everyday menus, smooth digital ordering, and transparent vendor governance so employees can eat well and return to work without long queues or service friction.
+            </p>
+            <div class="sector-media-frame">
+              <img src="./images/sector-corporate.jpg" alt="Corporate office cafeteria and workplace dining flow" loading="lazy" />
+            </div>
+            <div class="p-4 bg-abyss rounded-md border border-gold/45">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-goldbright font-bold mb-2">Core Focus Areas</div>
+              <div class="grid grid-cols-2 gap-2 text-xs text-white font-semibold">
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Cafeteria Setup</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Digital Ordering</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Food Partner Rollout</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Peak-Hour Flow</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-obsidian/90 border border-gold/30 p-6">
+            <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold mb-4">How PRG Supports Corporate Environments:</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200 font-medium">
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Occupancy, shift-stagger, and demographic assessments for right-sized cafeteria design</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Serving counter, express pick-up lane, and dining seating flow tuned for lunch rushes</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Structured evaluation, onboarding, and SLA scorecards for culinary and food partners</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Digital pre-ordering and cafeteria app rollout with practical employee onboarding</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Scheduled menu cycles, tasting trials, and continuous updates based on diner feedback</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Post-launch hygiene and service audits plus clear governance reporting for workplace teams</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 05. Institutional, Educational & Multi-Site Facilities -->
+        <div id="sec-institutional" class="glass-panel sector-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian border border-goldbright/60 text-goldbright text-xs font-bold uppercase tracking-[0.18em]">
+              <span>05</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-goldbright animate-ping"></span>
+              <span>Institutional &amp; Multi-Site</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
+              Institutions, Campuses &amp; Distributed Sites
+            </h2>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Organisations managing educational campuses, training centres, or distributed regional sites need standardized SOPs, coordinated procurement, and consistent reporting across every location so quality does not vary from site to site.
+            </p>
+            <div class="sector-media-frame">
+              <img src="./images/sector-institutional.jpg" alt="Institutional and multi-site campus operations" loading="lazy" />
+            </div>
+            <div class="p-4 bg-abyss rounded-md border border-gold/45">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-goldbright font-bold mb-2">Core Focus Areas</div>
+              <div class="grid grid-cols-2 gap-2 text-xs text-white font-semibold">
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Standardized SOPs</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Multi-Site Supply</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Contract Audits</div>
+                <div class="p-2 rounded bg-obsidian border border-gold/30">Restructuring</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-obsidian/90 border border-gold/30 p-6">
+            <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold mb-4">How PRG Supports Institutional &amp; Multi-Site Operators:</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200 font-medium">
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Practical standard operating procedures aligned with institutional rules and safety norms</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Coordinated multi-site purchasing, rate benchmarks, and vendor agreement reviews</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Disciplined dining hall and mess workflows built for high daily meal counts</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Targeted operational restructuring and turnaround support for lagging facilities</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Unified cross-site summary reports for straightforward leadership review</span></li>
+              <li class="flex items-start gap-2.5 p-2.5 rounded bg-abyss/80 border border-gold/20"><span class="text-goldbright font-bold">&bull;</span><span>Routine spot audits, kitchen walk-throughs, and steady process refinements</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTOR COMPARISON MATRIX & CTA (Crisp White + Transparent Purple Tree Rings) -->
+    <section class="py-20 bg-white text-abyss blueprint-grid-light">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-14">
+
+        <div class="space-y-4">
+          <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">Sector Alignment</span>
+          <h2 class="text-3xl sm:text-4xl font-serif text-abyss font-bold">How Our Capabilities Match Each Environment</h2>
+          <p class="text-sm sm:text-base text-slate-700 max-w-3xl leading-relaxed">
+            Whether your priority is guest hospitality, clinical dietary safety, 24/7 telemetry, or multi-site supply control, we assemble the right mix of services.
+          </p>
+
+          <div class="overflow-x-auto light-panel p-4 sm:p-6">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-gold/30 text-xs uppercase tracking-[0.15em] text-gold">
+                  <th class="py-3 pr-4 font-extrabold">Sector</th>
+                  <th class="py-3 px-4 font-extrabold">Primary Operational Priority</th>
+                  <th class="py-3 pl-4 font-extrabold">Key PRG Solutions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-abyss">
+                <tr>
+                  <td class="py-3.5 pr-4 font-bold">Hospitality &amp; Resorts</td>
+                  <td class="py-3.5 px-4 text-slate-700">Guest experience, menu margins &amp; event consistency</td>
+                  <td class="py-3.5 pl-4 font-medium">F&amp;B Operations, Menu/Yield Control, Sourcing &amp; Advisory</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-bold">Healthcare Facilities</td>
+                  <td class="py-3.5 px-4 text-slate-700">Dietary accuracy, hygiene &amp; cold-chain reliability</td>
+                  <td class="py-3.5 pl-4 font-medium">Strategic Sourcing, Cold-Chain/FIFO &amp; Hygiene Audits</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-bold">IT &amp; Data Centres</td>
+                  <td class="py-3.5 px-4 text-slate-700">24/7 shift coverage, uptime &amp; real-time visibility</td>
+                  <td class="py-3.5 pl-4 font-medium">IT Automation, Telemetry/SFTP Sync &amp; Shift Catering</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-bold">Corporate Offices</td>
+                  <td class="py-3.5 px-4 text-slate-700">Fast peak-hour service, variety &amp; digital convenience</td>
+                  <td class="py-3.5 pl-4 font-medium">Cafeteria Setup, Partner Deployment &amp; Digital Ordering</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-bold">Institutional &amp; Multi-Site</td>
+                  <td class="py-3.5 px-4 text-slate-700">Standardized execution &amp; cost accountability across sites</td>
+                  <td class="py-3.5 pl-4 font-medium">Institutional Consultancy, SOPs &amp; Multi-Site Sourcing</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CTA Banner -->
+        <div class="bg-abyss text-white p-8 sm:p-10 border border-gold/50 sector-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <span class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold">Sector Consultation</span>
+            <h2 class="text-2xl sm:text-4xl font-serif text-white font-bold">
+              Planning Operations for Your Facility or Campus?
+            </h2>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Speak with our advisory team to map out F&amp;B operations, sourcing controls, cafeteria setup, or IT automation tailored to your sector.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end justify-start">
+            <a href="contact.html" class="w-full sm:w-auto lg:w-full text-center px-6 py-3.5 btn-gold-gradient text-xs uppercase tracking-[0.18em] font-extrabold transition-all">
+              Contact Advisory Team &rarr;
+            </a>
+            <a href="services.html" class="w-full sm:w-auto lg:w-full text-center px-6 py-3 border border-gold/60 bg-obsidian text-white hover:border-goldbright text-xs uppercase tracking-[0.18em] font-bold transition-all">
+              View All Services
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Universal Multi-Column Footer with Social Icons -->
+  <footer id="site-footer" class="bg-abyss text-slate-300 border-t border-gold/30">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-gold/20">
+        <!-- Brand & Social Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <a href="index.html" class="inline-flex items-center gap-3.5">
+            <div class="w-11 h-11 bg-gold border border-goldbright/75 flex items-center justify-center">
+              <span class="font-display text-sm font-bold tracking-widest text-white">PRG</span>
+            </div>
+            <div>
+              <span class="block font-display text-white text-lg tracking-[0.16em] leading-none">PRG HOSPITALITY</span>
+              <span class="block text-[11px] uppercase tracking-[0.22em] text-goldbright mt-1.5 font-semibold">F&amp;B &bull; Sourcing &bull; IT Automation</span>
+            </div>
+          </a>
+          <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
+            Food and beverage operations, ingredient sourcing, and IT automation for hospitality, healthcare, IT data centers, and corporate offices.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 text-[11px] uppercase tracking-[0.14em] font-bold bg-obsidian border border-gold/40 text-white">F&amp;B Ops</span>
+            <span class="px-3 py-1 text-[11px] uppercase tracking-[0.14em] font-bold bg-obsidian border border-gold/40 text-white">Sourcing</span>
+            <span class="px-3 py-1 text-[11px] uppercase tracking-[0.14em] font-bold bg-obsidian border border-gold/40 text-white">IT Automation</span>
+          </div>
+
+          <!-- Universal Social Links Row -->
+          <div class="pt-2 space-y-2">
+            <span class="block text-[11px] uppercase tracking-[0.2em] text-goldbright font-bold">Connect With Us</span>
+            <div class="flex items-center gap-2.5" aria-label="Footer Social Links">
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="w-9 h-9 flex items-center justify-center rounded bg-obsidian border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright hover:bg-gold/30 transition-all">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+              </a>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-9 h-9 flex items-center justify-center rounded bg-obsidian border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright hover:bg-gold/30 transition-all">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"/></svg>
+              </a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)" class="w-9 h-9 flex items-center justify-center rounded bg-obsidian border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright hover:bg-gold/30 transition-all">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="w-9 h-9 flex items-center justify-center rounded bg-obsidian border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright hover:bg-gold/30 transition-all">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
+              </a>
+              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="w-9 h-9 flex items-center justify-center rounded bg-obsidian border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright hover:bg-gold/30 transition-all">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               </a>
             </div>
           </div>
-
-          <div class="flex flex-wrap gap-3.5">
-            <a href="services.html" class="px-7 py-3.5 border border-gold/45 bg-obsidian/80 text-white text-xs uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
-              See All Services
-            </a>
-            <a href="contact.html" class="px-7 py-3.5 border border-gold/45 bg-obsidian/80 text-white text-xs uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
-              Discuss Sector Needs
-            </a>
-          </div>
         </div>
 
-        <!-- Dynamic Sector Snapshot Card Driven by Dropdown -->
-        <div class="lg:col-span-5 glass-panel p-8 relative overflow-hidden animate-float" id="sector-live-card">
-          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-goldbright to-transparent animate-scan-beam"></div>
-          <p class="text-xs uppercase tracking-[0.22em] text-goldbright font-bold mb-2" id="live-sector-tag">All 5 Sectors Active</p>
-          <h2 class="text-2xl font-serif text-white font-bold mb-3" id="live-sector-title">Cross-Industry Customer &amp; Site Coverage</h2>
-          <p class="text-sm text-slate-200 leading-relaxed mb-5" id="live-sector-desc">
-            From guest-facing hotels and clinical wards to 24/7 data center &amp; telemetry sites, corporate campuses, and distributed field crews—pick any sector in the dropdown to inspect tailored deliverables.
-          </p>
-          <div class="grid grid-cols-1 gap-2.5 text-xs" id="live-sector-highlights">
-            <div class="p-3 bg-abyss/90 border border-gold/25 flex items-center justify-between">
-              <span class="text-slate-200 font-semibold">F&amp;B &amp; Cold-Chain Sourcing</span>
-              <span class="text-goldbright font-bold">Menus &bull; Diets &bull; FIFO</span>
-            </div>
-            <div class="p-3 bg-abyss/90 border border-gold/25 flex items-center justify-between">
-              <span class="text-slate-200 font-semibold">Customer Sales &amp; Marketing</span>
-              <span class="text-goldbright font-bold">B2B &bull; Events &bull; Campaigns</span>
-            </div>
-            <div class="p-3 bg-abyss/90 border border-gold/25 flex items-center justify-between">
-              <span class="text-slate-200 font-semibold">IT Automation &amp; Telemetry</span>
-              <span class="text-goldbright font-bold">PMS &bull; POS &bull; Cloud &bull; Sync</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Continuous Moving Sector Marquee -->
-  <div class="bg-obsidian border-y border-gold/25 py-3.5 overflow-hidden">
-    <div class="animate-marquee flex items-center gap-10 text-xs uppercase tracking-[0.24em] text-goldbright font-bold whitespace-nowrap">
-      <span>&#9670; HOTELS, RESORTS &amp; BANQUETS</span>
-      <span>&#9670; HOSPITALS &amp; CLINICAL DIETARY CARE</span>
-      <span>&#9670; DATA CENTERS &amp; 24/7 NOC TEAMS</span>
-      <span>&#9670; CORPORATE OFFICES &amp; TECH PARKS</span>
-      <span>&#9670; MULTI-SITE FIELD &amp; TELEMETRY CREWS</span>
-      <span>&#9670; HOTELS, RESORTS &amp; BANQUETS</span>
-      <span>&#9670; HOSPITALS &amp; CLINICAL DIETARY CARE</span>
-      <span>&#9670; DATA CENTERS &amp; 24/7 NOC TEAMS</span>
-      <span>&#9670; CORPORATE OFFICES &amp; TECH PARKS</span>
-      <span>&#9670; MULTI-SITE FIELD &amp; TELEMETRY CREWS</span>
-    </div>
-  </div>
-
-  <!-- Detailed Sector Profiles -->
-  <section id="sector-profiles" class="py-24 bg-obsidian blueprint-grid">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-12">
-
-      <!-- 01: Hospitality, Hotels & Banquets -->
-      <div id="hospitality-resorts" data-sector="hospitality-resorts" class="sector-block glass-panel p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-28">
-        <div class="lg:col-span-5">
-          <div class="border border-gold/35 p-2 bg-abyss">
-            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85" alt="Hospitality, Hotels and Banquet Operations" class="w-full h-72 object-cover" />
-          </div>
-          <div class="mt-3 grid grid-cols-3 gap-2 text-center">
-            <div class="bg-abyss border border-gold/25 p-2">
-              <span class="block font-display text-goldbright text-xs font-bold">GUESTS</span>
-              <span class="text-[11px] text-slate-300">Dining &amp; Bar</span>
-            </div>
-            <div class="bg-abyss border border-gold/25 p-2">
-              <span class="block font-display text-goldbright text-xs font-bold">MICE</span>
-              <span class="text-[11px] text-slate-300">Banquet Sales</span>
-            </div>
-            <div class="bg-abyss border border-gold/25 p-2">
-              <span class="block font-display text-goldbright text-xs font-bold">DIRECT</span>
-              <span class="text-[11px] text-slate-300">Loyalty &amp; Web</span>
-            </div>
-          </div>
+        <!-- Pages Column -->
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-white font-bold">Pages</h3>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li><a href="index.html" class="hover:text-goldbright transition-colors">Home</a></li>
+            <li><a href="about.html" class="hover:text-goldbright transition-colors">About Us</a></li>
+            <li><a href="services.html" class="hover:text-goldbright transition-colors">Services</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></li>
+            <li><a href="approach.html" class="hover:text-goldbright transition-colors">Approach</a></li>
+            <li><a href="contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></li>
+          </ul>
         </div>
 
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1 bg-gold text-abyss text-xs uppercase tracking-[0.2em] font-extrabold">Sector 01</span>
-            <span class="text-xs uppercase tracking-widest text-goldbright font-semibold">Hotels, Resorts, Cafes &amp; Event Venues</span>
-          </div>
-          <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">Hospitality, Resorts &amp; Banquet Properties</h3>
-          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-            Guests judge hotels and resorts by room comfort, dining speed, banquet execution, and effortless booking. We align kitchen &amp; bar F&amp;B, supplier quality, group/event sales, seasonal promotions, and Wi-Fi/POS reliability.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <div class="bg-abyss/85 border border-gold/20 p-4">
-              <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">F&amp;B, Sourcing &amp; Guest Sales</h4>
-              <p class="text-xs text-slate-300 leading-relaxed">All-day dining &amp; banquet flow, fresh &amp; beverage sourcing, corporate/wedding sales packages, and repeat-guest offers.</p>
-            </div>
-            <div class="bg-abyss/85 border border-gold/20 p-4">
-              <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Marketing &amp; Property IT</h4>
-              <p class="text-xs text-slate-300 leading-relaxed">Menu/package campaigns, local map &amp; review visibility, segmented guest/staff Wi-Fi, and POS/reporting automation.</p>
-            </div>
-          </div>
+        <!-- Capabilities Column -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-white font-bold">Capabilities</h3>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li><a href="approach.html" class="hover:text-goldbright transition-colors">Cafeteria Rollout &amp; Suite</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Hospitality F&amp;B &amp; Sourcing</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Healthcare Dietary &amp; Sourcing</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">IT &amp; Data Center F&amp;B</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Corporate Office F&amp;B</a></li>
+            <li><a href="services.html" class="hover:text-goldbright transition-colors">IT Automation &amp; Telemetry</a></li>
+          </ul>
+        </div>
+
+        <!-- Advisory Desk Column -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-white font-bold">Advisory Desk</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="text-goldbright mt-1">&diams;</span>
+              <span>Guwahati, Assam &amp; Multi-Site Operations Desk, India</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-goldbright">&diams;</span>
+              <a href="mailto:admin@prghospitality.com" class="hover:text-goldbright transition-colors">admin@prghospitality.com</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-goldbright">&diams;</span>
+              <span>Mon &ndash; Sat &bull; 09:30 &ndash; 18:30 IST</span>
+            </li>
+          </ul>
         </div>
       </div>
 
-      <!-- 02: Healthcare, Hospitals & Care Centers -->
-      <div id="healthcare-hospitals" data-sector="healthcare-hospitals" class="sector-block glass-panel p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-28">
-        <div class="lg:col-span-7 order-2 lg:order-1 space-y-4">
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1 bg-gold text-abyss text-xs uppercase tracking-[0.2em] font-extrabold">Sector 02</span>
-            <span class="text-xs uppercase tracking-widest text-goldbright font-semibold">Patient Nutrition, Attendant Dining &amp; Care</span>
-          </div>
-          <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">Healthcare, Hospitals &amp; Diagnostic Centers</h3>
-          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-            In hospitals and care facilities, meals are part of recovery and families need dependable round-the-clock dining. We structure dietary-safe tray service, clean cold-chain sourcing, attendant cafeteria operations, and reliable campus IT.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <div class="bg-abyss/85 border border-gold/20 p-4">
-              <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Dietary Trays &amp; Safe Sourcing</h4>
-              <p class="text-xs text-slate-300 leading-relaxed">Scheduled ward trays, allergen &amp; texture controls, audited ingredients, and strict FIFO kitchen hygiene.</p>
-            </div>
-            <div class="bg-abyss/85 border border-gold/20 p-4">
-              <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Visitor Dining, Outreach &amp; IT</h4>
-              <p class="text-xs text-slate-300 leading-relaxed">Affordable family/staff dining, health-camp &amp; partner outreach, and automated tray-tracking &amp; network uptime.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 order-1 lg:order-2">
-          <div class="border border-gold/35 p-2 bg-abyss">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85" alt="Healthcare Dietary Service and Visitor Dining" class="w-full h-72 object-cover" />
-          </div>
-        </div>
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm text-slate-400">
+        <p>&copy; 2026 PRG Hospitality Advisory. All Rights Reserved.</p>
+        <p class="text-goldbright font-medium">F&amp;B Precision &bull; Verified Sourcing &bull; IT Automation</p>
       </div>
-
-      <!-- 03: IT, Data Centers & 24/7 Telemetry Sites -->
-      <div id="it-datacenter" data-sector="it-datacenter" class="sector-block glass-panel p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-28">
-        <div class="lg:col-span-5">
-          <div class="border border-gold/35 p-2 bg-abyss">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85" alt="IT Operations, Data Centers and Automated Telemetry" class="w-full h-72 object-cover" />
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1 bg-gold text-abyss text-xs uppercase tracking-[0.2em] font-extrabold">Sector 03</span>
-            <span class="text-xs uppercase tracking-widest text-goldbright font-semibold">24/7 NOC, Server Rooms &amp; Automated Logs</span>
-          </div>
-          <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">IT, Data Centers &amp; Continuous Telemetry Sites</h3>
-          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-            Engineers on rotating night and day shifts need hot, energizing meals without leaving critical consoles—while leadership needs automated SFTP sync, live dashboards, and rock-solid network &amp; firewall operations.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <div class="bg-abyss/85 border border-gold/20 p-4">
-              <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">24/7 Shift Meals &amp; Pantry Stock</h4>
-              <p class="text-xs text-slate-300 leading-relaxed">On-schedule night/weekend meal packs, hydration &amp; coffee stations, and automated pantry restock alerts.</p>
-            </div>
-            <div class="bg-abyss/85 border border-gold/20 p-4">
-              <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Telemetry Dashboards &amp; Infra Care</h4>
-              <p class="text-xs text-slate-300 leading-relaxed">Scheduled SFTP/log mirroring, cloud dashboards, switch/firewall/VLAN health, and enterprise SLA support.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Comprehensive IT, PMS, POS, Cloud, Network, Security, Telemetry, Automation & Support Hub -->
-      <div id="it-comprehensive-suite" data-sector="it-datacenter" class="sector-block glass-panel p-8 md:p-10 space-y-8 scroll-mt-28">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-gold/20 pb-6">
-          <div>
-            <div class="flex items-center gap-3 mb-2">
-              <span class="px-3 py-1 bg-gold text-abyss text-xs uppercase tracking-[0.2em] font-extrabold">Complete IT Stack</span>
-              <span class="text-xs uppercase tracking-widest text-goldbright font-semibold">PMS &bull; POS &bull; Network &bull; Cloud &bull; Automation &bull; Support</span>
-            </div>
-            <h3 class="text-2xl sm:text-4xl font-serif text-white font-bold">End-to-End IT, Hospitality &amp; Enterprise Systems</h3>
-          </div>
-          <p class="text-sm text-slate-300 max-w-md">
-            Every IT capability across property/dining operations, networking, cybersecurity, cloud, virtualization, telemetry, automation, and user support.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-xs">
-          <!-- PMS & Guest/Front-Office Tech -->
-          <div class="bg-abyss/90 border border-gold/25 p-5 space-y-2.5">
-            <h4 class="text-goldbright text-sm uppercase tracking-wider font-bold">PMS &amp; Property Systems</h4>
-            <ul class="space-y-1.5 text-slate-300 leading-relaxed">
-              <li><span class="text-goldbright">&#9670;</span> Property Management Systems (PMS), CRS &amp; channel managers</li>
-              <li><span class="text-goldbright">&#9670;</span> Front-desk check-in/out, housekeeping &amp; room-status sync</li>
-              <li><span class="text-goldbright">&#9670;</span> Keycard/access integration, billing, folios &amp; night-audit automation</li>
-              <li><span class="text-goldbright">&#9670;</span> Booking engine, OTA rate parity &amp; guest profile CRM</li>
-            </ul>
-          </div>
-
-          <!-- POS, Kitchen & Dining Tech -->
-          <div class="bg-abyss/90 border border-gold/25 p-5 space-y-2.5">
-            <h4 class="text-goldbright text-sm uppercase tracking-wider font-bold">POS, KDS &amp; F&amp;B Systems</h4>
-            <ul class="space-y-1.5 text-slate-300 leading-relaxed">
-              <li><span class="text-goldbright">&#9670;</span> Point-of-Sale (POS) terminals, handheld order tablets &amp; QR menus</li>
-              <li><span class="text-goldbright">&#9670;</span> Kitchen Display Systems (KDS), KOT routing &amp; banquet/bar billing</li>
-              <li><span class="text-goldbright">&#9670;</span> Inventory, recipe costing, FIFO stock logs &amp; dietary/meal-tray tracking</li>
-              <li><span class="text-goldbright">&#9670;</span> Payment gateways, UPI/card terminals, split bills &amp; tax/audit exports</li>
-            </ul>
-          </div>
-
-          <!-- Network, Routing, Switching & Wi-Fi -->
-          <div class="bg-abyss/90 border border-gold/25 p-5 space-y-2.5">
-            <h4 class="text-goldbright text-sm uppercase tracking-wider font-bold">Networking, Core &amp; Wi-Fi</h4>
-            <ul class="space-y-1.5 text-slate-300 leading-relaxed">
-              <li><span class="text-goldbright">&#9670;</span> Core routers, enterprise/SFP switches, managed switches &amp; gateways</li>
-              <li><span class="text-goldbright">&#9670;</span> VLAN segmentation (guest, POS, PMS, CCTV, IoT, voice, admin)</li>
-              <li><span class="text-goldbright">&#9670;</span> High-density Wi-Fi, captive portals, roaming &amp; bandwidth QoS</li>
-              <li><span class="text-goldbright">&#9670;</span> ISP failover, SD-WAN, leased lines, site-to-site VPNs &amp; link monitoring</li>
-            </ul>
-          </div>
-
-          <!-- Cybersecurity, Firewalls & Access Control -->
-          <div class="bg-abyss/90 border border-gold/25 p-5 space-y-2.5">
-            <h4 class="text-goldbright text-sm uppercase tracking-wider font-bold">Cybersecurity &amp; Compliance</h4>
-            <ul class="space-y-1.5 text-slate-300 leading-relaxed">
-              <li><span class="text-goldbright">&#9670;</span> Next-gen firewalls, UTM policies, IPS/IDS &amp; web filtering</li>
-              <li><span class="text-goldbright">&#9670;</span> Endpoint protection (EDR/AV), patch management &amp; USB/device control</li>
-              <li><span class="text-goldbright">&#9670;</span> Role-based access control (RBAC), MFA, audit logs &amp; PCI/data hygiene</li>
-              <li><span class="text-goldbright">&#9670;</span> IP CCTV/NVR networks, VMS storage &amp; physical/server room security</li>
-            </ul>
-          </div>
-
-          <!-- Servers, Virtualization, Cloud & Databases -->
-          <div class="bg-abyss/90 border border-gold/25 p-5 space-y-2.5">
-            <h4 class="text-goldbright text-sm uppercase tracking-wider font-bold">Servers, Cloud &amp; Virtualization</h4>
-            <ul class="space-y-1.5 text-slate-300 leading-relaxed">
-              <li><span class="text-goldbright">&#9670;</span> Hypervisors &amp; virtualization clusters, Linux/Windows servers &amp; VMs</li>
-              <li><span class="text-goldbright">&#9670;</span> Cloud backends, managed databases, containers &amp; static/web hosting</li>
-              <li><span class="text-goldbright">&#9670;</span> Active Directory / IAM, DNS/DHCP, email/messaging &amp; file servers</li>
-              <li><span class="text-goldbright">&#9670;</span> Automated backups, snapshots, offsite replication &amp; disaster recovery</li>
-            </ul>
-          </div>
-
-          <!-- Automation, Telemetry, Sync & Service Desk -->
-          <div class="bg-abyss/90 border border-gold/25 p-5 space-y-2.5">
-            <h4 class="text-goldbright text-sm uppercase tracking-wider font-bold">Automation, Telemetry &amp; IT Desk</h4>
-            <ul class="space-y-1.5 text-slate-300 leading-relaxed">
-              <li><span class="text-goldbright">&#9670;</span> Scheduled SFTP/file synchronization, API connectors &amp; log pipelines</li>
-              <li><span class="text-goldbright">&#9670;</span> Real-time telemetry dashboards, uptime probes &amp; alert escalations</li>
-              <li><span class="text-goldbright">&#9670;</span> Custom internal web apps, reporting tools &amp; automated digests</li>
-              <li><span class="text-goldbright">&#9670;</span> L1/L2/L3 helpdesk, SLA ticketing, asset inventory &amp; preventive AMC</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- 04: Corporate Offices, Tech Parks & Campuses -->
-      <div id="corporate-campuses" data-sector="corporate-campuses" class="sector-block glass-panel p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-28">
-        <div class="lg:col-span-7 order-2 lg:order-1 space-y-4">
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1 bg-gold text-abyss text-xs uppercase tracking-[0.2em] font-extrabold">Sector 04</span>
-            <span class="text-xs uppercase tracking-widest text-goldbright font-semibold">Workplace Dining, Townhalls &amp; Digital Ops</span>
-          </div>
-          <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">Corporate Offices &amp; Multi-Floor Campuses</h3>
-          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-            Modern offices rely on smooth daily cafeterias, client meeting hospitality, clear internal/external brand communications, and dependable workplace IT so teams stay focused and clients feel welcomed.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <div class="bg-abyss/85 border border-gold/20 p-4">
-              <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Cafeteria, Sourcing &amp; Events</h4>
-              <p class="text-xs text-slate-300 leading-relaxed">Peak-hour meal flow, client boardroom catering, vetted bulk staples, and townhall/client event sales.</p>
-            </div>
-            <div class="bg-abyss/85 border border-gold/20 p-4">
-              <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Brand Campaigns &amp; Office IT</h4>
-              <p class="text-xs text-slate-300 leading-relaxed">Employer/client campaigns, booking portals, meeting-room &amp; Wi-Fi reliability, and helpdesk automation.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 order-1 lg:order-2">
-          <div class="border border-gold/35 p-2 bg-abyss">
-            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=85" alt="Corporate Offices and Client Hospitality" class="w-full h-72 object-cover" />
-          </div>
-        </div>
-      </div>
-
-      <!-- 05: Field & Multi-Site Infrastructure Crews -->
-      <div id="field-infrastructure" data-sector="field-infrastructure" class="sector-block glass-panel p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-28">
-        <div class="lg:col-span-5">
-          <div class="border border-gold/35 p-2 bg-abyss">
-            <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=85" alt="Distributed Field Stations and Multi-Site Infrastructure" class="w-full h-72 object-cover" />
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1 bg-gold text-abyss text-xs uppercase tracking-[0.2em] font-extrabold">Sector 05</span>
-            <span class="text-xs uppercase tracking-widest text-goldbright font-semibold">Distributed Sites, Field Crews &amp; Remote Logs</span>
-          </div>
-          <h3 class="text-2xl sm:text-3xl font-serif text-white font-bold">Field &amp; Multi-Site Infrastructure Operations</h3>
-          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-            Teams traveling across inspection routes and remote stations need reliable meal/hydration kits, predictable supply points, stakeholder reporting, and automated data sync from dispersed locations.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <div class="bg-abyss/85 border border-gold/20 p-4">
-              <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Route Meal Kits &amp; Stock Points</h4>
-              <p class="text-xs text-slate-300 leading-relaxed">Packed field meals &amp; water, regional partner sourcing, and par-level tracking across active corridors.</p>
-            </div>
-            <div class="bg-abyss/85 border border-gold/20 p-4">
-              <h4 class="text-goldbright text-xs uppercase tracking-wider font-bold mb-1">Remote Telemetry &amp; Sync Ops</h4>
-              <p class="text-xs text-slate-300 leading-relaxed">Automated station log transfers, centralized status dashboards, stakeholder updates, and field IT support.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Animated Sector-to-Service Matrix Flow (SVG) -->
-  <section class="py-22 bg-abyss blueprint-grid border-t border-gold/15">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-        <div>
-          <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-2">Animated Sector Alignment</p>
-          <h2 class="text-3xl md:text-4xl font-serif text-white font-bold">Every Sector Paired With End-to-End Execution</h2>
-        </div>
-        <p class="text-slate-300 max-w-md text-sm sm:text-base leading-relaxed">
-          Animated flow links show how every sector connects its specific customer needs to F&amp;B, sourcing, sales, marketing, and IT.
-        </p>
-      </div>
-
-      <div class="glass-panel p-6 sm:p-8 overflow-x-auto">
-        <svg viewBox="0 0 1120 210" class="w-full min-w-[780px] h-auto">
-          <defs>
-            <linearGradient id="secFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#D4AF37"/>
-              <stop offset="100%" stop-color="#F8E5A6"/>
-            </linearGradient>
-          </defs>
-
-          <line x1="255" y1="80" x2="395" y2="80" stroke="url(#secFlowGrad)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
-          <polygon points="395,75 407,80 395,85" fill="#F8E5A6"/>
-
-          <line x1="655" y1="80" x2="785" y2="80" stroke="url(#secFlowGrad)" stroke-width="2.5" stroke-dasharray="8 6" class="animate-dash-flow"/>
-          <polygon points="785,75 797,80 785,85" fill="#F8E5A6"/>
-
-          <rect x="20" y="22" width="235" height="116" rx="6" fill="#0B101D" stroke="#D4AF37" stroke-width="1.5"/>
-          <text x="137" y="50" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="11.5" font-weight="700">01 / SECTOR CONTEXT</text>
-          <text x="137" y="75" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Hotels, Care, IT &amp; Field</text>
-          <text x="137" y="97" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Shifts, diets, guests &amp; multi-site</text>
-          <text x="137" y="119" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600">REAL DAILY DEMAND</text>
-
-          <rect x="407" y="22" width="248" height="116" rx="6" fill="#0B101D" stroke="#D4AF37" stroke-width="1.5"/>
-          <text x="531" y="50" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="11.5" font-weight="700">02 / TAILORED SERVICES</text>
-          <text x="531" y="75" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">F&amp;B, Sourcing, Sales &amp; Mktg</text>
-          <text x="531" y="97" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">FIFO supply, menus, B2B &amp; promos</text>
-          <text x="531" y="119" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600">CUSTOMER EXPERIENCE</text>
-
-          <rect x="797" y="22" width="303" height="116" rx="6" fill="#0B101D" stroke="#F8E5A6" stroke-width="1.8"/>
-          <text x="948" y="50" text-anchor="middle" fill="#F8E5A6" font-family="Cinzel, serif" font-size="11.5" font-weight="700">03 / IT &amp; CONTINUOUS CARE</text>
-          <text x="948" y="75" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Telemetry, Sync &amp; Fast Support</text>
-          <text x="948" y="97" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Dashboards, SFTP, networks &amp; SLAs</text>
-          <text x="948" y="119" text-anchor="middle" fill="#F8E5A6" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600">RELIABLE OUTCOMES</text>
-
-          <rect x="20" y="154" width="1080" height="36" rx="4" fill="#060911" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1"/>
-          <text x="560" y="177" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" letter-spacing="1.1">
-            SECTOR-FIT EXECUTION: EVERY ENVIRONMENT GETS THE RIGHT MIX OF F&amp;B, SOURCING, SALES, MARKETING &amp; IT
-          </text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- Executive Graphical CTA Section with Dual Rotating Rings -->
-  <section class="relative py-24 bg-obsidian blueprint-grid border-t border-gold/20 overflow-hidden">
-    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none animate-pulse-orb"></div>
-    <svg viewBox="0 0 200 200" class="absolute left-8 bottom-4 w-56 h-56 text-gold/25 animate-slow-spin pointer-events-none">
-      <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 6"/>
-      <polygon points="100,12 188,100 100,188 12,100" fill="none" stroke="currentColor" stroke-width="0.9"/>
-      <circle cx="100" cy="100" r="45" fill="none" stroke="currentColor" stroke-width="0.9"/>
-    </svg>
-    <svg viewBox="0 0 200 200" class="hidden sm:block absolute right-12 bottom-6 w-44 h-44 text-goldbright/20 animate-reverse-spin pointer-events-none">
-      <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 6"/>
-      <rect x="44" y="44" width="112" height="112" fill="none" stroke="currentColor" stroke-width="0.9"/>
-    </svg>
-
-    <div class="relative max-w-5xl mx-auto px-6 text-center">
-      <div class="inline-flex items-center gap-2.5 px-4 py-2 border border-gold/40 bg-obsidian/85 mb-5">
-        <span class="w-2 h-2 rotate-45 bg-goldbright animate-ping"></span>
-        <span class="text-xs uppercase tracking-[0.24em] text-goldbright font-bold">Sector-Specific Consultation</span>
-      </div>
-      <h2 class="text-4xl sm:text-5xl font-serif text-white leading-tight mb-6 font-bold">
-        Ready to Align Your Sector With <span class="text-gold-gradient italic">End-to-End Execution?</span>
-      </h2>
-      <p class="text-slate-200 max-w-2xl mx-auto text-lg md:text-xl font-normal leading-relaxed mb-10">
-        Connect with PRG Hospitality to map F&amp;B, sourcing, sales, marketing, and IT automation to your facility or multi-site operation.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="contact.html" class="px-9 py-4 btn-gold-gradient text-abyss text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold transition-all">
-          Contact Our Team
-        </a>
-        <a href="approach.html" class="px-9 py-4 border border-gold/45 bg-obsidian/80 text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-bold hover:border-goldbright hover:text-goldbright transition-all">
-          See Our Approach
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-abyss text-slate-300 border-t border-gold/15">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid grid-cols-1 md:grid-cols-12 gap-12">
-      <div class="md:col-span-4 space-y-5">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 border border-gold flex items-center justify-center font-display text-goldbright font-bold text-base">PRG</div>
-          <div>
-            <span class="block font-display text-white text-lg tracking-[0.16em]">PRG HOSPITALITY</span>
-            <span class="block text-xs uppercase tracking-[0.22em] text-gold font-semibold">Hotels &bull; Healthcare &bull; Data Centers &bull; IT</span>
-          </div>
-        </div>
-        <p class="text-sm sm:text-base leading-relaxed text-slate-300">
-          Customer-focused F&amp;B operations, sourcing, sales, marketing, and IT automation across hospitality, healthcare, data centers, corporate offices, and field sites.
-        </p>
-        <div class="flex flex-wrap items-center gap-2.5 pt-2">
-          <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">Hospitality &amp; Care</span>
-          <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">IT &amp; Data Centers</span>
-          <span class="px-3 py-1 border border-gold/30 text-xs uppercase tracking-wider text-goldbright font-semibold">Corporate &amp; Field</span>
-        </div>
-      </div>
-
-      <div class="md:col-span-2">
-        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">Pages</h4>
-        <ul class="space-y-3 text-sm sm:text-base">
-          <li><a href="index.html" class="hover:text-goldbright transition-colors">Home</a></li>
-          <li><a href="about.html" class="hover:text-goldbright transition-colors">About Us</a></li>
-          <li><a href="services.html" class="hover:text-goldbright transition-colors">Services</a></li>
-          <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></li>
-          <li><a href="approach.html" class="hover:text-goldbright transition-colors">Approach</a></li>
-          <li><a href="contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></li>
-        </ul>
-      </div>
-
-      <div class="md:col-span-3">
-        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">Sectors</h4>
-        <ul class="space-y-3 text-sm sm:text-base">
-          <li><a href="sectors.html#hospitality-resorts" class="hover:text-goldbright transition-colors">Hospitality, Resorts &amp; Banquets</a></li>
-          <li><a href="sectors.html#healthcare-hospitals" class="hover:text-goldbright transition-colors">Healthcare &amp; Hospitals</a></li>
-          <li><a href="sectors.html#it-datacenter" class="hover:text-goldbright transition-colors">IT, Data Centers &amp; Telemetry</a></li>
-          <li><a href="sectors.html#corporate-campuses" class="hover:text-goldbright transition-colors">Corporate Offices &amp; Campuses</a></li>
-          <li><a href="sectors.html#field-infrastructure" class="hover:text-goldbright transition-colors">Field &amp; Multi-Site Operations</a></li>
-        </ul>
-      </div>
-
-      <div class="md:col-span-3">
-        <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">Advisory Desk</h4>
-        <ul class="space-y-3 text-sm sm:text-base">
-          <li class="flex items-start gap-2.5">
-            <span class="text-goldbright">&#9670;</span>
-            <span>Guwahati, Assam &amp; Multi-Site Operations Desk, India</span>
-          </li>
-          <li class="flex items-center gap-2.5">
-            <span class="text-goldbright">&#9670;</span>
-            <a href="mailto:advisory@prghospitality.com" class="hover:text-goldbright transition-colors">advisory@prghospitality.com</a>
-          </li>
-          <li class="flex items-center gap-2.5">
-            <span class="text-goldbright">&#9670;</span>
-            <span>Mon &ndash; Sat &bull; 09:30 &ndash; 18:30 IST</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="border-t border-white/10 py-6 px-6 lg:px-10 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-slate-400">
-      <p>&copy; 2026 PRG Hospitality Advisory. All Rights Reserved.</p>
-      <p class="mt-2 sm:mt-0 text-goldbright font-medium">Hospitality &bull; Healthcare &bull; Data Centers &bull; Corporate &bull; Field</p>
     </div>
   </footer>
 
   <script>
-    const btn = document.getElementById('menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    if (btn && menu) {
-      btn.addEventListener('click', () => menu.classList.toggle('hidden'));
-    }
-
-    const navDropdownToggle = document.getElementById('nav-sectors-toggle');
-    const navDropdownMenu = document.getElementById('nav-sectors-menu');
-    if (navDropdownToggle && navDropdownMenu) {
-      navDropdownToggle.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const isHidden = navDropdownMenu.classList.toggle('hidden');
-        navDropdownToggle.setAttribute('aria-expanded', String(!isHidden));
-      });
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('#nav-sectors-dropdown')) {
-          navDropdownMenu.classList.add('hidden');
-          navDropdownToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }
-
-    const sectorMeta = {
-      all: {
-        tag: 'All 5 Sectors Active',
-        title: 'Cross-Industry Customer & Site Coverage',
-        desc: 'From guest-facing hotels and clinical wards to 24/7 data center & telemetry sites, corporate campuses, and distributed field crews—pick any sector in the dropdown to inspect tailored deliverables.',
-        jumpHref: '#sector-profiles',
-        items: [
-          ['F&B & Cold-Chain Sourcing', 'Menus • Diets • FIFO'],
-          ['Customer Sales & Marketing', 'B2B • Events • Campaigns'],
-          ['IT Automation & Telemetry', 'PMS • POS • Cloud • Sync']
-        ]
-      },
-      'hospitality-resorts': {
-        tag: 'Sector 01 Selected',
-        title: 'Hospitality, Resorts & Banquet Properties',
-        desc: 'Fast dining and bar execution, audited ingredient sourcing, group/event sales packages, seasonal promotions, and dependable guest Wi-Fi & POS reporting.',
-        jumpHref: '#hospitality-resorts',
-        items: [
-          ['F&B & Banquet Flow', 'Dining • Lounge • Events'],
-          ['Event & Guest Sales', 'Banquets • Loyalty • Web'],
-          ['Property & Wi-Fi IT', 'PMS • POS • Guest Net']
-        ]
-      },
-      'healthcare-hospitals': {
-        tag: 'Sector 02 Selected',
-        title: 'Healthcare, Hospitals & Diagnostic Centers',
-        desc: 'Dietary-safe patient trays, clean cold-chain FIFO kitchen sourcing, 24/7 visitor/attendant dining, partner outreach, and reliable campus IT.',
-        jumpHref: '#healthcare-hospitals',
-        items: [
-          ['Clinical Trays & Hygiene', 'Diets • Allergens • FIFO'],
-          ['Attendant Dining & Care', '24/7 Cafeteria • Outreach'],
-          ['Campus IT & Tracking', 'Tray Logs • Network SLA']
-        ]
-      },
-      'it-datacenter': {
-        tag: 'Sector 03 Selected',
-        title: 'IT, Data Centers & Continuous Telemetry Sites',
-        desc: 'On-time shift meals and hydration for NOC & server crews, automated SFTP log sync, live telemetry dashboards, and network/firewall uptime support.',
-        jumpHref: '#it-datacenter',
-        items: [
-          ['24/7 Shift Meals & Stock', 'Night Kits • Auto Reorder'],
-          ['Telemetry & SFTP Sync', 'Dashboards • Log Mirroring'],
-          ['Infra & Security Ops', 'PMS/POS • Cloud • VLANs • SLA']
-        ]
-      },
-      'corporate-campuses': {
-        tag: 'Sector 04 Selected',
-        title: 'Corporate Offices & Multi-Floor Campuses',
-        desc: 'Peak-hour cafeteria flow, client meeting hospitality, corporate/townhall event sales, employer/client campaigns, and reliable workplace IT.',
-        jumpHref: '#corporate-campuses',
-        items: [
-          ['Cafeteria & Client Dining', 'Lunch Flow • Boardrooms'],
-          ['Sales & Brand Campaigns', 'Events • Portals • Comms'],
-          ['Workplace IT & AV', 'Wi-Fi • Rooms • Helpdesk']
-        ]
-      },
-      'field-infrastructure': {
-        tag: 'Sector 05 Selected',
-        title: 'Field & Multi-Site Infrastructure Operations',
-        desc: 'Route meal and hydration packs for traveling inspection teams, regional supply points, automated remote data sync, and status visibility.',
-        jumpHref: '#field-infrastructure',
-        items: [
-          ['Field Kits & Route Stock', 'Crew Meals • Regional Par'],
-          ['Stakeholder Reporting', 'Status Digests • Comms'],
-          ['Remote Sync & Field IT', 'Station Logs • Dashboards']
-        ]
-      }
-    };
-
-    const dropdown = document.getElementById('sector-select-dropdown');
-    const jumpBtn = document.getElementById('sector-jump-btn');
-    const sectorBlocks = document.querySelectorAll('.sector-block');
-    const liveTag = document.getElementById('live-sector-tag');
-    const liveTitle = document.getElementById('live-sector-title');
-    const liveDesc = document.getElementById('live-sector-desc');
-    const liveHighlights = document.getElementById('live-sector-highlights');
-
-    function updateSectorView(selectedValue) {
-      const meta = sectorMeta[selectedValue] || sectorMeta.all;
-      if (liveTag) liveTag.textContent = meta.tag;
-      if (liveTitle) liveTitle.textContent = meta.title;
-      if (liveDesc) liveDesc.textContent = meta.desc;
-      if (jumpBtn) jumpBtn.setAttribute('href', meta.jumpHref);
-
-      if (liveHighlights) {
-        liveHighlights.innerHTML = meta.items
-          .map(
-            ([left, right]) =>
-              `<div class="p-3 bg-abyss/90 border border-gold/25 flex items-center justify-between">
-                 <span class="text-slate-200 font-semibold">${left}</span>
-                 <span class="text-goldbright font-bold">${right}</span>
-               </div>`
-          )
-          .join('');
+    (() => {
+      const btn = document.getElementById('menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', () => {
+          const isHidden = menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+        });
       }
 
-      sectorBlocks.forEach((block) => {
-        const blockSector = block.getAttribute('data-sector');
-        const blockId = block.getAttribute('id');
-        const show = selectedValue === 'all' || blockSector === selectedValue || (selectedValue === 'it-datacenter' && blockId === 'it-comprehensive-suite');
-        block.classList.toggle('hidden', !show);
-      });
-    }
-
-    if (dropdown) {
-      dropdown.addEventListener('change', (e) => {
-        const val = e.target.value;
-        updateSectorView(val);
-        if (val !== 'all') {
-          const targetEl = document.getElementById(val);
-          if (targetEl) {
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }
-      });
-    }
+      const progressBar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        if (!progressBar) return;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = `${h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0}%`;
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
