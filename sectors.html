@@ -82,26 +82,6 @@
     .glass-panel:hover .sector-media-frame img {
       transform: scale(1.03);
     }
-
-    /* Non-clickable hover dropdown for Sectors in header */
-    .sectors-dropdown-wrap {
-      position: relative;
-    }
-    .sectors-dropdown-panel {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      transform: translateX(-50%);
-      padding-top: 12px;
-      width: 340px;
-      z-index: 60;
-    }
-    .sectors-dropdown-wrap:hover .sectors-dropdown-panel,
-    .sectors-dropdown-wrap:focus-within .sectors-dropdown-panel,
-    .sectors-dropdown-wrap.is-open .sectors-dropdown-panel {
-      display: block;
-    }
   </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-white">
@@ -126,42 +106,7 @@
         <a href="index.html" data-page="index.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Home</a>
         <a href="about.html" data-page="about.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">About</a>
         <a href="services.html" data-page="services.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Services</a>
-
-        <!-- Non-clickable Sectors hover dropdown -->
-        <div class="sectors-dropdown-wrap" tabindex="0" aria-haspopup="true" aria-label="Sectors Menu">
-          <span role="button" aria-disabled="true" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-white inline-flex items-center gap-1.5 cursor-default select-none after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:w-full">
-            <span>Sectors</span>
-            <svg class="w-3.5 h-3.5 text-goldbright transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </span>
-          <div class="sectors-dropdown-panel">
-            <div class="bg-obsidian border border-gold/60 rounded-md shadow-2xl p-2.5 space-y-1">
-              <div class="px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-goldbright font-bold border-b border-gold/25">
-                Hover &amp; Select Sector Brief
-              </div>
-              <a href="#sec-hospitality" class="block px-3 py-2 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-gold/30 transition-colors">
-                Hotels, Resorts &amp; Destination Dining
-              </a>
-              <a href="#sec-healthcare" class="block px-3 py-2 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-gold/30 transition-colors">
-                Hospitals &amp; Clinical Nutrition Environments
-              </a>
-              <a href="#sec-it-datacenter" class="block px-3 py-2 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-gold/30 transition-colors">
-                IT Parks, Data Centres &amp; Round-the-Clock Hubs
-              </a>
-              <a href="#sec-corporate" class="block px-3 py-2 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-gold/30 transition-colors">
-                Corporate Offices &amp; Workplace Cafeterias
-              </a>
-              <a href="#sec-institutional" class="block px-3 py-2 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-gold/30 transition-colors">
-                Institutions, Campuses &amp; Distributed Sites
-              </a>
-              <a href="#sec-malls" class="block px-3 py-2 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-gold/30 transition-colors">
-                Malls and Food Court
-              </a>
-            </div>
-          </div>
-        </div>
-
+        <a href="sectors.html" data-page="sectors.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-white after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:w-full">Sectors</a>
         <a href="approach.html" data-page="approach.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Approach</a>
         <a href="contact.html" data-page="contact.html" class="ml-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] bg-gold border border-goldbright/80 text-white hover:bg-white hover:text-abyss font-bold transition-all">Contact Us</a>
       </nav>
@@ -193,15 +138,7 @@
       <a href="index.html" data-page="index.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Home</a>
       <a href="about.html" data-page="about.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">About</a>
       <a href="services.html" data-page="services.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Services</a>
-      <div class="py-2 space-y-1 border-l-2 border-goldbright pl-3">
-        <span class="block text-sm uppercase tracking-[0.18em] text-white font-bold">Sectors</span>
-        <a href="#sec-hospitality" class="mobile-nav-link block py-1.5 text-xs text-slate-300 hover:text-goldbright">Hotels, Resorts &amp; Destination Dining</a>
-        <a href="#sec-healthcare" class="mobile-nav-link block py-1.5 text-xs text-slate-300 hover:text-goldbright">Hospitals &amp; Clinical Nutrition Environments</a>
-        <a href="#sec-it-datacenter" class="mobile-nav-link block py-1.5 text-xs text-slate-300 hover:text-goldbright">IT Parks, Data Centres &amp; Round-the-Clock Hubs</a>
-        <a href="#sec-corporate" class="mobile-nav-link block py-1.5 text-xs text-slate-300 hover:text-goldbright">Corporate Offices &amp; Workplace Cafeterias</a>
-        <a href="#sec-institutional" class="mobile-nav-link block py-1.5 text-xs text-slate-300 hover:text-goldbright">Institutions, Campuses &amp; Distributed Sites</a>
-        <a href="#sec-malls" class="mobile-nav-link block py-1.5 text-xs text-slate-300 hover:text-goldbright">Malls and Food Court</a>
-      </div>
+      <a href="sectors.html" data-page="sectors.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-white font-bold pl-3 border-l-2 border-goldbright">Sectors</a>
       <a href="approach.html" data-page="approach.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Approach</a>
       <a href="contact.html" data-page="contact.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Contact Us</a>
     </div>
@@ -225,7 +162,7 @@
             Just as healthcare dining requires timestamped hygiene checklists, shift-calibrated forecasting, and multi-counter visibility rather than generic office catering, every sector in our portfolio runs on its own distinct operational brief.
           </p>
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Hover over <strong>Sectors</strong> in the header or use the quick index below to jump directly into each environment&rsquo;s pain points, solutions, deployment steps, and operational controls.
+            Use the quick sector index below to jump directly into each environment&rsquo;s pain points, solutions, deployment steps, and operational controls.
           </p>
 
           <!-- Sector Jump Pills (All 6 Exact Sectors) -->
@@ -451,7 +388,7 @@
             <div class="lg:col-span-7 space-y-5">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="p-5 rounded-md bg-obsidian/90 border border-gold/35 space-y-2.5">
-                  <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-extrabold">24/7 Hub Pain Points</h3>
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-rose-400 font-extrabold flex items-center gap-2"><svg class="w-4 h-4 text-rose-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg><span>24/7 Hub Pain Points</span></h3>
                   <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
                     <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Late-night and graveyard shift engineers facing closed counters or cold leftover options</span></li>
                     <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Manual daily data consolidation across remote sites, SFTP drops, or sensor/telemetry feeds</span></li>
@@ -517,7 +454,7 @@
             <div class="lg:col-span-7 space-y-5">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="p-5 rounded-md bg-obsidian/90 border border-gold/35 space-y-2.5">
-                  <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-extrabold">Corporate Cafeteria Pain Points</h3>
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-rose-400 font-extrabold flex items-center gap-2"><svg class="w-4 h-4 text-rose-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg><span>Corporate Cafeteria Pain Points</span></h3>
                   <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
                     <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Peak lunch-hour bottlenecks at billing counters, hot lines, and pickup shelves</span></li>
                     <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Menu fatigue and inconsistent food quality across multiple in-house food partners</span></li>
@@ -583,7 +520,7 @@
             <div class="lg:col-span-7 space-y-5">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="p-5 rounded-md bg-obsidian/90 border border-gold/35 space-y-2.5">
-                  <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-extrabold">Institutional &amp; Multi-Site Pain Points</h3>
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-rose-400 font-extrabold flex items-center gap-2"><svg class="w-4 h-4 text-rose-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg><span>Institutional &amp; Multi-Site Pain Points</span></h3>
                   <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
                     <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Wide variation in food quality, portion sizes, and hygiene across regional or campus sites</span></li>
                     <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Uncoordinated local buying leading to price gaps, contract blind spots, and waste</span></li>
@@ -649,7 +586,7 @@
             <div class="lg:col-span-7 space-y-5">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="p-5 rounded-md bg-obsidian/90 border border-gold/35 space-y-2.5">
-                  <h3 class="text-xs uppercase tracking-[0.2em] text-goldbright font-extrabold">Food Court &amp; Mall Pain Points</h3>
+                  <h3 class="text-xs uppercase tracking-[0.2em] text-rose-400 font-extrabold flex items-center gap-2"><svg class="w-4 h-4 text-rose-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg><span>Food Court &amp; Mall Pain Points</span></h3>
                   <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
                     <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Weekend and festive crowding causing long order queues, tray clutter, and slow table turns</span></li>
                     <li class="flex items-start gap-2"><svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><line x1="5.8" y1="5.8" x2="10.2" y2="10.2"/><line x1="10.2" y1="5.8" x2="5.8" y2="10.2"/></svg><span>Uneven food-safety, cleanliness, and waste-disposal standards across multiple food stalls</span></li>
@@ -824,12 +761,12 @@
         <div class="lg:col-span-2 space-y-3">
           <h3 class="text-xs uppercase tracking-[0.2em] text-white font-bold">Pages</h3>
           <ul class="space-y-2.5 text-sm text-slate-300">
-            <li><a href="index.html" class="hover:text-goldbright transition-colors">Home</a></span></li>
-            <li><a href="about.html" class="hover:text-goldbright transition-colors">About Us</a></span></li>
-            <li><a href="services.html" class="hover:text-goldbright transition-colors">Services</a></span></li>
-            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></span></li>
-            <li><a href="approach.html" class="hover:text-goldbright transition-colors">Approach</a></span></li>
-            <li><a href="contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></span></li>
+            <li><a href="index.html" class="hover:text-goldbright transition-colors">Home</a></li>
+            <li><a href="about.html" class="hover:text-goldbright transition-colors">About Us</a></li>
+            <li><a href="services.html" class="hover:text-goldbright transition-colors">Services</a></li>
+            <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></li>
+            <li><a href="approach.html" class="hover:text-goldbright transition-colors">Approach</a></li>
+            <li><a href="contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></li>
           </ul>
         </div>
 
@@ -882,23 +819,6 @@
         btn.addEventListener('click', () => {
           const isHidden = menu.classList.toggle('hidden');
           btn.setAttribute('aria-expanded', String(!isHidden));
-        });
-      }
-
-      // Keep Sectors trigger non-clickable while allowing touch/keyboard toggle
-      const sectorWrap = document.querySelector('.sectors-dropdown-wrap');
-      if (sectorWrap) {
-        const trigger = sectorWrap.querySelector('[role="button"]');
-        if (trigger) {
-          trigger.addEventListener('click', (e) => {
-            e.preventDefault();
-            sectorWrap.classList.toggle('is-open');
-          });
-        }
-        document.addEventListener('click', (e) => {
-          if (!sectorWrap.contains(e.target)) {
-            sectorWrap.classList.remove('is-open');
-          }
         });
       }
 
