@@ -107,8 +107,8 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="https://prghospitality.in/" class="nav-item active">About</a>
-        <a href="https://prghospitality.in/about.html" class="nav-item">Home</a>
+        <a href="https://prghospitality.in/" class="nav-item">Home</a>
+        <a href="https://prghospitality.in/about.html" class="nav-item">About</a>
         <a href="https://prghospitality.in/services.html" class="nav-item">Services</a>
         <a href="https://prghospitality.in/sectors.html" class="nav-item">Sectors</a>
         <a href="https://prghospitality.in/approach.html" class="nav-item">Approach</a>
@@ -155,7 +155,7 @@
     </div>
 
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
-      <a href="https://prghospitality.in/" class="active">Home</a>
+      <a href="https://prghospitality.in/">Home</a>
       <a href="https://prghospitality.in/about.html">About</a>
       <a href="https://prghospitality.in/services.html">Services</a>
       <a href="https://prghospitality.in/sectors.html">Sectors</a>
@@ -598,5 +598,35 @@ ${notes}`
       });
     })();
   </script>
+
+  <script>
+(function () {
+  var rawPath = window.location.pathname || '/';
+  var cleanPath = rawPath.split('?')[0].split('#')[0];
+  var page = cleanPath.substring(cleanPath.lastIndexOf('/') + 1).toLowerCase() || 'index.html';
+  if (page === '' || page === 'index') page = 'index.html';
+
+  document.querySelectorAll('.desktop-nav .nav-item, .mobile-nav a').forEach(function (a) {
+    if (a.classList.contains('header-cta')) return;
+    var href = (a.getAttribute('href') || '').split('?')[0].split('#')[0];
+    var target = href.substring(href.lastIndexOf('/') + 1).toLowerCase() || 'index.html';
+    if (target === '') target = 'index.html';
+    a.classList.toggle('active', target === page);
+  });
+
+  var toggleBtn = document.getElementById('mobile-toggle');
+  var mobileNav = document.getElementById('mobile-nav');
+  if (toggleBtn && mobileNav && !toggleBtn.dataset.bound) {
+    toggleBtn.dataset.bound = 'true';
+    toggleBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var isOpen = mobileNav.classList.toggle('open');
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+})();
+</script>
+  
 </body>
 </html>
