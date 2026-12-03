@@ -108,62 +108,102 @@
 </head>
 <body class="antialiased selection:bg-gold selection:text-white">
 
-  <!-- Universal Fixed Top Navigation -->
-  <header id="site-header" class="fixed top-0 inset-x-0 z-50 bg-abyss/95 backdrop-blur-xl border-b border-gold/35">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-22 py-3 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
-        <div class="relative w-12 h-12 flex items-center justify-center">
-          <svg viewBox="0 0 48 48" class="w-12 h-12 text-goldbright animate-slow-spin">
-            <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <!-- Executive Header -->
+  <header id="site-header" class="site-header">
+    <div class="site-header-inner">
+      <a href="https://prghospitality.in/" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="24" height="24">
+            <polygon points="18,3 33,18 18,33 3,18" fill="none" stroke="#B592FF" stroke-width="1.5"/>
+            <text x="18" y="21" text-anchor="middle" fill="#FFFFFF" font-family="Cinzel, Georgia, serif" font-size="8.5" font-weight="700" letter-spacing="0.8">PRG</text>
           </svg>
-          <span class="relative font-display text-xs font-bold tracking-widest text-white">PRG</span>
-        </div>
-        <div>
-          <span class="block font-display text-white text-lg sm:text-xl tracking-[0.16em] leading-none">PRG HOSPITALITY</span>
-          <span class="block text-[11px] uppercase tracking-[0.26em] text-goldbright mt-1.5 font-semibold">F&amp;B &bull; Sourcing &bull; IT Automation</span>
-        </div>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">PRG HOSPITALITY</span>
+          <span class="brand-tagline">F&amp;B &bull; Sourcing &bull; IT Automation</span>
+        </span>
       </a>
 
-      <nav id="desktop-nav" aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
-        <a href="index.html" data-page="index.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Home</a>
-        <a href="about.html" data-page="about.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">About</a>
-        <a href="services.html" data-page="services.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Services</a>
-        <a href="sectors.html" data-page="sectors.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-slate-200 hover:text-white transition-colors">Sectors</a>
-        <a href="approach.html" data-page="approach.html" class="nav-link relative py-1 text-xs uppercase tracking-[0.18em] font-semibold text-white after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:w-full">Approach</a>
-        <a href="contact.html" data-page="contact.html" class="ml-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] bg-gold border border-goldbright/80 text-white hover:bg-white hover:text-abyss font-bold transition-all">Contact Us</a>
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="https://prghospitality.in/" class="nav-item active">About</a>
+        <a href="https://prghospitality.in/about.html" class="nav-item">Home</a>
+        <a href="https://prghospitality.in/services.html" class="nav-item">Services</a>
+        <a href="https://prghospitality.in/sectors.html" class="nav-item">Sectors</a>
+        <a href="https://prghospitality.in/approach.html" class="nav-item">Approach</a>
       </nav>
 
-      <div class="hidden sm:flex lg:hidden xl:flex items-center gap-2 shrink-0" aria-label="Header Social Links">
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-8 h-8 flex items-center justify-center rounded bg-obsidian border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+      <div class="header-actions">
+        <div class="social-links" aria-label="Social Media Links">
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.67H6.12V17.34H8.34M7.23 9.75A1.29 1.29 0 0 0 8.52 8.46A1.29 1.29 0 0 0 7.23 7.17A1.29 1.29 0 0 0 5.94 8.46A1.29 1.29 0 0 0 7.23 9.75M18 17.34V13.6C18 11.59 16.93 10.66 15.5 10.66C14.35 10.66 13.84 11.29 13.55 11.74V10.67H11.33C11.36 11.26 11.33 17.34 11.33 17.34H13.55V13.62C13.55 13.42 13.56 13.22 13.62 13.08C13.78 12.68 14.15 12.27 14.77 12.27C15.57 12.27 15.89 12.88 15.89 13.77V17.34H18Z"/>
+            </svg>
+          </a>
+          <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+            </svg>
+          </a>
+        </div>
+
+        <a href="https://prghospitality.in/contact.html" class="header-cta">Contact Us</a>
+
+        <button id="mobile-toggle" class="mobile-toggle" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-progress" aria-hidden="true">
+      <div id="scroll-progress-bar" class="header-progress-bar"></div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="https://prghospitality.in/" class="active">Home</a>
+      <a href="https://prghospitality.in/about.html">About</a>
+      <a href="https://prghospitality.in/services.html">Services</a>
+      <a href="https://prghospitality.in/sectors.html">Sectors</a>
+      <a href="https://prghospitality.in/approach.html">Approach</a>
+      <div class="mobile-social-row" aria-label="Social Media Links">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.67H6.12V17.34H8.34M7.23 9.75A1.29 1.29 0 0 0 8.52 8.46A1.29 1.29 0 0 0 7.23 7.17A1.29 1.29 0 0 0 5.94 8.46A1.29 1.29 0 0 0 7.23 9.75M18 17.34V13.6C18 11.59 16.93 10.66 15.5 10.66C14.35 10.66 13.84 11.29 13.55 11.74V10.67H11.33C11.36 11.26 11.33 17.34 11.33 17.34H13.55V13.62C13.55 13.42 13.56 13.22 13.62 13.08C13.78 12.68 14.15 12.27 14.77 12.27C15.57 12.27 15.89 12.88 15.89 13.77V17.34H18Z"/>
+          </svg>
         </a>
-        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 flex items-center justify-center rounded bg-obsidian border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"/></svg>
+        <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
         </a>
-        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="w-8 h-8 flex items-center justify-center rounded bg-obsidian border border-gold/45 text-slate-200 hover:text-white hover:border-goldbright transition-colors">
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+          </svg>
         </a>
       </div>
-
-      <button id="menu-btn" aria-label="Menu" aria-expanded="false" class="lg:hidden text-white p-2.5 border border-gold/55 bg-obsidian">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
-    </div>
-
-    <div class="w-full h-[2.5px] bg-obsidian overflow-hidden">
-      <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-gold via-goldbright to-white transition-[width] duration-75 ease-out"></div>
-    </div>
-
-    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-t border-gold/30 px-6 py-5 space-y-1.5">
-      <a href="index.html" data-page="index.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Home</a>
-      <a href="about.html" data-page="about.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">About</a>
-      <a href="services.html" data-page="services.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Services</a>
-      <a href="sectors.html" data-page="sectors.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Sectors</a>
-      <a href="approach.html" data-page="approach.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-white font-bold pl-3 border-l-2 border-goldbright">Approach</a>
-      <a href="contact.html" data-page="contact.html" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Contact Us</a>
-    </div>
+      <a href="https://prghospitality.in/contact.html" class="header-cta">Contact Us</a>
+    </nav>
   </header>
 
   <main>
