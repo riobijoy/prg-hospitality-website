@@ -478,6 +478,8 @@ a {
 }
 
 .mobile-toggle {
+  position: relative;
+  z-index: 1002;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -488,6 +490,7 @@ a {
   border: 1px solid var(--border-dark);
   color: var(--text-white);
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .mobile-nav {
@@ -501,6 +504,8 @@ a {
 
 .mobile-nav.open {
   display: flex;
+  position: relative;
+  z-index: 1001;
 }
 
 .mobile-nav a {
