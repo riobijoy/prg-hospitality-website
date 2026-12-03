@@ -28,11 +28,11 @@
     if (window.location.pathname === '/index.html') {
       window.history.replaceState(null, '', '/');
     }
-  </script> 
+  </script>
 </head>
 <body>
 
- <!-- Executive Header -->
+  <!-- Executive Header -->
   <header id="site-header" class="site-header">
     <div class="site-header-inner">
       <a href="https://prghospitality.in/" class="brand-link">
@@ -129,6 +129,7 @@
       <a href="https://prghospitality.in/contact.html" class="header-cta">Contact Us</a>
     </nav>
   </header>
+
   <main>
     <!-- Hero Section -->
     <section class="hero-section blueprint-grid">
@@ -902,12 +903,28 @@
       window.addEventListener('scroll', handleScroll, { passive: true });
       handleScroll();
 
-      if (toggleBtn && mobileNav) {
-        toggleBtn.addEventListener('click', function () {
+      if (toggleBtn && mobileNav && !toggleBtn.dataset.bound) {
+        toggleBtn.dataset.bound = 'true';
+        toggleBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
           const isOpen = mobileNav.classList.toggle('open');
           toggleBtn.setAttribute('aria-expanded', String(isOpen));
         });
       }
+
+      const rawPath = window.location.pathname || '/';
+      const cleanPath = rawPath.split('?')[0].split('#')[0];
+      let page = cleanPath.substring(cleanPath.lastIndexOf('/') + 1).toLowerCase() || 'index.html';
+      if (page === '' || page === 'index') page = 'index.html';
+
+      document.querySelectorAll('.desktop-nav .nav-item, .mobile-nav a').forEach(function (a) {
+        if (a.classList.contains('header-cta')) return;
+        const href = (a.getAttribute('href') || '').split('?')[0].split('#')[0];
+        let target = href.substring(href.lastIndexOf('/') + 1).toLowerCase() || 'index.html';
+        if (target === '') target = 'index.html';
+        a.classList.toggle('active', target === page);
+      });
 
       const revealEls = document.querySelectorAll('.reveal-on-scroll');
       const revealObserver = new IntersectionObserver(function (entries, obs) {
@@ -976,35 +993,6 @@
       });
     })();
   </script>
-  
-  <script>
-(function () {
-  var rawPath = window.location.pathname || '/';
-  var cleanPath = rawPath.split('?')[0].split('#')[0];
-  var page = cleanPath.substring(cleanPath.lastIndexOf('/') + 1).toLowerCase() || 'index.html';
-  if (page === '' || page === 'index') page = 'index.html';
-
-  document.querySelectorAll('.desktop-nav .nav-item, .mobile-nav a').forEach(function (a) {
-    if (a.classList.contains('header-cta')) return;
-    var href = (a.getAttribute('href') || '').split('?')[0].split('#')[0];
-    var target = href.substring(href.lastIndexOf('/') + 1).toLowerCase() || 'index.html';
-    if (target === '') target = 'index.html';
-    a.classList.toggle('active', target === page);
-  });
-
-  var toggleBtn = document.getElementById('mobile-toggle');
-  var mobileNav = document.getElementById('mobile-nav');
-  if (toggleBtn && mobileNav && !toggleBtn.dataset.bound) {
-    toggleBtn.dataset.bound = 'true';
-    toggleBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      var isOpen = mobileNav.classList.toggle('open');
-      toggleBtn.setAttribute('aria-expanded', String(isOpen));
-    });
-  }
-})();
-</script>
-  
 </body>
 </html>
+```[cite: 39]
