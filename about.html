@@ -75,10 +75,39 @@
       box-shadow: 0 16px 32px -14px rgba(91, 50, 180, 0.45);
     }
   </style>
+  <script>
+(function () {
+  var rawPath = window.location.pathname || '/';
+  var cleanPath = rawPath.split('?')[0].split('#')[0];
+  var page = cleanPath.substring(cleanPath.lastIndexOf('/') + 1).toLowerCase() || 'index.html';
+  if (page === '' || page === 'index') page = 'index.html';
+
+  document.querySelectorAll('.desktop-nav .nav-item, .mobile-nav a').forEach(function (a) {
+    if (a.classList.contains('header-cta')) return;
+    var href = (a.getAttribute('href') || '').split('?')[0].split('#')[0];
+    var target = href.substring(href.lastIndexOf('/') + 1).toLowerCase() || 'index.html';
+    if (target === '') target = 'index.html';
+    a.classList.toggle('active', target === page);
+  });
+
+  var toggleBtn = document.getElementById('mobile-toggle');
+  var mobileNav = document.getElementById('mobile-nav');
+  if (toggleBtn && mobileNav && !toggleBtn.dataset.bound) {
+    toggleBtn.dataset.bound = 'true';
+    toggleBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var isOpen = mobileNav.classList.toggle('open');
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+})();
+</script>
+  
 </head>
 <body class="antialiased selection:bg-gold selection:text-white">
 
-  <!-- Executive Header -->
+ <!-- Executive Header -->
   <header id="site-header" class="site-header">
     <div class="site-header-inner">
       <a href="https://prghospitality.in/" class="brand-link">
@@ -95,8 +124,8 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="https://prghospitality.in/" class="nav-item active">About</a>
-        <a href="https://prghospitality.in/about.html" class="nav-item">Home</a>
+        <a href="https://prghospitality.in/" class="nav-item">Home</a>
+        <a href="https://prghospitality.in/about.html" class="nav-item">About</a>
         <a href="https://prghospitality.in/services.html" class="nav-item">Services</a>
         <a href="https://prghospitality.in/sectors.html" class="nav-item">Sectors</a>
         <a href="https://prghospitality.in/approach.html" class="nav-item">Approach</a>
@@ -143,7 +172,7 @@
     </div>
 
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
-      <a href="https://prghospitality.in/" class="active">Home</a>
+      <a href="https://prghospitality.in/">Home</a>
       <a href="https://prghospitality.in/about.html">About</a>
       <a href="https://prghospitality.in/services.html">Services</a>
       <a href="https://prghospitality.in/sectors.html">Sectors</a>
@@ -175,6 +204,7 @@
       <a href="https://prghospitality.in/contact.html" class="header-cta">Contact Us</a>
     </nav>
   </header>
+  
   <!-- 1. WHO ARE YOU (Generous pt-40 top spacing so fixed header never overlaps) -->
   <section class="relative pt-40 pb-20 bg-abyss blueprint-grid border-b border-gold/30 overflow-hidden">
     <div class="absolute top-28 right-12 w-80 h-80 rounded-full bg-gold/25 blur-3xl pointer-events-none animate-glow-pulse"></div>
