@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  
- <!-- Google Tag Manager -->
+  <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WVXMH46P"></script>
   <!-- Google Analytics 4 (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8E3ZBJE1FE"></script>
@@ -12,17 +11,29 @@
     gtag('js', new Date());
     gtag('config', 'G-8E3ZBJE1FE');
   </script>
-  
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home | PRG Hospitality — F&amp;B, Sourcing &amp; IT Automation</title>
-  <meta name="description" content="PRG Hospitality delivers specialized F&B operations, strategic sourcing, IT automation, and commercial turnaround advisory across six core sectors." />
+  <title>PRG Hospitality — F&amp;B Operations, Sourcing &amp; IT Automation</title>
+  <meta name="description" content="PRG Hospitality delivers F&amp;B operations, strategic sourcing, and IT automation across hospitality, healthcare, IT data centers, and corporate offices." />
+  <link rel="canonical" href="https://prghospitality.in/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050507'/%3E%3Cpolygon points='32,5 59,32 32,59 5,32' fill='none' stroke='%235B32B4' stroke-width='2.8'/%3E%3Crect x='16' y='16' width='32' height='32' fill='none' stroke='%239B72F2' stroke-width='1.5'/%3E%3Ctext x='32' y='37' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia, serif' font-size='15' font-weight='700' letter-spacing='1.5'%3EPRG%3C/text%3E%3C/svg%3E" />
+
+  <style>body { background-color: #050507; color: #FFFFFF; margin: 0; }</style>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  </noscript>
+
+  <link rel="stylesheet" href="./style.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="./style.css"></noscript>
+
   <script>
     tailwind.config = {
       theme: {
@@ -45,18 +56,24 @@
       }
     }
   </script>
+
+  <script>
+    if (window.location.pathname === '/index.html') {
+      window.history.replaceState(null, '', '/');
+    }
+  </script>
 </head>
 <body class="antialiased selection:bg-gold selection:text-white">
 
   <!-- Top Graphical Navigation (Jet Black + Royal Purple + Crisp White + Scroll Progress Bar) -->
   <header class="fixed top-0 inset-x-0 z-50 bg-abyss/95 backdrop-blur-xl border-b border-gold/35">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 h-22 py-3 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3.5 group">
+      <a href="https://prghospitality.in/" class="flex items-center gap-3.5 group">
         <div class="relative w-12 h-12 flex items-center justify-center">
-          <svg viewBox="0 0 48 48" class="w-12 h-12 text-goldbright animate-slow-spin">
+          <svg viewBox="0 0 48 48" class="w-12 h-12 text-goldbright animate-slow-spin" aria-hidden="true">
             <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="currentColor" stroke-width="1.5"/>
           </svg>
-          <svg viewBox="0 0 48 48" class="w-12 h-12 text-white/70 absolute inset-0">
+          <svg viewBox="0 0 48 48" class="w-12 h-12 text-white/70 absolute inset-0" aria-hidden="true">
             <rect x="10" y="10" width="28" height="28" fill="none" stroke="currentColor" stroke-width="0.9"/>
           </svg>
           <span class="relative font-display text-xs font-bold tracking-widest text-white">PRG</span>
@@ -67,13 +84,13 @@
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-7">
-        <a href="index.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:transition-all after:duration-300 text-white after:w-full">Home</a>
-        <a href="about.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:transition-all after:duration-300 text-slate-200 hover:text-white after:w-0 hover:after:w-full">About</a>
-        <a href="services.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:transition-all after:duration-300 text-slate-200 hover:text-white after:w-0 hover:after:w-full">Services</a>
-        <a href="sectors.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:transition-all after:duration-300 text-slate-200 hover:text-white after:w-0 hover:after:w-full">Sectors</a>
-        <a href="approach.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:transition-all after:duration-300 text-slate-200 hover:text-white after:w-0 hover:after:w-full">Approach</a>
-        <a href="contact.html" class="ml-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] transition-all duration-300 bg-gold border border-goldbright/80 text-white hover:bg-white hover:text-abyss font-bold">Contact Us</a>
+      <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+        <a href="https://prghospitality.in/" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:transition-all after:duration-300 text-white after:w-full">Home</a>
+        <a href="https://prghospitality.in/about.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:transition-all after:duration-300 text-slate-200 hover:text-white after:w-0 hover:after:w-full">About</a>
+        <a href="https://prghospitality.in/services.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:transition-all after:duration-300 text-slate-200 hover:text-white after:w-0 hover:after:w-full">Services</a>
+        <a href="https://prghospitality.in/sectors.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:transition-all after:duration-300 text-slate-200 hover:text-white after:w-0 hover:after:w-full">Sectors</a>
+        <a href="https://prghospitality.in/approach.html" class="relative py-1 text-xs uppercase tracking-[0.18em] font-semibold transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-goldbright after:transition-all after:duration-300 text-slate-200 hover:text-white after:w-0 hover:after:w-full">Approach</a>
+        <a href="https://prghospitality.in/contact.html" class="ml-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] transition-all duration-300 bg-gold border border-goldbright/80 text-white hover:bg-white hover:text-abyss font-bold">Contact Us</a>
         <!-- Social Links: LinkedIn, Facebook, Twitter (X) -->
         <div class="hidden xl:flex items-center gap-2 pl-2 border-l border-gold/35">
           <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-8 h-8 flex items-center justify-center border border-gold/45 bg-obsidian text-white hover:bg-gold hover:border-goldbright transition-colors">
@@ -107,12 +124,12 @@
     </div>
 
     <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-t border-gold/30 px-6 py-5 space-y-1.5">
-      <a href="index.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-white font-bold pl-3 border-l-2 border-goldbright">Home</a>
-      <a href="about.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">About</a>
-      <a href="services.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Services</a>
-      <a href="sectors.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Sectors</a>
-      <a href="approach.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Approach</a>
-      <a href="contact.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Contact Us</a>
+      <a href="https://prghospitality.in/" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-white font-bold pl-3 border-l-2 border-goldbright">Home</a>
+      <a href="https://prghospitality.in/about.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">About</a>
+      <a href="https://prghospitality.in/services.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Services</a>
+      <a href="https://prghospitality.in/sectors.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Sectors</a>
+      <a href="https://prghospitality.in/approach.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Approach</a>
+      <a href="https://prghospitality.in/contact.html" class="block py-2.5 text-sm uppercase tracking-[0.18em] text-slate-200 hover:text-goldbright">Contact Us</a>
     </div>
   </header>
 
@@ -281,7 +298,7 @@
             </p>
           </div>
           <div class="pt-4 border-t border-slate-200">
-            <a href="about.html" class="text-xs uppercase tracking-[0.2em] text-gold font-bold hover:underline">Read About Us &rarr;</a>
+            <a href="https://prghospitality.in/about.html" class="text-xs uppercase tracking-[0.2em] text-gold font-bold hover:underline">Read About Us &rarr;</a>
           </div>
         </div>
 
@@ -298,7 +315,7 @@
             </p>
           </div>
           <div class="pt-4 border-t border-slate-200">
-            <a href="services.html" class="text-xs uppercase tracking-[0.2em] text-gold font-bold hover:underline">Explore All Services &rarr;</a>
+            <a href="https://prghospitality.in/services.html" class="text-xs uppercase tracking-[0.2em] text-gold font-bold hover:underline">Explore All Services &rarr;</a>
           </div>
         </div>
 
@@ -315,7 +332,7 @@
             </p>
           </div>
           <div class="pt-4 border-t border-slate-200">
-            <a href="sectors.html" class="text-xs uppercase tracking-[0.2em] text-gold font-bold hover:underline">View Sector Solutions &rarr;</a>
+            <a href="https://prghospitality.in/sectors.html" class="text-xs uppercase tracking-[0.2em] text-gold font-bold hover:underline">View Sector Solutions &rarr;</a>
           </div>
         </div>
 
@@ -352,7 +369,7 @@
             </p>
           </div>
           <div class="pt-4 border-t border-slate-200">
-            <a href="contact.html" class="text-xs uppercase tracking-[0.2em] text-gold font-bold hover:underline">Book Consultation &rarr;</a>
+            <a href="https://prghospitality.in/contact.html" class="text-xs uppercase tracking-[0.2em] text-gold font-bold hover:underline">Book Consultation &rarr;</a>
           </div>
         </div>
       </div>
@@ -369,7 +386,7 @@
             <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-goldbright font-bold mb-2">Brief Rollout Snapshot</p>
             <h2 class="text-3xl md:text-4xl font-serif text-white font-bold">Cafeteria Study to Go-Live</h2>
           </div>
-          <a href="services.html" class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold hover:underline">Full breakdown in Services &rarr;</a>
+          <a href="https://prghospitality.in/services.html" class="text-xs uppercase tracking-[0.2em] text-goldbright font-bold hover:underline">Full breakdown in Services &rarr;</a>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -629,7 +646,7 @@
         <!-- Sector 1: Hospitality -->
         <div class="glass-panel sector-card overflow-hidden flex flex-col reveal-on-scroll" data-sector="hospitality">
           <div class="relative h-56 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85" alt="Hospitality Banquet, Buffet and Bar Operations" class="w-full h-full object-cover opacity-80" />
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85" alt="Hospitality Banquet, Buffet and Bar Operations" loading="lazy" class="w-full h-full object-cover opacity-80" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
             <span class="absolute top-4 left-4 px-3.5 py-1.5 bg-gold border border-goldbright/60 text-xs uppercase tracking-[0.2em] text-white font-bold">01 / Hospitality</span>
           </div>
@@ -658,7 +675,7 @@
               </ul>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-goldbright font-bold">
-              <a href="services.html#culinary" class="hover:underline">Hospitality F&amp;B Specifications &rarr;</a>
+              <a href="https://prghospitality.in/services.html#culinary" class="hover:underline">Hospitality F&amp;B Specifications &rarr;</a>
             </div>
           </div>
         </div>
@@ -666,7 +683,7 @@
         <!-- Sector 2: Healthcare -->
         <div class="glass-panel sector-card overflow-hidden flex flex-col reveal-on-scroll" data-sector="healthcare">
           <div class="relative h-56 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=85" alt="Healthcare Therapeutic Diet and Tray-Line Operations" class="w-full h-full object-cover opacity-80" />
+            <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=85" alt="Healthcare Therapeutic Diet and Tray-Line Operations" loading="lazy" class="w-full h-full object-cover opacity-80" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
             <span class="absolute top-4 left-4 px-3.5 py-1.5 bg-gold border border-goldbright/60 text-xs uppercase tracking-[0.2em] text-white font-bold">02 / Healthcare</span>
           </div>
@@ -695,7 +712,7 @@
               </ul>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-goldbright font-bold">
-              <a href="sectors.html" class="hover:underline">Healthcare Dietary &amp; Safety Standards &rarr;</a>
+              <a href="https://prghospitality.in/sectors.html" class="hover:underline">Healthcare Dietary &amp; Safety Standards &rarr;</a>
             </div>
           </div>
         </div>
@@ -703,7 +720,7 @@
         <!-- Sector 3: IT & Data Centers -->
         <div class="glass-panel sector-card overflow-hidden flex flex-col reveal-on-scroll" data-sector="it-datacenter">
           <div class="relative h-56 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85" alt="IT and Data Center Shift Meal Kits and Pantry Operations" class="w-full h-full object-cover opacity-80" />
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85" alt="IT and Data Center Shift Meal Kits and Pantry Operations" loading="lazy" class="w-full h-full object-cover opacity-80" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
             <span class="absolute top-4 left-4 px-3.5 py-1.5 bg-gold border border-goldbright/60 text-xs uppercase tracking-[0.2em] text-white font-bold">03 / IT &amp; Data Centers</span>
           </div>
@@ -732,7 +749,7 @@
               </ul>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-goldbright font-bold">
-              <a href="approach.html" class="hover:underline">24/7 Shift Sourcing Workflow &rarr;</a>
+              <a href="https://prghospitality.in/approach.html" class="hover:underline">24/7 Shift Sourcing Workflow &rarr;</a>
             </div>
           </div>
         </div>
@@ -740,7 +757,7 @@
         <!-- Sector 4: Corporate Offices -->
         <div class="glass-panel sector-card overflow-hidden flex flex-col reveal-on-scroll" data-sector="corporate">
           <div class="relative h-56 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85" alt="Corporate Office Peak Lunch, Pantry and Catering Operations" class="w-full h-full object-cover opacity-80" />
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85" alt="Corporate Office Peak Lunch, Pantry and Catering Operations" loading="lazy" class="w-full h-full object-cover opacity-80" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
             <span class="absolute top-4 left-4 px-3.5 py-1.5 bg-gold border border-goldbright/60 text-xs uppercase tracking-[0.2em] text-white font-bold">04 / Corporate Offices</span>
           </div>
@@ -769,7 +786,7 @@
               </ul>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-goldbright font-bold">
-              <a href="contact.html" class="hover:underline">Request Corporate F&amp;B Brief &rarr;</a>
+              <a href="https://prghospitality.in/contact.html" class="hover:underline">Request Corporate F&amp;B Brief &rarr;</a>
             </div>
           </div>
         </div>
@@ -896,10 +913,10 @@
         Connect with PRG Hospitality for sector-specific F&amp;B workflows, vendor sourcing audits, and IT automation across hospitality, healthcare, IT data centers, and corporate offices.
       </p>
       <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="contact.html" class="px-9 py-4 btn-gold-gradient text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold transition-all">
+        <a href="https://prghospitality.in/contact.html" class="px-9 py-4 btn-gold-gradient text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold transition-all">
           Discuss Your Requirements
         </a>
-        <a href="services.html" class="px-9 py-4 bg-white text-abyss border border-white text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold hover:bg-gold hover:text-white hover:border-gold transition-all">
+        <a href="https://prghospitality.in/services.html" class="px-9 py-4 bg-white text-abyss border border-white text-xs sm:text-sm uppercase tracking-[0.2em] font-extrabold hover:bg-gold hover:text-white hover:border-gold transition-all">
           View All Capabilities
         </a>
       </div>
@@ -930,12 +947,12 @@
       <div class="md:col-span-2">
         <h4 class="text-white text-xs uppercase tracking-[0.2em] font-bold mb-5">Pages</h4>
         <ul class="space-y-3 text-sm sm:text-base">
-          <li><a href="index.html" class="hover:text-goldbright transition-colors">Home</a></li>
-          <li><a href="about.html" class="hover:text-goldbright transition-colors">About Us</a></li>
-          <li><a href="services.html" class="hover:text-goldbright transition-colors">Services</a></li>
-          <li><a href="sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></li>
-          <li><a href="approach.html" class="hover:text-goldbright transition-colors">Approach</a></li>
-          <li><a href="contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></li>
+          <li><a href="https://prghospitality.in/" class="hover:text-goldbright transition-colors">Home</a></li>
+          <li><a href="https://prghospitality.in/about.html" class="hover:text-goldbright transition-colors">About Us</a></li>
+          <li><a href="https://prghospitality.in/services.html" class="hover:text-goldbright transition-colors">Services</a></li>
+          <li><a href="https://prghospitality.in/sectors.html" class="hover:text-goldbright transition-colors">Sectors</a></li>
+          <li><a href="https://prghospitality.in/approach.html" class="hover:text-goldbright transition-colors">Approach</a></li>
+          <li><a href="https://prghospitality.in/contact.html" class="hover:text-goldbright transition-colors">Contact Us</a></li>
         </ul>
       </div>
 
