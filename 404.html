@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | PRG Hospitality</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050507'/%3E%3Cpolygon points='32,5 59,32 32,59 5,32' fill='none' stroke='%235B32B4' stroke-width='2.8'/%3E%3Crect x='16' y='16' width='32' height='32' fill='none' stroke='%239B72F2' stroke-width='1.5'/%3E%3Ctext x='32' y='37' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia, serif' font-size='15' font-weight='700' letter-spacing='1.5'%3EPRG%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://prghospitality.in/style.css" />
+  <style>
+    body {
+      background-color: #050507;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-playfair { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#050507] text-white selection:bg-[#5B32B4] selection:text-white">
+
+  <!-- Top Navigation -->
+  <header class="w-full border-b border-white/10 bg-[#050507]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="https://prghospitality.in/" class="flex items-center gap-3 group">
+        <svg class="w-9 h-9 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="12" fill="#050507"/>
+          <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="#5B32B4" stroke-width="2.8"/>
+          <rect x="16" y="16" width="32" height="32" fill="none" stroke="#9B72F2" stroke-width="1.5"/>
+          <text x="32" y="37" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="15" font-weight="700" letter-spacing="1.5">PRG</text>
+        </svg>
+        <span class="font-cinzel text-lg tracking-wider font-bold text-white">PRG HOSPITALITY</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="https://prghospitality.in/" class="hover:text-[#9B72F2] transition-colors">Home</a>
+        <a href="https://prghospitality.in/about.html" class="hover:text-[#9B72F2] transition-colors">About</a>
+        <a href="https://prghospitality.in/services.html" class="hover:text-[#9B72F2] transition-colors">Services</a>
+        <a href="https://prghospitality.in/sectors.html" class="hover:text-[#9B72F2] transition-colors">Sectors</a>
+        <a href="https://prghospitality.in/approach.html" class="hover:text-[#9B72F2] transition-colors">Approach</a>
+        <a href="https://prghospitality.in/contact.html" class="px-4 py-2 rounded-lg bg-[#5B32B4] hover:bg-[#6e41d1] text-white font-semibold transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 404 Main Content -->
+  <main class="flex-1 flex items-center justify-center px-6 py-20 relative overflow-hidden">
+    <!-- Subtle Ambient Glow -->
+    <div class="absolute w-96 h-96 bg-[#5B32B4]/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-2xl mx-auto text-center relative z-10">
+      <p class="text-xs uppercase tracking-[0.28em] text-[#9B72F2] font-semibold mb-4">Error 404 &bull; Route Unavailable</p>
+      <h1 class="font-cinzel text-7xl sm:text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 mb-4">
+        404
+      </h1>
+      <h2 class="font-playfair text-2xl sm:text-3xl font-semibold text-white mb-4">
+        This page could not be located.
+      </h2>
+      <p class="text-gray-400 text-base sm:text-lg leading-relaxed mb-10 max-w-xl mx-auto">
+        The link you followed may have moved, been renamed, or contained a typo. Return to the PRG Hospitality homepage or explore our operational advisory sections below.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://prghospitality.in/"
+           class="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-[#5B32B4] hover:bg-[#6e41d1] text-white font-semibold text-sm tracking-wide transition-all shadow-lg shadow-[#5B32B4]/30">
+          Back to Homepage
+        </a>
+        <a href="https://prghospitality.in/contact.html"
+           class="w-full sm:w-auto px-7 py-3.5 rounded-lg border border-white/15 hover:border-[#9B72F2] bg-white/5 hover:bg-white/10 text-gray-200 font-semibold text-sm tracking-wide transition-all">
+          Contact Advisory Team
+        </a>
+      </div>
+
+      <!-- Quick Directory Links -->
+      <div class="mt-14 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs uppercase tracking-widest text-gray-400">
+        <a href="https://prghospitality.in/about.html" class="hover:text-[#9B72F2] transition-colors">About</a>
+        <span>&bull;</span>
+        <a href="https://prghospitality.in/services.html" class="hover:text-[#9B72F2] transition-colors">Services</a>
+        <span>&bull;</span>
+        <a href="https://prghospitality.in/sectors.html" class="hover:text-[#9B72F2] transition-colors">Sectors</a>
+        <span>&bull;</span>
+        <a href="https://prghospitality.in/approach.html" class="hover:text-[#9B72F2] transition-colors">Approach</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-white/10 py-6 px-6 text-center text-xs text-gray-500">
+    &copy; 2026 PRG Hospitality. All rights reserved.
+  </footer>
+
+</body>
+</html>
