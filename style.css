@@ -1,4 +1,7 @@
-/* PRG Hospitality — Master Stylesheet (#050507 Jet Black, #5B32B4 / #8F64E8 Royal Purple, #FFFFFF Crisp White) */
+/* ==========================================================================
+   PRG Hospitality — Master Stylesheet
+   Palette: #050507 Jet Black, #5B32B4 / #8F64E8 Royal Purple, #FFFFFF White
+   ========================================================================== */
 
 :root {
   --bg-abyss: #050507;
@@ -11,16 +14,32 @@
   --text-white: #FFFFFF;
 }
 
+/* Base & Typography */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--bg-abyss);
   color: var(--text-white);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
   overflow-x: hidden;
 }
 
+.font-cinzel {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Gradient Text & Primary CTA Buttons */
 .text-gold-gradient {
   background: linear-gradient(135deg, #FFFFFF 0%, #D8C5FF 42%, #8F64E8 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -28,6 +47,7 @@ body {
   background: linear-gradient(135deg, #6E42CE 0%, #5B32B4 55%, #462394 100%);
   color: #FFFFFF;
   box-shadow: 0 6px 24px -4px rgba(91, 50, 180, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .btn-gold-gradient:hover {
@@ -35,6 +55,120 @@ body {
   box-shadow: 0 10px 30px -4px rgba(143, 100, 232, 0.72);
   transform: translateY(-1px);
 }
+
+/* ==========================================================================
+   EXECUTIVE HEADER SYSTEM
+   ========================================================================== */
+.prg-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(5, 5, 7, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(143, 100, 232, 0.16);
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.prg-header.is-scrolled {
+  background: rgba(5, 5, 7, 0.95);
+  border-bottom-color: rgba(143, 100, 232, 0.32);
+  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.85), 0 1px 0 0 rgba(181, 146, 255, 0.14);
+}
+
+.prg-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(181, 146, 255, 0.5) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.prg-logo-emblem {
+  filter: drop-shadow(0 0 10px rgba(91, 50, 180, 0.38));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.prg-logo-link:hover .prg-logo-emblem {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 16px rgba(181, 146, 255, 0.72));
+}
+
+.prg-nav-link {
+  position: relative;
+  padding: 0.4rem 0;
+  color: #B8B8C6;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 0.25s ease;
+}
+
+.prg-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, #5B32B4, #B592FF);
+  border-radius: 2px;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prg-nav-link:hover,
+.prg-nav-link.active {
+  color: #FFFFFF;
+}
+
+.prg-nav-link:hover::after,
+.prg-nav-link.active::after {
+  width: 100%;
+}
+
+.prg-header-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #6E42CE 0%, #5B32B4 55%, #462394 100%);
+  border: 1px solid rgba(181, 146, 255, 0.45);
+  box-shadow: 0 4px 20px -4px rgba(91, 50, 180, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.prg-header-cta:hover {
+  transform: translateY(-1px);
+  border-color: #B592FF;
+  box-shadow: 0 8px 26px -4px rgba(143, 100, 232, 0.72);
+}
+
+.prg-mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  background: rgba(8, 8, 12, 0.98);
+  border-bottom: 1px solid rgba(143, 100, 232, 0.2);
+  transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.prg-mobile-menu.open {
+  max-height: 440px;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   BACKGROUNDS, GRIDS & GRAPHIC ACCENTS
+   ========================================================================== */
 
 /* Dark Blueprint Grid for Jet Black / Obsidian Sections */
 .blueprint-grid {
@@ -55,22 +189,30 @@ body {
   animation: treeRingsDrift 55s linear infinite;
 }
 
-@keyframes blueprintDrift {
-  0% { background-position: 0 0, 0 0; }
-  100% { background-position: 80px 80px, 80px 80px; }
+/* Ambient Spotlight & Graphic Framing */
+.ambient-violet-glow {
+  background: radial-gradient(circle at 50% 45%, rgba(91, 50, 180, 0.26) 0%, rgba(143, 100, 232, 0.08) 42%, transparent 72%);
+  pointer-events: none;
 }
 
-@keyframes treeRingsDrift {
-  0% { background-position: 0 0; }
-  100% { background-position: 480px 240px; }
+.graphic-frame {
+  background: linear-gradient(155deg, rgba(20, 20, 28, 0.88), rgba(8, 8, 13, 0.96));
+  border: 1px solid rgba(143, 100, 232, 0.26);
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
+
+/* ==========================================================================
+   PANELS & INTERACTIVE STATES
+   ========================================================================== */
 
 /* Dark Glass Panels */
 .glass-panel {
   background: linear-gradient(145deg, rgba(20, 20, 28, 0.94), rgba(10, 10, 15, 0.96));
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(143, 100, 232, 0.28);
   position: relative;
+  overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
@@ -84,6 +226,7 @@ body {
 .light-panel {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(91, 50, 180, 0.22);
   box-shadow: 0 8px 24px -12px rgba(5, 5, 7, 0.12);
   position: relative;
@@ -102,7 +245,19 @@ body {
   box-shadow: 0 0 0 1px rgba(181, 146, 255, 0.45), 0 12px 24px -8px rgba(91, 50, 180, 0.5);
 }
 
-/* Animations */
+/* ==========================================================================
+   KEYFRAMES & MOTION UTILITIES
+   ========================================================================== */
+@keyframes blueprintDrift {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 80px 80px, 80px 80px; }
+}
+
+@keyframes treeRingsDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 480px 240px; }
+}
+
 @keyframes heroEnter {
   0% { opacity: 0; transform: translateY(22px); }
   100% { opacity: 1; transform: translateY(0); }
@@ -201,13 +356,60 @@ body {
   transform: translateY(0);
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #050507; }
-::-webkit-scrollbar-thumb { background: #5B32B4; border-radius: 5px; border: 2px solid #050507; }
-::-webkit-scrollbar-thumb:hover { background: #8F64E8; }
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-grid,
+  .blueprint-grid-light,
+  .animate-hero-enter,
+  .animate-slow-spin,
+  .animate-reverse-spin,
+  .animate-float,
+  .animate-pulse-orb,
+  .animate-marquee,
+  .animate-dash-flow,
+  .animate-scan-beam,
+  .animate-filter-in {
+    animation: none !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   SCROLLBAR & PRINT RULES
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5B32B4;
+  border-radius: 5px;
+  border: 2px solid #050507;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8F64E8;
+}
 
 @media print {
-  header, footer, .animate-marquee, #sector-filter-bar { display: none !important; }
-  body, section { background: #FFFFFF !important; color: #050507 !important; }
+  header,
+  footer,
+  .animate-marquee,
+  #sector-filter-bar {
+    display: none !important;
+  }
+
+  body,
+  section {
+    background: #FFFFFF !important;
+    color: #050507 !important;
+  }
 }
